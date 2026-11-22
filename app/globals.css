@@ -99,11 +99,13 @@ img { display: block; }
 .header-spacer { display: none; }
 
 .hero {
-  position: relative; display: flex; min-height: clamp(34rem, 63vw, 50rem); align-items: center;
+  position: relative; display: flex; min-height: max(40rem, calc(100svh - 6.5rem)); align-items: center;
   isolation: isolate; overflow: hidden; background: var(--midnight); color: var(--warm-ivory);
 }
 .hero-media, .hero-shade { position: absolute; z-index: -1; inset: 0; }
 .hero-media img { object-fit: cover; object-position: 61% 43%; }
+.hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% center; transform: scale(1.1) translateX(3%); opacity: 0; transition: opacity 700ms ease; }
+.hero-video--playing { opacity: 1; }
 .hero-shade {
   z-index: 0;
   background: linear-gradient(90deg, rgb(15 19 23 / 79%) 0%, rgb(15 19 23 / 53%) 34%, rgb(15 19 23 / 10%) 71%, transparent 100%), linear-gradient(0deg, rgb(15 19 23 / 34%) 0%, transparent 48%);
@@ -215,7 +217,7 @@ img { display: block; }
   .brand-wordmark { font-size: 0.55rem; letter-spacing: 0.14em; }
   .brand-wordmark small { font-size: 0.43rem; letter-spacing: 0.18em; }
   .hero { min-height: max(38rem, calc(100svh - 6.4rem)); align-items: flex-end; }
-  .hero-media img { object-position: 64% center; }
+  .hero-media img, .hero-video { object-position: 64% center; transform: none; }
   .hero-shade { background: linear-gradient(0deg, rgb(15 19 23 / 84%) 0%, rgb(15 19 23 / 52%) 45%, rgb(15 19 23 / 3%) 100%), linear-gradient(90deg, rgb(15 19 23 / 20%), transparent 80%); }
   .hero-content { padding-top: 7rem; padding-bottom: 5.3rem; }
   .hero h1 { max-width: 9ch; margin-top: 1.1rem; font-size: clamp(4rem, 15vw, 6.25rem); }

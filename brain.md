@@ -21,7 +21,7 @@ Historical palette references: Warm Ivory `#EDE7DC`, Parchment `#D8CCBA`, Espres
 ## Architecture
 
 - App Router page and editorial sections are Server Components by default.
-- `MobileNavigation` is the sole Client Component; it uses a native modal `<dialog>` for focus containment and Escape handling.
+- `MobileNavigation` uses a native modal `<dialog>` for focus containment and Escape handling. `CinematicHeroMedia` is a client island for reduced-motion/data-saver preferences, in-view playback, and static-poster fallback.
 - `next/image` serves local, known-dimension JPEGs from `public/media/phase1/`.
 - Navigation points to working sections on the homepage. There are no product detail pages, booking endpoints, or checkout routes.
 - Metadata uses the reserved `atelier-aurelia.example` temporary URL; production domain is not configured.
@@ -29,21 +29,22 @@ Historical palette references: Warm Ivory `#EDE7DC`, Parchment `#D8CCBA`, Espres
 ## Media strategy and constraints
 
 - Original masters remain in `C:\jwellery\photo` and must not be altered.
-- Five byte-identical image copies are used in the homepage. Source paths, byte sizes, hashes, roles, and selection notes are in `docs/media-provenance.md`.
+- Five byte-identical image copies and one byte-identical model-and-necklace MP4 copy are used in the homepage. Source paths, byte sizes, hashes, metadata, roles, and selection notes are in `docs/media-provenance.md`.
 - Every source asset is still marked `NEEDS_REVIEW` in the recovery inventory. Rights, product identity, gemstones, materials, and commercial use are unverified; images are editorial-only and no catalog claims are made.
-- No video is used. No original media was committed wholesale.
+- The original media remains untouched; only five selected stills and the one selected video copy are in the app. The rest of the original media is not included.
 - A verified independent physical backup of the full source set is still pending.
 
 ## Current verified state
 
 - New application directory: `C:\jwellery\atelier-aurelia`.
 - Five asset copies were re-hashed against the recovery inventory and source files.
-- Phase 1 application and documentation are in place. Typecheck, lint, and production build pass; see `task.md` and `docs/quality-gates.md` for remaining runtime/browser checks.
+- Phase 1 homepage includes the cinematic model-and-necklace hero with a static fallback. Video source and destination hashes match. Lint, typecheck, build, homepage HTTP, poster HTTP, and partial video range delivery pass. Real-browser playback, responsive framing, and loop review remain pending; see `task.md` and `docs/quality-gates.md` for exact results.
 - GitHub CLI is not authenticated. No GitHub remote or publication exists.
 
 ## Session history
 
-- 2026-11-23: Installed Node.js LTS, checked npm versions and compatibility, scaffolded the app, implemented the editorial homepage, copied and documented five media assets, and passed typecheck/lint/build. Git initialization and initial commit follow runtime/browser review.
+- 2026-11-23: Installed Node.js LTS, checked npm versions and compatibility, scaffolded the app, implemented the editorial homepage, copied and documented five still assets, and passed typecheck/lint/build.
+- 2026-11-23: Reviewed recovered MP4 contact sheets and locally decoded candidate clips; selected AA-0065 `Model_wearing_diamond_necklace_b2df0350_1080p-unmarked.mp4`. Added the unchanged MP4 copy, reduced-motion/data-saver-aware hero playback, in-view activation, muted inline playback, and poster fallback. Browser playback and loop seam still need verification.
 
 ## Limitations
 

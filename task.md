@@ -21,6 +21,16 @@
 - [ ] Complete visual, keyboard, responsive, and console review in a browser; this session could not connect browser automation to the local server.
 - [ ] Verify a separate physical backup of all original media; pending because no independent drive was available.
 
+## Phase 1A — Cinematic video hero
+
+- [x] Review recovered video contact sheets and decode candidate model, packaging, boutique, and presentation clips locally.
+- [x] Copy the selected AA-0065 model-and-necklace video byte-for-byte; record metadata and source/destination SHA-256.
+- [x] Add native muted, inline, metadata-preloaded hero video with in-view playback and static poster fallback.
+- [x] Respect reduced-motion and browser data-saver preferences; avoid loading the film until the hero is in view.
+- [ ] Verify real-browser autoplay, reduced-motion, mobile/desktop framing, browser console, and network transfer.
+- [ ] Review the loop boundary; decoded start/end frames show different model poses.
+- [ ] Review commercial rights and model/product facts before public use.
+
 ## Phase 2 — Product catalogue and media architecture
 
 - [ ] Define verified product schema, identifiers, collections, specifications, rights records, and safe optimized media delivery.

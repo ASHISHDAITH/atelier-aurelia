@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-11-23 — Phase 1A cinematic hero
+
+- Reviewed recovered video contact sheets and decoded samples from candidate model, packaging, boutique, and presentation videos locally with FFmpeg; original media was not modified or uploaded.
+- Selected AA-0065 (`Model_wearing_diamond_necklace_b2df0350_1080p-unmarked.mp4`): a single model-and-necklace campaign composition with a slow angle change and hand gesture. Rejected AA-0069 because its video contains a multi-panel storyboard layout.
+- Copied one byte-identical MP4 (2,806,201 bytes; H.264/AAC stereo; 1920×1080; 8.165-second container with a 7.910-second video stream; SHA-256 `525f6f020e71f1065e6ee2ac7a76d78d767796a6cb1112868211e25778a5704d`) to `public/media/phase1/model-wearing-diamond-necklace-editorial.mp4`. The existing portrait remains the static poster.
+- Added native muted inline playback with `preload="metadata"`, in-view activation, reduced-motion and data-saver fallback, playback-error fallback, and responsive focal positioning.
+- Browser playback, network transfer, loop boundary, and responsive visual checks remain pending; source and destination hashes match.
+
 ## 2026-11-23 — Phase 1 foundation and editorial homepage
 
 - Scaffolded a new Next.js App Router project at `C:\jwellery\atelier-aurelia` using `create-next-app`; Git initialization was disabled during scaffold.

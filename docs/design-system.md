@@ -33,4 +33,4 @@ The CSS variables in `app/globals.css` also define muted text, separators, focus
 
 ## Imagery
 
-Use original aspect ratios and editorial framing. Avoid grids/storyboards as hero imagery. The five copied JPEGs are small preview selections; source asset rights and product facts remain unverified. The homepage labels them as editorial compositions only.
+Use original aspect ratios and editorial framing. Avoid grids/storyboards as hero imagery. The five copied JPEGs are small preview selections; the selected local video is used only as editorial motion. Source asset rights, model release, and product facts remain unverified. The homepage makes no product or certification claims.

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { CinematicHeroMedia } from "@/components/home/cinematic-hero-media";
 import { SectionHeading } from "@/components/home/section-heading";
 
 const expressions = [
@@ -15,7 +16,7 @@ export function EditorialHome() {
   return (
     <main id="main-content" tabIndex={-1}>
       <section aria-labelledby="hero-title" className="hero">
-        <div className="hero-media"><Image alt="Editorial portrait of a woman wearing a luminous necklace against a deep blue background" fill priority sizes="100vw" src="/media/phase1/hero-editorial-portrait.jpg" /></div>
+        <CinematicHeroMedia />
         <div aria-hidden="true" className="hero-shade" />
         <div className="hero-content">
           <p className="eyebrow">Atelier Aurelia · The House of Light</p>
