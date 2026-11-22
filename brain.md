@@ -1,0 +1,53 @@
+# Atelier Aurelia — Project Brain
+
+## Vision
+
+Atelier Aurelia is a new reconstruction of an ultra-luxury fine-jewellery and haute-joaillerie editorial experience under **The House of Light**. The historical project source was not recovered; do not imply that this code is a continuation of it.
+
+## Technical stack
+
+- Next.js 16.4.6 App Router, React/React DOM 19.3.1.
+- TypeScript 6.0.3 with `strict: true`.
+- Tailwind CSS 4.3.5 using the generated Next/Turbopack integration.
+- ESLint 9.39.5 with `eslint-config-next` 16.4.6. ESLint 10 was excluded because Next's nested plugins do not declare support for it; npm marks the last ESLint 9 release as no longer supported upstream, so revisit when the Next plugin stack moves to ESLint 10.
+- npm lockfile is committed.
+- Development runtime installed for this setup: Node.js 26.13.1 LTS; npm 11.20.0.
+- Exact registry version and peer information is captured in `docs/decisions/0001-initial-stack.md`. TypeScript 7.0.2 was excluded because the bundled `typescript-eslint` parser explicitly rejects TS 7.0.
+
+## Design identity
+
+Historical palette references: Warm Ivory `#EDE7DC`, Parchment `#D8CCBA`, Espresso `#2A211C`, and Aged Champagne `#B49A70`. This reconstruction adds Forest `#263C32`, Oxblood `#542D35`, and Midnight `#1B242D` as new design decisions. Display typography uses Cormorant Garamond; interface typography uses Manrope, both self-hosted with `next/font`.
+
+## Architecture
+
+- App Router page and editorial sections are Server Components by default.
+- `MobileNavigation` is the sole Client Component; it uses a native modal `<dialog>` for focus containment and Escape handling.
+- `next/image` serves local, known-dimension JPEGs from `public/media/phase1/`.
+- Navigation points to working sections on the homepage. There are no product detail pages, booking endpoints, or checkout routes.
+- Metadata uses the reserved `atelier-aurelia.example` temporary URL; production domain is not configured.
+
+## Media strategy and constraints
+
+- Original masters remain in `C:\jwellery\photo` and must not be altered.
+- Five byte-identical image copies are used in the homepage. Source paths, byte sizes, hashes, roles, and selection notes are in `docs/media-provenance.md`.
+- Every source asset is still marked `NEEDS_REVIEW` in the recovery inventory. Rights, product identity, gemstones, materials, and commercial use are unverified; images are editorial-only and no catalog claims are made.
+- No video is used. No original media was committed wholesale.
+- A verified independent physical backup of the full source set is still pending.
+
+## Current verified state
+
+- New application directory: `C:\jwellery\atelier-aurelia`.
+- Five asset copies were re-hashed against the recovery inventory and source files.
+- Phase 1 application and documentation are in place. Typecheck, lint, and production build pass; see `task.md` and `docs/quality-gates.md` for remaining runtime/browser checks.
+- GitHub CLI is not authenticated. No GitHub remote or publication exists.
+
+## Session history
+
+- 2026-11-23: Installed Node.js LTS, checked npm versions and compatibility, scaffolded the app, implemented the editorial homepage, copied and documented five media assets, and passed typecheck/lint/build. Git initialization and initial commit follow runtime/browser review.
+
+## Limitations
+
+- The independent media backup is pending.
+- Asset rights and commercial use remain unverified.
+- No catalogue or backend workflows exist.
+- Lighthouse data is only reported if an actual measurement is available; historical results are not used.

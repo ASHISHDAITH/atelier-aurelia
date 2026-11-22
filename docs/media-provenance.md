@@ -1,0 +1,15 @@
+# Media Provenance
+
+The following selected JPEGs were copied byte-for-byte from the recovered original-media folder into this app. The files in `C:\jwellery\photo` were opened only for reading. Destination copies were checked for matching size and SHA-256 against both the recovery inventory and source file. No resizing, compression, renaming, or metadata edits were applied to the originals.
+
+| Original filename | Original path | Destination filename | Bytes | SHA-256 | Intended placement | Selection reason |
+| --- | --- | --- | ---: | --- | --- | --- |
+| `Editorial_diamond_necklace_portrait_8ab4922b_2K-unmarked.jpg` | `C:\jwellery\photo\Editorial_diamond_necklace_portrait_8ab4922b_2K-unmarked.jpg` | `public/media/phase1/hero-editorial-portrait.jpg` | 414,529 | `6cd8ab494df3e8fbea685a1ddfbfb51917033f7193c84f0f2af197d52e514711` | Above-the-fold editorial hero | High-resolution portrait with strong dark negative space and a visible wearer; suitable for text-led crop. |
+| `Luxury_jewelry_boutique_interior…_2K_202608080000.jpeg_361a7efa-unmarked.jpg` | `C:\jwellery\photo\Luxury_jewelry_boutique_interior…_2K_202608080000.jpeg_361a7efa-unmarked.jpg` | `public/media/phase1/maison-interior.jpg` | 412,721 | `5cfaea0302a62c69ec39c097cf8954a0c63554f5b8a7ccf634b7a8395eff94de` | Maison introduction | Landscape interior image appropriate to the editorial Maison section; not presented as a verified Atelier Aurelia location. |
+| `Diamond_necklace_on_black_pedestal_2e7be3c8_2K-unmarked.jpg` | `C:\jwellery\photo\Diamond_necklace_on_black_pedestal_2e7be3c8_2K-unmarked.jpg` | `public/media/phase1/expression-one.jpg` | 424,282 | `d3730cc083a0bac386bed69c03880b388cfee0addf923c81ab087ca1ae682789` | Selected expressions, first still | Dark, sculptural composition with distinct framing; used as editorial imagery, not a product listing. |
+| `Gold_chains_resting_on_bronze_52af1a04_2K-unmarked.jpg` | `C:\jwellery\photo\Gold_chains_resting_on_bronze_52af1a04_2K-unmarked.jpg` | `public/media/phase1/expression-two.jpg` | 323,079 | `fb996bc4a47511ae5161ad67a94226e1de8860c27fec30bb9e31ef5d40afcebc` | Selected expressions, second still | Warm metal-toned composition provides contrast and varied surface treatment. |
+| `Emerald_necklace_resting_on_slate_52f93827_2K-unmarked.jpg` | `C:\jwellery\photo\Emerald_necklace_resting_on_slate_52f93827_2K-unmarked.jpg` | `public/media/phase1/expression-three.jpg` | 420,427 | `3602ece1cef88227347e53f8563592361bd9ad3061129de344abd36a71be324b` | Selected expressions, third still | Landscape source gives a distinct slate/soft-light composition for the editorial sequence. |
+
+All five sources are still `NEEDS_REVIEW` in the Phase 0 inventory. The filenames and contact-sheet visuals are selection clues only; stone identity, metal purity, product identity, provenance, commercial rights, model/property releases, price, and availability have not been verified. The site makes no product or certification claims. Review rights and approved usage before public commercial launch.
+
+No video was copied or embedded in Phase 1.

@@ -1,0 +1,59 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { navLinks } from "@/lib/site-config";
+
+export function MobileNavigation() {
+  const [isOpen, setIsOpen] = useState(false);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const firstLinkRef = useRef<HTMLAnchorElement>(null);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    if (isOpen && !dialog.open) {
+      dialog.showModal();
+      firstLinkRef.current?.focus();
+    } else if (!isOpen && dialog.open) {
+      dialog.close();
+    }
+  }, [isOpen]);
+
+  return (
+    <div className="mobile-navigation">
+      <button
+        aria-controls="mobile-menu"
+        aria-expanded={isOpen}
+        aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
+        className="mobile-menu-toggle"
+        onClick={() => setIsOpen(true)}
+        type="button"
+      >
+        <span className="menu-glyph" aria-hidden="true"><span /><span /></span>
+        Menu
+      </button>
+      <dialog
+        aria-labelledby="mobile-menu-title"
+        className="mobile-menu-dialog"
+        id="mobile-menu"
+        onCancel={(event) => { event.preventDefault(); setIsOpen(false); }}
+        onClose={() => setIsOpen(false)}
+        ref={dialogRef}
+      >
+        <div className="mobile-dialog-topline">
+          <span className="brand-wordmark" id="mobile-menu-title">
+            ATELIER AURELIA<small>THE HOUSE OF LIGHT</small>
+          </span>
+          <button aria-label="Close navigation menu" className="mobile-menu-close" onClick={() => setIsOpen(false)} type="button">×</button>
+        </div>
+        <nav aria-label="Mobile navigation" className="mobile-dialog-nav">
+          {navLinks.map((link, index) => (
+            <a href={link.href} key={link.href} onClick={() => setIsOpen(false)} ref={index === 0 ? firstLinkRef : undefined}>
+              {link.label}<span aria-hidden="true">0{index + 1}</span>
+            </a>
+          ))}
+        </nav>
+      </dialog>
+    </div>
+  );
+}

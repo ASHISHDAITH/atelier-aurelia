@@ -1,0 +1,36 @@
+# Design System — The House of Light
+
+The values below combine historical references from the recovery records with new reconstruction decisions. New values are explicitly marked.
+
+## Colour tokens
+
+| Token | Value | Source |
+| --- | --- | --- |
+| Warm Ivory | `#EDE7DC` | Historical reference |
+| Parchment | `#D8CCBA` | Historical reference |
+| Espresso | `#2A211C` | Historical reference |
+| Aged Champagne | `#B49A70` | Historical reference |
+| Forest | `#263C32` | New reconstruction value |
+| Oxblood | `#542D35` | New reconstruction value |
+| Midnight | `#1B242D` | New reconstruction value |
+
+The CSS variables in `app/globals.css` also define muted text, separators, focus colour, spacing, container widths, and motion durations. Tailwind CSS 4 `@theme inline` maps the palette and font families to utility tokens.
+
+## Typography
+
+- **Editorial display:** Cormorant Garamond, weights 400/500/600.
+- **Interface and body:** Manrope, weights 400/500/600.
+- Both families load through `next/font/google` and are self-hosted in the production build; the browser makes no runtime request to Google Fonts.
+- The historic Poppins, Space Grotesk, and Montserrat references remain unselected.
+
+## Layout and interaction
+
+- Fluid page gutters and section spacing use CSS `clamp()` values.
+- Text and content are held within a 84rem base width, widening to 90rem on large displays.
+- Responsive layout transitions occur at 1023px, 767px, 390px, and 1600px; browser QA checks include the requested 360, 390, 430, 768, 1280, 1440, and 1920px widths.
+- Motion is restrained, and all transitions/scroll behavior honor `prefers-reduced-motion`.
+- Keyboard focus uses a visible outline; the mobile menu uses the native modal dialog focus model.
+
+## Imagery
+
+Use original aspect ratios and editorial framing. Avoid grids/storyboards as hero imagery. The five copied JPEGs are small preview selections; source asset rights and product facts remain unverified. The homepage labels them as editorial compositions only.
