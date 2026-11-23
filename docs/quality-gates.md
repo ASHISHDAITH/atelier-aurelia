@@ -1,19 +1,23 @@
-# Quality Gates
+﻿# Quality Gates
 
-These are the checks required for Phase 1 and later changes. The “Phase 1/1A run” column reflects actual checks from this implementation, not historical project reports.
+Checks below separate completed command/HTTP evidence from browser and legal review that remains open. No Lighthouse metrics are reported because no valid run was made.
 
-| Gate | Requirement | Phase 1/1A run |
-| --- | --- | --- |
-| TypeScript | Strict compiler settings; no disabled checks; `npm run typecheck` passes. | Pass — `npm run typecheck` |
-| Lint | `npm run lint` passes using the pinned Next-compatible flat config. | Pass — `npm run lint` |
-| Production build | `npm run build` succeeds; inspect route output and warnings. | Pass — static `/`, `/_not-found`, and `/icon.svg` |
-| Runtime | Start production server; request homepage and verify status/content plus local media paths. | Pass — production homepage HTTP 200; poster HTTP 200; video supports byte-range delivery (206, one-byte range, `video/mp4`). |
-| Accessibility | Semantic headings/landmarks, alt text, visible focus, skip link, keyboard-accessible mobile dialog, Escape handling, focus restoration, reduced motion. | Static review pass for the hero’s poster fallback, reduced-motion/data-saver checks, and muted decorative video; actual autoplay, browser console, and screen-reader/keyboard checks pending. |
-| Responsive | Inspect 360, 390, 430, 768, 1280, 1440, and 1920px widths; no horizontal page overflow. | CSS includes mobile and desktop video focal rules; real-browser viewport review pending. |
-| Media integrity | Every app copy is listed in provenance; copied size and SHA-256 match source; originals unchanged. | Pass — five stills and AA-0065 video copy match documented SHA-256. Phase 0 integrity script confirms all 98 originals match baseline. |
-| Security | No secrets or external untrusted image URLs; no backend endpoints or user-data flows in this phase; raw media and recovery folders ignored. | Staged-file review passed; no secrets, raw originals, recovery records, dependencies, or caches are staged. Video is a local static asset; no video service or player dependency added. |
-| Performance | Measure real homepage metrics if Lighthouse is installed; record actual LCP, CLS, TBT, FCP, JS, and image transfer. Never reuse historical scores. | Video file is 2,806,201 bytes; code uses metadata preload and mounts playback only when hero is in view. Browser transfer, autoplay bandwidth, and Lighthouse metrics remain unmeasured. |
-| Git | Repository is initialized only at app root, cleanly ignores sensitive/local data, and contains no raw media set. | Pass — base commit `2713a7f` preserved; Phase 1A commit `d0746e7`; `git show --stat` and staged file list reviewed; working tree clean; no remote configured. |
-| GitHub backup | Private remote only after authentication; original media needs a separate verified physical copy. | GitHub auth and physical media backup pending |
+| Gate | Phase 1 evidence | Phase 2 evidence |
+|---|---|---|
+| TypeScript | Passed | Re-run 2026-11-23: `npm.cmd run typecheck` passed. |
+| ESLint | Passed | Re-run 2026-11-23: `npm.cmd run lint` passed. |
+| Production build | Passed | Re-run 2026-11-23: `npm.cmd run build` passed; 12 collection paths generated through `generateStaticParams`. |
+| Runtime / routes | Homepage, poster and video-range delivery previously returned 200/206. | Re-run against a temporary production preview: home + all 12 collection routes returned HTTP 200; all 27 files under `public/media` returned HTTP 200. Earlier byte-range checks returned 206 for each additional Phase 2 film. |
+| Browser layout | Pending in Phase 1 | Still pending. Chrome on the desktop could not connect to the command environment's ready development server (`ERR_CONNECTION_TIMED_OUT`). No desktop/mobile screenshot or interactive browser result is claimed. |
+| Accessibility | Static review of landmarks, alt, skip link, native dialog and hero motion fallback. | Native selects and video controls plus explicit result live region are in place. Keyboard/menu, reduced-motion rendering, focus and console QA remain pending. |
+| Responsive | CSS breakpoints exist; real viewport check pending. | Real-browser 360–1920px review and horizontal-overflow check remain pending. |
+| Media review | AA-0065 source and copy hash match. | All 88 stills were reviewed through the 20 indexed contact sheets. Three temporal samples were decoded from each of ten MP4s and reviewed in a montage. All 21 new copies match source sizes and SHA-256. |
+| HTTP media | Phase 1 hero transfer and poster were previously checked. | All 27 app media URLs returned HTTP 200; each of the 9 new Phase 2 MP4s returned HTTP 206 for a byte range; Next image optimization returned HTTP 200. |
+| Source integrity | Phase 0 baseline confirmed 98/98 original files unchanged previously. | Read-only equivalent of the recovery integrity check passed: 98/98 source hashes/sizes match baseline, inventory and contact-sheet index. All 27 app copies match source size/SHA-256. The supplied PowerShell script itself could not run under the current execution policy. |
+| Security / scope | No raw originals, secrets, remote service, backend or purchase flow. | No external media service or player dependency; only selected copies are in `public`. No Product/Offer schema or product CTA. Inspect final diff and ignored files. |
+| Rights and claims | Pending | Pending: original source/license, model/property releases and product identity/specification evidence. Keep all assets marked NEEDS_REVIEW; do not publish commercially until cleared. |
+| Performance | No current Lighthouse baseline. | Non-hero MP4 uses native controls and `preload=none`; real browser transfer, autoplay data, LCP/CLS/TBT/FCP remain unmeasured. |
+| Git | Phase 1 commits preserved; no remote configured. | Phase 2 diff reviewed and committed as `Complete Phase 2 jewellery catalogue and media architecture`; working tree clean. No remote configured or push made. |
+| Independent backup | Pending. | Still pending; local hash verification is not an independent backup. |
 
-AA-0065 opens on a centered front view and ends on a slightly turned pose. The native loop is implemented as requested, but the transition may be visible; review it in a browser before public launch. If browser automation is unavailable, mark manual visual, keyboard, menu, responsive, and console checks pending rather than claiming them complete. ESLint 9 currently passes, but npm marks its last 9.x release as unsupported upstream; revisit after the Next.js lint plugin stack supports ESLint 10.
+AA-0065 has a source-reviewed start/end pose difference that may make the loop seam visible. The desktop browser and command environment cannot reach one another's local preview, so viewport, keyboard, menu, reduced-motion, focus, console, video playback and screenshot checks remain pending. See `phase2-final-report.md` for the close-out audit and remaining gates.

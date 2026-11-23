@@ -1,6 +1,8 @@
 import Image from "next/image";
+import Link from "next/link";
 import { CinematicHeroMedia } from "@/components/home/cinematic-hero-media";
 import { SectionHeading } from "@/components/home/section-heading";
+import { collections } from "@/lib/catalogue";
 
 const expressions = [
   { image: "/media/phase1/expression-one.jpg", alt: "A luminous necklace arranged against a dark, sculptural backdrop", title: "A quiet kind of brilliance", note: "Light / Form", sizes: "(max-width: 767px) 46vw, 32vw" },
@@ -56,6 +58,23 @@ export function EditorialHome() {
             ))}
           </div>
           <p className="editorial-note">Editorial imagery only. No product specifications or availability are represented here.</p>
+        </div>
+      </section>
+
+      <section aria-labelledby="collection-paths-title" className="collection-paths">
+        <div className="section-wrap">
+          <div className="expressions-heading">
+            <div><SectionHeading eyebrow="Explore the edit" titleId="collection-paths-title" title={<>Find a point<br />of <em>view.</em></>} /></div>
+            <p className="expressions-note">Audience, colour, surface and occasion are kept as separate editorial paths.</p>
+          </div>
+          <div className="collection-path-grid">
+            {collections.map((collection, index) => (
+              <Link className="collection-path-link" href={`/collections/${collection.slug}`} key={collection.slug}>
+                <span>0{index + 1}</span><strong>{collection.label}</strong><span aria-hidden="true">↗</span>
+              </Link>
+            ))}
+          </div>
+          <p className="editorial-note">Editorial paths only. No product listings, prices, stock or specifications are represented.</p>
         </div>
       </section>
 

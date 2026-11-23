@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-11-23 — Phase 2 catalogue architecture and editorial media
+
+- Added twelve static collection paths using one shared page template: Women, Men, Kids, Gifts, Diamond, Emerald, Ruby, Sapphire, Pearls, Precious Metals, High Jewellery and The Maison.
+- Added one canonical taxonomy source for audience, form, metal appearance, gemstone appearance and occasion. Cross-facet filtering is composable and labeled as visual inference; the verified product set remains empty.
+- Established a future SKU convention and core record validation without assigning fictional SKUs, prices, product specifications, stock status or certifications.
+- Added the central ten-film manifest, selected nine additional MP4 copies plus twelve still-image copies, and verified each destination against source size and SHA-256. AA-0065 reuses the Phase 1 byte-identical copy.
+- Reviewed all 88 indexed stills on their contact sheets and decoded three representative time samples from all ten videos. Generated boards/storyboards remain internal references; exact duplicate stills are marked.
+- Assigned one primary location to each film. Gifts progress from stills to AA-0098 “Prepared with care” placement to AA-0003 final packaging. The clips are not described as recipient unboxing or confirmed gift services.
+- Added full media library, catalogue taxonomy, benchmark adaptation and video placement documents; updated provenance, architecture, design, project brain and milestone checklist.
+- Real-browser responsive/accessibility review, final lint/build/runtime checks and source-rights review remain pending until recorded as complete.
+
 ## 2026-11-23 — Phase 1A cinematic hero
 
 - Reviewed recovered video contact sheets and decoded samples from candidate model, packaging, boutique, and presentation videos locally with FFmpeg; original media was not modified or uploaded.

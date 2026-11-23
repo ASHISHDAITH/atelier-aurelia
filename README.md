@@ -2,7 +2,7 @@
 
 Atelier Aurelia is a new reconstruction of an editorial luxury-jewellery experience under the creative direction **The House of Light**. This repository is a fresh application; it does not contain recovered source code from the former project.
 
-The Phase 1 homepage uses five selected still-image copies and one selected video copy from the recovered media folder. The original masters remain at `C:\jwellery\photo`; do not edit or move them. Product data, catalogue, shopping, booking, concierge backend, and accounts are future phases.
+The Phase 2 application adds audience, gemstone, metal, gifting, high-jewellery, and Maison editorial paths backed by recovered visual concepts. The original masters remain at `C:\jwellery\photo`; do not edit or move them. No verified product listings, shopping, booking, concierge backend, or accounts exist.
 
 ## Prerequisites
 
@@ -35,23 +35,30 @@ npm run start
 
 ```text
 app/                       App Router, root layout, metadata, global CSS
-components/home/            Editorial sections and a small client-side video boundary
-components/layout/          Header, native-dialog mobile navigation, footer
-lib/site-config.ts          Shared anchor navigation
-public/media/phase1/         Five stills and one byte-identical recovered hero film
-docs/                       Architecture, design, provenance, workflow, quality gates
+components/home/            Editorial sections and reduced-motion-aware hero video
+components/catalogue/        Shared collection template filters and native video cards
+components/layout/           Header, native-dialog mobile navigation, footer
+lib/catalogue.ts             Canonical taxonomy, collections and editorial concepts
+lib/media-manifest.ts        Stable source ID to selected media copy mapping
+public/media/phase1/          Phase 1 stills and AA-0065 hero film
+public/media/phase2/          Selected stills and nine additional recovered films
+docs/                        Architecture, taxonomy, provenance, full media review, QA
 brain.md                     Persistent project context
 task.md                      Phase checklist and pending work
 CHANGELOG.md                 Verified implementation changes
 ```
 
-The root `photo/`, `recovery/`, and archive paths are excluded by `.gitignore`. Only five selected image copies and one selected, byte-identical MP4 copy are stored under `public/media/phase1/`. The hero film is muted and plays only when motion is allowed and the hero is in view; its still poster remains available for reduced motion, data-saver, and playback-error fallbacks.
+The root `photo/`, `recovery/`, and archive paths are excluded by `.gitignore`. App copies are selected editorial assets and byte-identical to their identified source. All source rights, product facts, imagery provenance and releases are pending review. AA-0065 is the only autoplaying film; other films have native controls and `preload="none"`. No jewellery item is represented as a verified product.
 
 ## Documentation
 
 - [Architecture](docs/architecture.md)
 - [Design system](docs/design-system.md)
 - [Media provenance](docs/media-provenance.md)
+- [Full media library](docs/media-library.md)
+- [Catalogue taxonomy and validation](docs/catalog-taxonomy.md)
+- [Benchmark adaptation](docs/benchmark-adaptation.md)
+- [Video placement](docs/video-placement.md)
 - [Development workflow](docs/development-workflow.md)
 - [Quality gates](docs/quality-gates.md)
 - [Initial stack decision](docs/decisions/0001-initial-stack.md)
@@ -60,6 +67,6 @@ The root `photo/`, `recovery/`, and archive paths are excluded by `.gitignore`. 
 
 ## Git and GitHub
 
-Git is initialized in this application root only. The staged-file review includes the app, documentation, five selected image copies, and one selected video copy; no raw media set, recovery files, secrets, or build output is tracked. Initial commit `2713a7f` preserves the first homepage implementation. GitHub CLI is currently unauthenticated, so no remote repository has been created or pushed. A private GitHub repository is the recommendation once account access is available.
+Git is initialized in this application root only. No raw media set, recovery files, secrets, or build output is tracked. Phase 1 commits are preserved; Phase 2 changes are currently uncommitted. No remote repository has been configured or pushed.
 
 The original recovered-media set still has no verified independent physical backup. The local source hash snapshot is integrity evidence, not a backup.

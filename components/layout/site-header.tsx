@@ -23,15 +23,15 @@ export function SiteHeader() {
       <header className="site-header" id="top">
         <div className="header-inner">
           <nav aria-label="Primary navigation" className="desktop-nav">
-            {navLinks.slice(0, 2).map((link) => (
-              <a className="nav-link" href={link.href} key={link.href}>{link.label}</a>
+            {navLinks.slice(0, 3).map((link) => (
+              <Link className="nav-link" href={link.href} key={link.href}>{link.label}</Link>
             ))}
           </nav>
           <MobileNavigation />
           <BrandLockup />
           <nav aria-label="Maison navigation" className="desktop-nav desktop-nav--right">
-            {navLinks.slice(2).map((link) => (
-              <a className="nav-link" href={link.href} key={link.href}>{link.label}</a>
+            {navLinks.slice(3).map((link) => (
+              <Link className="nav-link" href={link.href} key={link.href}>{link.label}</Link>
             ))}
           </nav>
           <span aria-hidden="true" className="header-spacer" />

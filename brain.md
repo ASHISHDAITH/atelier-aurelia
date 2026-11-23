@@ -50,5 +50,15 @@ Historical palette references: Warm Ivory `#EDE7DC`, Parchment `#D8CCBA`, Espres
 
 - The independent media backup is pending.
 - Asset rights and commercial use remain unverified.
-- No catalogue or backend workflows exist.
+- No verified product catalogue or backend workflows exist; Phase 2 currently contains editorial concepts only.
 - Lighthouse data is only reported if an actual measurement is available; historical results are not used.
+
+## Phase 2 architecture
+
+- Twelve static editorial collection routes share one template. Primary navigation routes to Women, Men, Kids, Gifts, High Jewellery, The Maison and the homepage Private Salon; the home collection index and footer expose the gemstone and metal paths.
+- `lib/catalogue.ts` is the canonical taxonomy and editorial concept source. `verifiedProducts` is empty; visual references never imply a purchasable item.
+- `lib/media-manifest.ts` maps ten stable video IDs to exact app paths, hashes, posters, placements and caveats. `docs/media-library.md` records all 88 stills and 10 films.
+- Phase 2 has 21 new byte-identical app copies (12 stills, 9 videos); AA-0065 is reused from Phase 1. All copies match source size/hash, and source originals were left untouched.
+- All stills were reviewed through the indexed contact sheets, and three representative timeline samples were decoded per video. Product facts and media rights remain pending.
+- Collection filters compose across suggested audience, jewellery form, metal appearance, gemstone appearance and occasion. They operate on editorial concepts; there are no SKUs, live products, price, stock or certification.
+- Non-hero films use native controls and `preload="none"`. AA-0065 is the sole autoplay film. Gift sequence: stills, AA-0098 preparation, then AA-0003 final presentation.

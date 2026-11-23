@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { navLinks } from "@/lib/site-config";
 
 export function MobileNavigation() {
@@ -48,9 +49,9 @@ export function MobileNavigation() {
         </div>
         <nav aria-label="Mobile navigation" className="mobile-dialog-nav">
           {navLinks.map((link, index) => (
-            <a href={link.href} key={link.href} onClick={() => setIsOpen(false)} ref={index === 0 ? firstLinkRef : undefined}>
+            <Link href={link.href} key={link.href} onClick={() => setIsOpen(false)} ref={index === 0 ? firstLinkRef : undefined}>
               {link.label}<span aria-hidden="true">0{index + 1}</span>
-            </a>
+            </Link>
           ))}
         </nav>
       </dialog>

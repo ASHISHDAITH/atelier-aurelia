@@ -34,3 +34,7 @@ The CSS variables in `app/globals.css` also define muted text, separators, focus
 ## Imagery
 
 Use original aspect ratios and editorial framing. Avoid grids/storyboards as hero imagery. The five copied JPEGs are small preview selections; the selected local video is used only as editorial motion. Source asset rights, model release, and product facts remain unverified. The homepage makes no product or certification claims.
+
+## Phase 2 collection surfaces
+
+Collection landings use the same editorial display type, warm paper palette, generous gutters and a dark photographic hero. Visual reference cards use one consistent grid with an explicit concept ID and fact caveat. Facet labels use appearance terms and do not read as verified materials. Filter controls remain native keyboard-operable selects and compose across audience, form, metal appearance, stone appearance and occasion. Film sections are dark to distinguish moving image from the collection grid; non-hero videos keep native browser controls and do not preload.

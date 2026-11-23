@@ -33,7 +33,20 @@
 
 ## Phase 2 — Product catalogue and media architecture
 
-- [ ] Define verified product schema, identifiers, collections, specifications, rights records, and safe optimized media delivery.
+- [x] Define separate audience, jewellery form, metal appearance, gemstone appearance and occasion taxonomy.
+- [x] Establish a future SKU format and verified-product validation boundary; create no invented SKUs or product records.
+- [x] Add twelve statically generated editorial collection routes with one shared template and composable filters.
+- [x] Assign a primary placement to each of ten recovered videos and implement the gift preparation/presentation sequence.
+- [x] Visually review 88 stills using all indexed contact sheets and decode three timeline samples from each of ten videos.
+- [x] Copy selected editorial assets byte-for-byte, verify size/hash and document stable IDs/provenance; original media untouched.
+- [x] Add media library, taxonomy, benchmark adaptation and video placement docs; update architecture and design references.
+- [x] Run typecheck, lint and production build; request every collection route and local media path, including a video byte-range and Next image-optimization request.
+- [ ] Complete real-browser mobile/desktop, keyboard/menu, reduced-motion, console and screenshot review; Chrome cannot reach the command environment's local server (`ERR_CONNECTION_TIMED_OUT`). No screenshots are claimed.
+- [ ] Verify rights, source, model/property releases and product facts before public commercial use.
+
+Phase 2 close-out audit: `docs/phase2-final-report.md`. TypeScript, lint, build, all 12 collection routes and all 27 public media files were freshly verified on 2026-11-23. The Phase 2 changes are committed; browser QA, rights clearance and independent backup remain pending.
+
+The catalogue contains editorial references only. It intentionally has no product SKUs, specs, pricing, availability, certifications or operational gift services. The supplied benchmark is a design reference, not a verified live-market audit. Independent physical backup and commercial rights checks remain open.
 
 ## Phase 3 — Luxury storefront
 

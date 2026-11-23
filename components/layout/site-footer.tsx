@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { copyrightYear, navLinks } from "@/lib/site-config";
+import { copyrightYear, footerLinks } from "@/lib/site-config";
 
 export function SiteFooter() {
   return (
@@ -10,7 +10,7 @@ export function SiteFooter() {
           <span className="brand-wordmark">ATELIER AURELIA<small>THE HOUSE OF LIGHT</small></span>
         </Link>
         <nav aria-label="Footer navigation" className="footer-nav">
-          {navLinks.map((link) => <a className="footer-link" href={link.href} key={link.href}>{link.label}</a>)}
+          {footerLinks.map((link) => <Link className="footer-link" href={link.href} key={link.href}>{link.label}</Link>)}
         </nav>
       </div>
       <div className="section-wrap footer-bottom">
