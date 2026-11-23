@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-11-23 — Phase 3A release-readiness review
+
+- Diagnosed the browser timeout: the Next dev server reports ready in the tool execution session, but host-visible PowerShell and Edge cannot reach its port; no Node listener exists on host ports 3000–3010. No firewall changes or process termination were made.
+- Added a 27-row, SHA-256-matched media rights register. Rights holder, licence, brand clearance and applicable releases remain UNKNOWN; all assets are marked not cleared for commercial publication.
+- Added a technical-vs-legal media publication checklist and Phase 3A release-readiness report. No Phase 4 work was started.
+- `gh auth status` reports unauthenticated; no remote or repository was created. Browser checks and screenshots remain pending; none are claimed.
+
 ## 2026-11-23 — Phase 3 storefront and product discovery
 
 - Added collection index, expanded responsive navigation, search and composable audience, type, exact metal, gemstone and occasion filters with sorting.

@@ -23,7 +23,7 @@ Historical palette references: Warm Ivory `#EDE7DC`, Parchment `#D8CCBA`, Espres
 - App Router page and editorial sections are Server Components by default.
 - `MobileNavigation` uses a native modal `<dialog>` for focus containment and Escape handling. `CinematicHeroMedia` is a client island for reduced-motion/data-saver preferences, in-view playback, and static-poster fallback.
 - `next/image` serves local, known-dimension JPEGs from `public/media/phase1/`.
-- Navigation points to working sections on the homepage. There are no product detail pages, booking endpoints, or checkout routes.
+- Desktop and mobile navigation expose the editorial collections and search. Phase 3 includes product discovery/PDP templates, but all verified product records remain empty, so no real product detail record is publishable. No booking endpoints or checkout routes exist.
 - Metadata uses the reserved `atelier-aurelia.example` temporary URL; production domain is not configured.
 
 ## Media strategy and constraints
@@ -68,3 +68,4 @@ Historical palette references: Warm Ivory `#EDE7DC`, Parchment `#D8CCBA`, Espres
 - Phase 3 adds collection discovery, responsive desktop/mobile navigation, validated query search/facets/sort, verified-product cards and quick dossier, plus product detail/gallery/zoom/video templates.
 - `verifiedProducts` remains empty. Product media resolution requires rights evidence and a known local media ID; product URLs are gated by a pre-render slug allowlist in `proxy.ts`.
 - Ten automated catalogue/discovery tests are in `lib/discovery.test.mjs`. Browser screenshots and visual QA remain pending because desktop Chrome cannot reach the local dev server from its network context. See `docs/phase3-implementation-report.md`.
+- Phase 3A diagnostics found no host-visible Node listeners on ports 3000–3010 and no shell proxy variables; `gh` is unauthenticated. A tool-launched Next dev server reports ready inside its execution session but desktop Edge and separate PowerShell probes time out, indicating session/network isolation. Rights register lists all 27 app media files as UNKNOWN; none is cleared for commercial publication. See `docs/phase3a-release-readiness-report.md`.

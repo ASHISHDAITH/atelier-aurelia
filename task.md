@@ -1,5 +1,17 @@
 # Atelier Aurelia — Milestones
 
+## Phase 3A — Visual QA and release readiness
+
+- [x] Inspect baseline, working tree, recent Git history, remotes, project ignore rules, and quality documentation.
+- [x] Diagnose server/browser connection issue: server runs in isolated tool session; desktop Edge and separate PowerShell cannot reach its port. No host-visible Node listener on ports 3000–3010.
+- [x] Create a SHA-256-matched rights register for all 27 selected app media files; all remain UNKNOWN.
+- [x] Separate technical checks from legal/publication approval in a media checklist.
+- [x] Record release-readiness results, GitHub status, and remaining gates.
+- [ ] Capture real desktop/mobile screenshots and complete interactive/browser QA; pending reachable local browser/server environment.
+- [ ] Record licences, rights holders, brand clearance, and model/property releases; currently unavailable.
+- [ ] Authenticate GitHub and configure a private remote. Command when ready: `gh auth login`.
+- [ ] Phase 3A remains open until browser evidence, media approvals, and private backup are in place.
+
 ## Phase 3 — Complete luxury storefront and product discovery
 
 - [x] Add validated product schema, evidence requirements, SKU convention checks and expanded material/gem taxonomy.

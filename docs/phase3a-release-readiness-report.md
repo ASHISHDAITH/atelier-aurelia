@@ -1,0 +1,42 @@
+# Phase 3A — Visual QA and Release Readiness
+
+Date: 2026-11-23  
+Baseline: `ed1da94 Build Atelier Aurelia luxury storefront and product discovery`
+
+## Summary
+
+Local release readiness is not closed. Browser screenshots, viewport/interaction checks, media rights and releases, and GitHub remote setup remain pending. Phase 4 work was not started.
+
+## Browser connection diagnosis
+
+- Read-only repository inspection confirmed `ed1da94` is HEAD, prior Phase 2 checkpoint `b2c2363` is preserved, the working tree was clean before this close-out, and no remote is configured.
+- Before launch, host-visible process checks found no Node processes and no listeners on ports 3000–3010. No `.next/dev/lock` existed then. PowerShell reported no proxy variables. CIM process-command-line inspection is unavailable in this environment (`Access to a CIM resource was not available`). No firewall or local Node listener evidence pointed to a host firewall problem.
+- `npm.cmd run dev -- --hostname 127.0.0.1 --port 3002` reported Next ready and created `.next/dev/lock`, but PowerShell TCP/HTTP probes from a separate execution and Microsoft Edge on the desktop both timed out. The shell execution reported no host-visible Node process/listener for 3002. The lock file remained held by the isolated server session. The server was not blindly terminated and no lock was deleted.
+- The failure therefore appears to be an execution-session/network boundary between the tool-launched server and desktop browser, rather than a confirmed app route or firewall failure. Visual checks are pending until a server and browser share a reachable host/network.
+
+## Checks passed
+
+- Phase 3 baseline checks from the prior close-out: typecheck, ESLint, production build and 10 automated tests passed.
+- Prior production HTTP smoke checks: collection/search/home routes responded; all 27 local media files responded; unknown product slugs returned 404.
+- GitHub CLI status was checked again: unauthenticated. No remote was configured or created.
+- `.gitignore` excludes `node_modules`, `.next`, build output, environment secrets, archives, `photo/`, `recovery/`, and local backup/references folders.
+- Created `docs/media-rights-register.csv` with one row for each of the 27 app media files, matched by SHA-256 to the Phase 0 inventory.
+
+## Checks failed or unavailable
+
+- Browser visual QA: unavailable. Edge at `http://127.0.0.1:3002` displayed `ERR_CONNECTION_TIMED_OUT`. This is not a visual pass and no app screenshots were captured or fabricated.
+- Responsive layouts at 360, 390, 430, 768, 1280, 1440 and 1920px; nav/menu, filters, search/sort interactions, PDP gallery/zoom, video playback/fallback, keyboard/focus, reduced motion, overflow, console and broken-request inspection: pending because the real browser could not reach the app server.
+- A real PDP cannot be QAed because `verifiedProducts` is intentionally empty and the product route allowlist consequently returns 404 for all product slugs.
+- Lighthouse/Web Vitals and axe/browser accessibility runs: unavailable; no installed browser test harness was present in the project dependencies and no reachable page was available. No scores are reported.
+
+## Media rights and publication status
+
+- Rights confirmed: **none**. Existing provenance records confirm byte identity for selected copies and describe editorial placement; they do not provide a commercial licence or rights-owner proof.
+- Rights unknown: **all 27 app media files**. Creator/generation history, current rights holder, licence evidence and release status are unknown unless an existing note describes only visible subject matter. Brand/logo clearance remains unknown for all assets.
+- Publication: **do not publish commercially pending review**. Originals remain outside the app, and no source asset was changed. Register: `media-rights-register.csv`. Technical and legal approval steps: `media-publication-checklist.md`.
+
+## GitHub and release state
+
+- `gh auth status`: not logged in to any GitHub host. No private remote or backup was created.
+- To authenticate when ready, run `gh auth login`, then create only a private `atelier-aurelia` repository and push only after verifying ignored/recovered files remain excluded.
+- Release readiness is pending until browser evidence exists, visual/functional issues are resolved, rights/release scope is documented, and a private backup plan is in place.
