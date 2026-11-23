@@ -9,8 +9,8 @@
 - [x] Record release-readiness results, GitHub status, and remaining gates.
 - [ ] Capture real desktop/mobile screenshots and complete interactive/browser QA; pending reachable local browser/server environment.
 - [ ] Record licences, rights holders, brand clearance, and model/property releases; currently unavailable.
-- [ ] Authenticate GitHub and configure a private remote. Command when ready: `gh auth login`.
-- [ ] Phase 3A remains open until browser evidence, media approvals, and private backup are in place.
+- [x] Authenticate GitHub, configure the private `origin` remote, and push the existing `main` history to `ASHISHDAITH/atelier-aurelia` on 2026-11-24; pushed commit `4437f7f` verified on GitHub.
+- [ ] Phase 3A remains open until browser evidence and media approvals are in place. The private GitHub code backup was completed on 2026-11-24; the independent physical backup of the original media set remains pending.
 
 ## Phase 3A.1 — Mobile editorial refinements and handoff
 
@@ -20,7 +20,7 @@
 - [x] Run lint, typecheck and existing test suite on 2026-11-24; all passed, including 11/11 tests.
 - [x] Production build blocker resolved in Phase 3A.2 with local font files; see the verification record below.
 - [ ] Browser QA: desktop/mobile composition, genuine screenshots, keyboard/focus, console and real video playback remain pending. No screenshot is claimed or included.
-- [ ] Rights and release approval and private GitHub remote remain pending. Phase 3A and Phase 3A.1 remain open; Phase 4A has not started.
+- [ ] Media rights and applicable release approval remain pending. The private GitHub code backup was completed on 2026-11-24. Phase 3A and Phase 3A.1 remain open; Phase 4A has not started.
 
 ## Phase 3A.2 — Offline font reliability and production build
 
@@ -29,7 +29,7 @@
 - [x] Run lint, typecheck and production build with invalid external proxy settings; all passed, demonstrating no build-time font download.
 - [x] Verify build output includes `/` and all 17 `/collections` paths in the prerender manifest.
 - [x] Update architecture/design/quality/release documents with actual command results.
-- [ ] Preserve browser screenshots, keyboard/focus/console/video QA, media rights/releases and private GitHub remote as open Phase 3A gates. No Phase 4 work.
+- [ ] Complete browser screenshots, keyboard/focus/console/video QA and media rights/releases. The private GitHub code backup is complete; the independent original-media backup remains pending. No Phase 4 work.
 
 ## Phase 3 — Complete luxury storefront and product discovery
 
@@ -40,7 +40,7 @@
 - [x] Preserve the Phase 2 baseline; no Phase 4 work.
 - [ ] Browser QA and desktop/mobile screenshots; local browser/server networking prevented review.
 - [ ] Verify product identity, media usage rights and release requirements before populating the catalogue.
-- [ ] Configure private GitHub remote when account/repository creation is available.
+- [x] Configure the private GitHub remote and push the preserved local history on 2026-11-24.
 
 ## Phase 0 — Recovery and asset intelligence
 
@@ -59,7 +59,7 @@
 - [x] Copy five selected recovered images without modifying originals; record provenance and hashes.
 - [x] Add lint, typecheck, build, and production-server checks.
 - [x] Initialize local Git in the application root and review tracked files/diff before initial commit.
-- [ ] Authenticate GitHub and create a private remote; pending.
+- [x] Authenticate GitHub and create/configure a private remote; the existing history was pushed and verified on 2026-11-24.
 - [ ] Complete visual, keyboard, responsive, and console review in a browser; this session could not connect browser automation to the local server.
 - [ ] Verify a separate physical backup of all original media; pending because no independent drive was available.
 
