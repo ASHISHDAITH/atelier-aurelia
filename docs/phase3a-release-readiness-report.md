@@ -1,6 +1,6 @@
 # Phase 3A — Visual QA and Release Readiness
 
-Date: 2026-11-23  
+Date: 2026-11-23
 Baseline: `ed1da94 Build Atelier Aurelia luxury storefront and product discovery`
 
 ## Summary
