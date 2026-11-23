@@ -40,12 +40,13 @@ Historical palette references: Warm Ivory `#EDE7DC`, Parchment `#D8CCBA`, Espres
 - New application directory: `C:\jwellery\atelier-aurelia`.
 - Five asset copies were re-hashed against the recovery inventory and source files.
 - Phase 1 homepage includes the cinematic model-and-necklace hero with a static fallback. Video source and destination hashes match. Lint, typecheck, build, homepage HTTP, poster HTTP, and partial video range delivery pass. Real-browser playback, responsive framing, and loop review remain pending; see `task.md` and `docs/quality-gates.md` for exact results.
-- GitHub CLI is not authenticated. No GitHub remote or publication exists.
+- GitHub CLI is authenticated as `ASHISHDAITH`. The private repository `ASHISHDAITH/atelier-aurelia` is configured as `origin` on `main`. The initial push completed on 2026-11-24 and preserved the local history through `4437f7f` (`Fix offline font loading and production build`); GitHub's `main` ref matched the full pushed SHA, and the local working tree was clean. No original `photo/` or `recovery/` folder paths were tracked. The repository contains selected application media copies, whose publication rights remain UNKNOWN.
 
 ## Session history
 
 - 2026-11-23: Installed Node.js LTS, checked npm versions and compatibility, scaffolded the app, implemented the editorial homepage, copied and documented five still assets, and passed typecheck/lint/build.
 - 2026-11-23: Reviewed recovered MP4 contact sheets and locally decoded candidate clips; selected AA-0065 `Model_wearing_diamond_necklace_b2df0350_1080p-unmarked.mp4`. Added the unchanged MP4 copy, reduced-motion/data-saver-aware hero playback, in-view activation, muted inline playback, and poster fallback. Browser playback and loop seam still need verification.
+- 2026-11-24: Authenticated GitHub CLI as `ASHISHDAITH`, verified the repository is private, configured `origin`, and pushed the existing `main` history. GitHub `main` matched `4437f7fdf08425c9fcc07be7f9f8763393ff99cc`; the local working tree was clean. Project documentation was then updated to reflect the completed code backup.
 
 ## Limitations
 
@@ -82,4 +83,4 @@ Historical palette references: Warm Ivory `#EDE7DC`, Parchment `#D8CCBA`, Espres
 
 - The two exact Latin variable font resources already emitted by the previous Next Google font build were copied unchanged from ignored `.next/dev/static/media` into `app/fonts/`; their SHA-256 hashes matched at copy time. Cormorant Garamond and Manrope retain the original family roles, CSS variables, and used 400/500/600 weights. No package dependency was added.
 - `app/layout.tsx` now uses `next/font/local`, removing the build-time Google Fonts request. OFL-1.1 license and attribution are committed alongside the files.
-- Verification and route results are recorded in `docs/quality-gates.md` and `docs/phase3a-release-readiness-report.md`. Browser QA, media rights/releases, and private GitHub backup remain pending. Phase 3A remains open; no Phase 4 work has started.
+- Verification and route results are recorded in `docs/quality-gates.md` and `docs/phase3a-release-readiness-report.md`. Browser QA and media rights/releases remain pending. The private GitHub backup was completed on 2026-11-24; see the dated verification entry in the release-readiness report. Phase 3A remains open; no Phase 4 work has started.
