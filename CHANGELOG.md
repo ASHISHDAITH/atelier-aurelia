@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-11-24 — Phase 3A.1 mobile editorial refinements
+
+- Refined the mobile hero height, poster focal position, copy shade and spacing. At viewport widths up to 767px the existing portrait poster is used without mounting the hero video; desktop video markup and desktop styles were left unchanged. Reduced-motion and data-saver playback safeguards remain in place.
+- Reorganized mobile navigation into By wearer, By gemstone, By material and By experience, with All Jewellery, All Collections and Search retained as utility destinations. Added an automated test for the four groups and route coverage.
+- Verification: lint and typecheck passed; `npm.cmd test` passed 11/11. The latest production build attempt failed while fetching the existing Cormorant Garamond and Manrope Google Fonts because the build environment could not establish the network connection. Browser QA and screenshot capture were not performed.
+- Phase 3A remains open. Responsive screenshots, keyboard/focus and console checks, real-browser video playback, media rights/releases, and private GitHub remote are still pending. No Phase 4 work started.
+
 ## 2026-11-23 — Phase 3A release-readiness review
 
 - Diagnosed the browser timeout: the Next dev server reports ready in the tool execution session, but host-visible PowerShell and Edge cannot reach its port; no Node listener exists on host ports 3000–3010. No firewall changes or process termination were made.

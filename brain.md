@@ -67,5 +67,12 @@ Historical palette references: Warm Ivory `#EDE7DC`, Parchment `#D8CCBA`, Espres
 
 - Phase 3 adds collection discovery, responsive desktop/mobile navigation, validated query search/facets/sort, verified-product cards and quick dossier, plus product detail/gallery/zoom/video templates.
 - `verifiedProducts` remains empty. Product media resolution requires rights evidence and a known local media ID; product URLs are gated by a pre-render slug allowlist in `proxy.ts`.
-- Ten automated catalogue/discovery tests are in `lib/discovery.test.mjs`. Browser screenshots and visual QA remain pending because desktop Chrome cannot reach the local dev server from its network context. See `docs/phase3-implementation-report.md`.
+- Eleven automated catalogue/discovery tests are in `lib/discovery.test.mjs` after the Phase 3A.1 mobile navigation assertion. Browser screenshots and visual QA remain pending because desktop Chrome cannot reach the local dev server from its network context. See `docs/phase3-implementation-report.md`.
 - Phase 3A diagnostics found no host-visible Node listeners on ports 3000–3010 and no shell proxy variables; `gh` is unauthenticated. A tool-launched Next dev server reports ready inside its execution session but desktop Edge and separate PowerShell probes time out, indicating session/network isolation. Rights register lists all 27 app media files as UNKNOWN; none is cleared for commercial publication. See `docs/phase3a-release-readiness-report.md`.
+
+## Phase 3A.1 mobile refinements and handoff (2026-11-24)
+
+- Mobile hero uses the existing portrait poster with a portrait-focused crop and stronger copy shade. The cinematic video remains gated to viewports wider than 767px; existing reduced-motion and data-saver preferences still disable playback. Desktop source markup and desktop CSS were not changed, but the desktop composition has not been visually verified in a browser.
+- Mobile navigation now has four discovery groups: By wearer, By gemstone, By material and By experience. All Jewellery, All Collections and Search remain in a compact utility row. Automated tests assert group labels and destination coverage.
+- Verification on 2026-11-24: `npm.cmd run lint`, `npm.cmd run typecheck`, and `npm.cmd test` passed (11/11). `npm.cmd run build` was attempted and failed because the isolated build could not fetch Cormorant Garamond and Manrope from Google Fonts; no application source change was made for this environment failure.
+- Browser inspection, genuine responsive screenshots, keyboard/focus behavior, browser console and real video playback remain pending. Phase 3A and Phase 3A.1 are open. Media rights/releases remain unknown, and no private GitHub remote is configured. No Phase 4 work has started.

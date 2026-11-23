@@ -48,3 +48,18 @@ Checks below separate completed command/HTTP evidence from browser and legal rev
 | Phase 3A close-out | Open until real browser evidence, asset approvals, and a private backup are in place. Phase 4 was not started. See `phase3a-release-readiness-report.md`. |
 
 AA-0065 has a source-reviewed start/end pose difference that may make the loop seam visible. The desktop browser and command environment cannot reach one another's local preview, so viewport, keyboard, menu, reduced-motion, focus, console, video playback and screenshot checks remain pending. See `phase2-final-report.md` for the close-out audit and remaining gates.
+
+## Phase 3A.1 mobile refinement verification (2026-11-24)
+
+| Gate | Result |
+|---|---|
+| Scope review | Five application files changed for the mobile hero and navigation plus the automated destination test. No media files or media provenance were changed. |
+| Mobile hero | Source now applies portrait framing and stronger local copy shade at widths up to 767px, and does not mount the video at those widths. Existing reduced-motion and data-saver checks still gate video on larger viewports. This is source inspection, not browser verification. |
+| Desktop composition | Desktop hero markup and desktop CSS were not changed. Actual desktop appearance and playback remain unverified. |
+| Mobile navigation | Four groups are encoded in site configuration and covered by a test: By wearer, By gemstone, By material, By experience. Existing collection/search destinations are retained in the configuration. |
+| ESLint | `npm.cmd run lint` passed on 2026-11-24. |
+| TypeScript | `npm.cmd run typecheck` passed on 2026-11-24. |
+| Production build | Attempted on 2026-11-24; failed because the environment could not fetch Cormorant Garamond and Manrope from `fonts.googleapis.com`. This is an environment/network failure; no successful build is claimed for this close-out. |
+| Automated tests | `npm.cmd test`: 11 passed, 0 failed on 2026-11-24. |
+| Browser and responsive evidence | Not performed by instruction. Desktop/mobile visual review, genuine screenshots, keyboard/focus, console, overflow, and real-browser video playback remain pending. No screenshots are claimed. |
+| Publication gates | Media rights and applicable releases remain unknown for all 27 registered assets. No private GitHub remote is configured. Phase 3A and Phase 3A.1 remain open; Phase 4 has not started. |

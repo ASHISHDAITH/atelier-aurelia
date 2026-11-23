@@ -12,6 +12,16 @@
 - [ ] Authenticate GitHub and configure a private remote. Command when ready: `gh auth login`.
 - [ ] Phase 3A remains open until browser evidence, media approvals, and private backup are in place.
 
+## Phase 3A.1 — Mobile editorial refinements and handoff
+
+- [x] Refine mobile hero poster crop, copy contrast and hero spacing; mobile viewports use the existing still poster while desktop-sized viewports retain the existing video path.
+- [x] Reorganize mobile navigation into By wearer, By gemstone, By material and By experience, retaining All Jewellery, All Collections and Search utility destinations.
+- [x] Add an automated assertion for the four group labels and existing route destinations.
+- [x] Run lint, typecheck and existing test suite on 2026-11-24; all passed, including 11/11 tests.
+- [ ] Production build: latest attempt failed because Google Fonts could not be fetched in the execution environment; rerun in a network-enabled environment.
+- [ ] Browser QA: desktop/mobile composition, genuine screenshots, keyboard/focus, console and real video playback remain pending. No screenshot is claimed or included.
+- [ ] Rights and release approval and private GitHub remote remain pending. Phase 3A and Phase 3A.1 remain open; Phase 4A has not started.
+
 ## Phase 3 — Complete luxury storefront and product discovery
 
 - [x] Add validated product schema, evidence requirements, SKU convention checks and expanded material/gem taxonomy.

@@ -40,3 +40,11 @@ Local release readiness is not closed. Browser screenshots, viewport/interaction
 - `gh auth status`: not logged in to any GitHub host. No private remote or backup was created.
 - To authenticate when ready, run `gh auth login`, then create only a private `atelier-aurelia` repository and push only after verifying ignored/recovered files remain excluded.
 - Release readiness is pending until browser evidence exists, visual/functional issues are resolved, rights/release scope is documented, and a private backup plan is in place.
+
+## Phase 3A.1 mobile refinements handoff (2026-11-24)
+
+- Refined the mobile hero to use the existing portrait poster with a portrait-focused crop, stronger text shade and adjusted mobile spacing. Source gates video mounting/playback to widths above 767px; desktop markup and desktop-specific CSS were not changed. The existing `prefers-reduced-motion` and data-saver checks remain active. These are source-level observations only; no browser or playback check was performed.
+- Mobile navigation now exposes exactly four groups: By wearer, By gemstone, By material, and By experience. All Jewellery, All Collections, and Search remain available as utility links. An automated test covers the group names and route destinations.
+- Verification on 2026-11-24: lint passed; typecheck passed; the existing Node test suite passed 11/11. The production build was attempted but failed when the environment could not fetch Cormorant Garamond and Manrope from Google Fonts. Do not report this close-out build as passing; rerun it in an environment that can resolve Google Fonts or after a separately reviewed font-delivery change.
+- No browser automation, browser QA, or screenshot capture was performed. Pending: desktop and mobile visual inspection; genuine responsive screenshots; keyboard/focus checks; browser console and failed-request review; real-browser video playback; media rights and applicable release approval; private GitHub remote/backup.
+- Phase 3A and Phase 3A.1 remain open. No Phase 4 work started. `docs/media-provenance.md` was not changed because no media asset or mapping changed.

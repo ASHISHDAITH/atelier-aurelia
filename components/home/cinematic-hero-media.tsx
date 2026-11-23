@@ -10,6 +10,7 @@ export function CinematicHeroMedia() {
   const frameRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [motionAllowed, setMotionAllowed] = useState(false);
+  const [isMobileViewport, setIsMobileViewport] = useState(false);
   const [isInView, setIsInView] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
   const [playbackFailed, setPlaybackFailed] = useState(false);
@@ -32,6 +33,14 @@ export function CinematicHeroMedia() {
   }, []);
 
   useEffect(() => {
+    const viewport = window.matchMedia("(max-width: 767px)");
+    const updateViewport = () => setIsMobileViewport(viewport.matches);
+    updateViewport();
+    viewport.addEventListener("change", updateViewport);
+    return () => viewport.removeEventListener("change", updateViewport);
+  }, []);
+
+  useEffect(() => {
     const frame = frameRef.current;
     if (!frame) return;
 
@@ -48,7 +57,7 @@ export function CinematicHeroMedia() {
     const video = videoRef.current;
     if (!video) return;
 
-    if (motionAllowed && isInView && !playbackFailed) {
+    if (motionAllowed && !isMobileViewport && isInView && !playbackFailed) {
       void video.play().catch((error: unknown) => {
         if (error instanceof Error && error.name === "AbortError") return;
         setPlaybackFailed(true);
@@ -56,7 +65,7 @@ export function CinematicHeroMedia() {
     } else {
       video.pause();
     }
-  }, [isInView, motionAllowed, playbackFailed]);
+  }, [isInView, isMobileViewport, motionAllowed, playbackFailed]);
 
   return (
     <div className="hero-media" ref={frameRef}>
@@ -67,7 +76,7 @@ export function CinematicHeroMedia() {
         sizes="100vw"
         src={poster}
       />
-      {motionAllowed && isInView && !playbackFailed ? (
+      {motionAllowed && !isMobileViewport && isInView && !playbackFailed ? (
         <video
           aria-hidden="true"
           autoPlay

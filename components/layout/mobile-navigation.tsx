@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { mobileNavGroups } from "@/lib/site-config";
+import { mobileNavGroups, mobileNavUtilityLinks } from "@/lib/site-config";
 
 export function MobileNavigation() {
   const [isOpen, setIsOpen] = useState(false);
@@ -47,12 +47,19 @@ export function MobileNavigation() {
           </span>
           <button aria-label="Close navigation menu" className="mobile-menu-close" onClick={() => setIsOpen(false)} type="button">×</button>
         </div>
+        <div aria-label="Quick destinations" className="mobile-nav-utility">
+          {mobileNavUtilityLinks.map((link, index) => (
+            <Link href={link.href} key={link.href} onClick={() => setIsOpen(false)} ref={index === 0 ? firstLinkRef : undefined}>
+              {link.label}<span aria-hidden="true">→</span>
+            </Link>
+          ))}
+        </div>
         <nav aria-label="Mobile navigation" className="mobile-dialog-nav">
           {mobileNavGroups.map((group, groupIndex) => (
             <details className="mobile-nav-group" key={group.label} open={groupIndex === 0}>
               <summary>{group.label}<span aria-hidden="true"><i className="mobile-group-open">−</i><i className="mobile-group-closed">+</i></span></summary>
-              <div>{group.links.map((link, index) => (
-                <Link href={link.href} key={link.href} onClick={() => setIsOpen(false)} ref={groupIndex === 0 && index === 0 ? firstLinkRef : undefined}>
+              <div>{group.links.map((link) => (
+                <Link href={link.href} key={link.href} onClick={() => setIsOpen(false)}>
                   {link.label}<span aria-hidden="true">→</span>
                 </Link>
               ))}</div>
