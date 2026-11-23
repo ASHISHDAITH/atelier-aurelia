@@ -71,6 +71,6 @@ The root `photo/`, `recovery/`, and archive paths are excluded by `.gitignore`. 
 
 ## Git and GitHub
 
-Git is initialized in this application root only. No raw media set, recovery files, secrets, or build output is tracked. Phase 1 and Phase 2 checkpoints are preserved. Phase 3 is committed locally after verification; no remote repository has been configured or pushed.
+Git is initialized in this application root only. The private GitHub repository [`ASHISHDAITH/atelier-aurelia`](https://github.com/ASHISHDAITH/atelier-aurelia) is configured as `origin` on `main`. The initial push completed on 2026-11-24 and preserved the existing local history through `4437f7f` (`Fix offline font loading and production build`). The local working tree was clean after the push. No original `photo/` or `recovery/` folder paths were tracked; selected app media copies under `public/media/` are part of the application and remain subject to the rights review below. No secrets or build output are tracked.
 
-The original recovered-media set still has no verified independent physical backup. The local source hash snapshot is integrity evidence, not a backup.
+The repository is private. Its code backup does not replace a separate physical backup of the original recovered-media set, which remains pending. The local source hash snapshot is integrity evidence, not a backup.
