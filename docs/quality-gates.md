@@ -62,7 +62,7 @@ AA-0065 has a source-reviewed start/end pose difference that may make the loop s
 | Production build | Attempted on 2026-11-24; failed because the environment could not fetch Cormorant Garamond and Manrope from `fonts.googleapis.com`. This is an environment/network failure; no successful build is claimed for this close-out. |
 | Automated tests | `npm.cmd test`: 11 passed, 0 failed on 2026-11-24. |
 | Browser and responsive evidence | Not performed by instruction. Desktop/mobile visual review, genuine screenshots, keyboard/focus, console, overflow, and real-browser video playback remain pending. No screenshots are claimed. |
-| Publication gates | Media rights and applicable releases remain unknown for all 27 registered assets. No private GitHub remote is configured. Phase 3A and Phase 3A.1 remain open; Phase 4 has not started. |
+| Publication gates | Media rights and applicable releases remain unknown for all 27 registered assets. The private GitHub code backup was completed on 2026-11-24; independent original-media backup remains pending. Phase 3A and Phase 3A.1 remain open; Phase 4 has not started. |
 
 ## Phase 3A.2 offline font reliability (2026-11-24)
 
@@ -76,4 +76,19 @@ AA-0065 has a source-reviewed start/end pose difference that may make the loop s
 | Automated tests | `npm.cmd test`: 11 passed, 0 failed on 2026-11-24. |
 | Offline production build | `npm.cmd run build` passed on 2026-11-24 with `HTTP_PROXY`, `HTTPS_PROXY` and `ALL_PROXY` pointed to an unavailable local port. No Google Fonts download or font loading warning occurred. |
 | Route output | Production prerender manifest includes `/` and all 17 `/collections` paths. This confirms generated build routes; a browser/session HTTP smoke test was not run. |
-| Browser/publication gates | Visual comparison, desktop/mobile browser QA, hydration/runtime console and video checks remain pending, along with media rights/releases and private GitHub backup. Phase 3A remains open; no Phase 4 work started. |
+| Browser/publication gates | Visual comparison, desktop/mobile browser QA, hydration/runtime console and video checks remain pending, along with media rights/releases. The private GitHub code backup is complete; independent original-media backup remains pending. Phase 3A remains open; no Phase 4 work started. |
+
+
+## Private GitHub code backup verification (2026-11-24)
+
+| Check | Result |
+|---|---|
+| Repository | `ASHISHDAITH/atelier-aurelia`, verified private, default branch `main`. |
+| Authentication | GitHub CLI authenticated as `ASHISHDAITH` with `repo` scope. |
+| Initial push | `git push -u origin main` succeeded; 217 objects / 31.56 MiB uploaded and upstream tracking configured. |
+| Remote ref | `git ls-remote origin refs/heads/main` returned `4437f7fdf08425c9fcc07be7f9f8763393ff99cc`, matching local `HEAD` at push time. |
+| Working tree | `git status --short` returned no entries after the push. |
+| Original media folders | The tracked-path check for `photo/` and `recovery/` returned no matches. The original recovered-media set still has no verified independent physical backup. |
+| Publication status | All 27 app media files remain UNKNOWN in the rights register. Private code backup does not grant publication rights or clear the media for commercial use. |
+
+Browser visual/interaction QA and media rights/releases remain open; Phase 3A is not closed.
