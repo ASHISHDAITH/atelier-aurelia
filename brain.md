@@ -25,6 +25,7 @@ Historical palette references: Warm Ivory `#EDE7DC`, Parchment `#D8CCBA`, Espres
 - `next/image` serves local, known-dimension JPEGs from `public/media/phase1/`.
 - Desktop and mobile navigation expose the editorial collections and search. Phase 3 includes product discovery/PDP templates, but all verified product records remain empty, so no real product detail record is publishable. No booking endpoints or checkout routes exist.
 - Metadata uses the reserved `atelier-aurelia.example` temporary URL; production domain is not configured.
+- `app/layout.tsx` loads local Latin variable WOFF2 copies of Cormorant Garamond and Manrope with `next/font/local`. Both font files and their OFL-1.1 attribution are committed in `app/fonts/`; builds have no Google Fonts network dependency.
 
 ## Media strategy and constraints
 
@@ -76,3 +77,9 @@ Historical palette references: Warm Ivory `#EDE7DC`, Parchment `#D8CCBA`, Espres
 - Mobile navigation now has four discovery groups: By wearer, By gemstone, By material and By experience. All Jewellery, All Collections and Search remain in a compact utility row. Automated tests assert group labels and destination coverage.
 - Verification on 2026-11-24: `npm.cmd run lint`, `npm.cmd run typecheck`, and `npm.cmd test` passed (11/11). `npm.cmd run build` was attempted and failed because the isolated build could not fetch Cormorant Garamond and Manrope from Google Fonts; no application source change was made for this environment failure.
 - Browser inspection, genuine responsive screenshots, keyboard/focus behavior, browser console and real video playback remain pending. Phase 3A and Phase 3A.1 are open. Media rights/releases remain unknown, and no private GitHub remote is configured. No Phase 4 work has started.
+
+## Phase 3A.2 offline font reliability (2026-11-24)
+
+- The two exact Latin variable font resources already emitted by the previous Next Google font build were copied unchanged from ignored `.next/dev/static/media` into `app/fonts/`; their SHA-256 hashes matched at copy time. Cormorant Garamond and Manrope retain the original family roles, CSS variables, and used 400/500/600 weights. No package dependency was added.
+- `app/layout.tsx` now uses `next/font/local`, removing the build-time Google Fonts request. OFL-1.1 license and attribution are committed alongside the files.
+- Verification and route results are recorded in `docs/quality-gates.md` and `docs/phase3a-release-readiness-report.md`. Browser QA, media rights/releases, and private GitHub backup remain pending. Phase 3A remains open; no Phase 4 work has started.

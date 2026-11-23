@@ -6,10 +6,10 @@ This is a fresh reconstruction. The application root is `C:\jwellery\atelier-aur
 
 ## App Router structure
 
-- `app/layout.tsx`: document language, self-hosted font declarations, global styles, SEO and Open Graph metadata.
+- `app/layout.tsx`: document language, locally bundled `next/font/local` font declarations, global styles, SEO and Open Graph metadata. Font files are build-local assets; font resolution does not call Google Fonts.
 - `app/page.tsx`: composes shared header, editorial home sections, and footer.
 - `app/not-found.tsx`: branded missing-page view.
-- `app/collections/[slug]/page.tsx`: one statically generated editorial collection template for twelve audience, gemstone, metal, gifting, high-jewellery and Maison paths.
+- `app/collections/[slug]/page.tsx`: one statically generated editorial collection template for the configured audience, gemstone, metal, gifting, high-jewellery and Maison paths.
 - `components/home/`: server-rendered editorial sections and heading primitive; `CinematicHeroMedia` is a small client boundary for motion preference, visibility, and playback fallback.
 - `components/catalogue/`: composable browser-side visual-theme filters and native controlled editorial video cards.
 - `components/layout/`: shared header/footer and mobile menu.
@@ -18,6 +18,7 @@ This is a fresh reconstruction. The application root is `C:\jwellery\atelier-aur
 - `lib/media-manifest.ts`: stable recovered asset ID to app path, source hash, placement and caveat map.
 - `public/media/phase1/`: five selected recovered JPGs and one selected recovered MP4, each recorded in `media-provenance.md`.
 - `public/media/phase2/`: selected stills and nine selected MP4 copies, each identity/hash recorded in the provenance table and manifest.
+- `app/fonts/`: Latin variable WOFF2 copies for Cormorant Garamond and Manrope plus SIL Open Font License 1.1 attribution and license text. Next bundles these local sources into its static media output without an extra public copy.
 
 Pages and components are Server Components unless browser state or events are required. `MobileNavigation` uses a native modal dialog; the filter panel is a small client component. The editorial dataset is not a product catalogue. There is no external data fetch, API, database, booking, checkout, or account functionality.
 

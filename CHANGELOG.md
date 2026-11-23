@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-11-24 — Phase 3A.2 offline font reliability
+
+- Replaced build-time `next/font/google` imports with `next/font/local` using unchanged Latin variable WOFF2 resources for Cormorant Garamond and Manrope from the existing Next-generated cache. The current design still uses the original 400/500/600 weights and CSS tokens.
+- Added the SIL Open Font License 1.1 text and family attributions with the font files. No runtime CDN or package dependency was added. Font sources live in `app/fonts/` and Next emits bundled static assets without an extra public copy.
+- `npm.cmd run lint`, `npm.cmd run typecheck`, `npm.cmd test` (11/11), and `npm.cmd run build` passed. The build ran with invalid external proxy settings and generated the homepage plus all 17 `/collections` paths. No browser QA was performed; media rights/releases and GitHub backup remain open. No Phase 4 work started.
+
 ## 2026-11-24 — Phase 3A.1 mobile editorial refinements
 
 - Refined the mobile hero height, poster focal position, copy shade and spacing. At viewport widths up to 767px the existing portrait poster is used without mounting the hero video; desktop video markup and desktop styles were left unchanged. Reduced-motion and data-saver playback safeguards remain in place.

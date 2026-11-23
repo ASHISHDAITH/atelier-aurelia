@@ -26,7 +26,7 @@ The first template installed React 19.3.0, Tailwind 4.3.3, ESLint 9.39.5, and Ty
 
 ## Typography
 
-Cormorant Garamond is the editorial display face; Manrope is the interface/body face. They are loaded with `next/font/google` so the production build self-hosts the selected files. Only Latin subsets and 400/500/600 weights are requested. These are new choices; the historical Poppins, Space Grotesk, and Montserrat references remain unselected.
+Cormorant Garamond is the editorial display face; Manrope is the interface/body face. They are locally bundled as Latin variable WOFF2 files and loaded with `next/font/local`, so builds do not depend on Google Fonts being reachable. The design uses weights 400/500/600. These are new choices; the historical Poppins, Space Grotesk, and Montserrat references remain unselected. Font attributions and OFL-1.1 licensing are in `app/fonts/`.
 
 ## Deterministic copyright year
 

@@ -20,7 +20,8 @@ The CSS variables in `app/globals.css` also define muted text, separators, focus
 
 - **Editorial display:** Cormorant Garamond, weights 400/500/600.
 - **Interface and body:** Manrope, weights 400/500/600.
-- Both families load through `next/font/google` and are self-hosted in the production build; the browser makes no runtime request to Google Fonts.
+- Both families are locally bundled Latin variable WOFF2 files loaded with `next/font/local`: Cormorant Garamond (`300–700`) and Manrope (`200–800`). The design uses the existing 400/500/600 weights. Their CSS variable names, font-size hierarchy, tracking, line heights and responsive type rules are unchanged; production builds and visitors do not need Google Fonts access.
+- The font files and SIL Open Font License 1.1 attribution are in `app/fonts/`. See `app/fonts/FONT-ATTRIBUTION.md` and `app/fonts/OFL-1.1.txt`.
 - The historic Poppins, Space Grotesk, and Montserrat references remain unselected.
 
 ## Layout and interaction

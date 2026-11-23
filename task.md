@@ -18,9 +18,18 @@
 - [x] Reorganize mobile navigation into By wearer, By gemstone, By material and By experience, retaining All Jewellery, All Collections and Search utility destinations.
 - [x] Add an automated assertion for the four group labels and existing route destinations.
 - [x] Run lint, typecheck and existing test suite on 2026-11-24; all passed, including 11/11 tests.
-- [ ] Production build: latest attempt failed because Google Fonts could not be fetched in the execution environment; rerun in a network-enabled environment.
+- [x] Production build blocker resolved in Phase 3A.2 with local font files; see the verification record below.
 - [ ] Browser QA: desktop/mobile composition, genuine screenshots, keyboard/focus, console and real video playback remain pending. No screenshot is claimed or included.
 - [ ] Rights and release approval and private GitHub remote remain pending. Phase 3A and Phase 3A.1 remain open; Phase 4A has not started.
+
+## Phase 3A.2 — Offline font reliability and production build
+
+- [x] Reuse exact Cormorant Garamond and Manrope Latin variable WOFF2 files from the existing Next-generated cache; verify byte identity and record SIL OFL 1.1 licenses/attribution.
+- [x] Replace `next/font/google` with `next/font/local` while preserving font-family variables and the existing design's 400/500/600 weight usage.
+- [x] Run lint, typecheck and production build with invalid external proxy settings; all passed, demonstrating no build-time font download.
+- [x] Verify build output includes `/` and all 17 `/collections` paths in the prerender manifest.
+- [x] Update architecture/design/quality/release documents with actual command results.
+- [ ] Preserve browser screenshots, keyboard/focus/console/video QA, media rights/releases and private GitHub remote as open Phase 3A gates. No Phase 4 work.
 
 ## Phase 3 — Complete luxury storefront and product discovery
 

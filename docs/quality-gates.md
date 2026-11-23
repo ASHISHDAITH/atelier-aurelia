@@ -63,3 +63,17 @@ AA-0065 has a source-reviewed start/end pose difference that may make the loop s
 | Automated tests | `npm.cmd test`: 11 passed, 0 failed on 2026-11-24. |
 | Browser and responsive evidence | Not performed by instruction. Desktop/mobile visual review, genuine screenshots, keyboard/focus, console, overflow, and real-browser video playback remain pending. No screenshots are claimed. |
 | Publication gates | Media rights and applicable releases remain unknown for all 27 registered assets. No private GitHub remote is configured. Phase 3A and Phase 3A.1 remain open; Phase 4 has not started. |
+
+## Phase 3A.2 offline font reliability (2026-11-24)
+
+| Gate | Result |
+|---|---|
+| Font files | Two Latin variable WOFF2 files copied byte-for-byte from the existing Next-generated font resources. SHA-256 matched source/destination: Cormorant Garamond `5D618C462B7A5B74F442E1548880086AF71764D9CC7D35C16AB45353DA934621`; Manrope `8BD97E6BBBC1F602A8F791530EED1064C9A357D5731BBC76E3FC587FB068728F`. Files have valid `wOF2` signatures. |
+| License | Cormorant Garamond and Manrope are distributed under SIL OFL 1.1. Full license and family attributions are committed under `app/fonts/`. No font package dependency was added. |
+| Implementation | `app/layout.tsx` uses `next/font/local`; repository source no longer imports `next/font/google` or references Google Fonts URLs. Design tokens, CSS font variables and existing 400/500/600 usage are preserved. |
+| ESLint | `npm.cmd run lint` passed on 2026-11-24. |
+| TypeScript | `npm.cmd run typecheck` passed on 2026-11-24. |
+| Automated tests | `npm.cmd test`: 11 passed, 0 failed on 2026-11-24. |
+| Offline production build | `npm.cmd run build` passed on 2026-11-24 with `HTTP_PROXY`, `HTTPS_PROXY` and `ALL_PROXY` pointed to an unavailable local port. No Google Fonts download or font loading warning occurred. |
+| Route output | Production prerender manifest includes `/` and all 17 `/collections` paths. This confirms generated build routes; a browser/session HTTP smoke test was not run. |
+| Browser/publication gates | Visual comparison, desktop/mobile browser QA, hydration/runtime console and video checks remain pending, along with media rights/releases and private GitHub backup. Phase 3A remains open; no Phase 4 work started. |
