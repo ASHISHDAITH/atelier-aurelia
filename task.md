@@ -31,6 +31,17 @@
 - [x] Update architecture/design/quality/release documents with actual command results.
 - [ ] Complete browser screenshots, keyboard/focus/console/video QA and media rights/releases. The private GitHub code backup is complete; the independent original-media backup remains pending. No Phase 4 work.
 
+## Phase 3A.3 — Gift mobile hero and editorial film correction
+
+- [x] Add Gift-only 4:5 mobile art direction and a non-overlapping copy panel; preserve desktop image source and other collection styles.
+- [x] Give AA-0098 and AA-0003 distinct local story posters; retain user-initiated native playback.
+- [x] Add regression tests for Gift order/poster relationships and unchanged non-Gift media mappings.
+- [x] Document derivatives, methods, hashes and unresolved rights/release state.
+- [ ] Manually inspect Gift page in Edge at desktop and mobile sizes; capture genuine screenshots.
+- [ ] Check widths 320, 360, 375, 390, 414 and 430 px for overflow and image/text framing.
+- [ ] Verify both film posters and playback, keyboard/focus, console and reduced-motion behavior.
+- [ ] Obtain media rights and applicable release approval. Phase 3A remains open; do not begin Phase 4.
+
 ## Phase 3 — Complete luxury storefront and product discovery
 
 - [x] Add validated product schema, evidence requirements, SKU convention checks and expanded material/gem taxonomy.

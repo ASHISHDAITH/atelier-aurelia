@@ -110,6 +110,16 @@ Reviewed against all 20 still-image contact sheets (88 source images) and three 
 | AA-0076 | `Precious_metals_collection_film_bb05643f_1080p-unmarked.mp4` | `18df1fe2b04536f8b85dc8e76a0f0558388754871ca1dac2a63d095de3d168c3` | 1920x1080, 8.165 sec, h264, aac audio | By Metal / material story | Macro rotating white-metal-looking band. | NEEDS_REVIEW |
 | AA-0098 | `Woman_placing_necklace_in_box_3602a130_1080p-clean.mp4` | `c761a13ac7e65ff6b09c0f4b969bcf2af522c20417aff6d38fbc7488e26420df` | 1920x1080, 8 sec, h264, aac audio | Gifts / preparation step | Hands place a necklace into an open jewellery box; use as gift preparation, before the final packaging presentation film. | NEEDS_REVIEW |
 
+## Derived presentation assets (not counted among the 88 source stills / 10 source films)
+
+| Asset ID | Derived file | Source | Dimensions / bytes | SHA-256 | Purpose | Rights status |
+|---|---|---|---|---|---|---|
+| AA-0099 | `public/media/phase2/aa-0001-mobile.jpg` | AA-0001 | 1229x1536 / 109906 | `3fe821efae20260aca562aead146bf92428f9d161f61e9d78177d8d7953e51b1` | Gift mobile hero art direction | Inherits UNKNOWN status; not cleared for commercial publication. |
+| AA-0100 | `public/media/phase2/posters/aa-0098-poster.jpg` | AA-0098, frame 5.0 sec | 1280x720 / 87481 | `3a4d92c32cb88c79ae864d8b88519de3b2fcd8cc2a35b302639a1ace04915de0` | Preparation film poster | Inherits UNKNOWN rights and release status. |
+| AA-0101 | `public/media/phase2/posters/aa-0003-poster.jpg` | AA-0003, frame 4.0 sec | 1280x720 / 72317 | `8adf3fdf6e9463fbce11e7d77501589e4797ac5d4e4ead42314825a2b8d5c9b5` | Final presentation film poster | Inherits UNKNOWN rights status. |
+
+See `media-provenance.md` for derivative method details and `media-rights-register.csv` for the pending clearance record.
+
 ## Usage boundary
 
 - Selected app copies are byte-for-byte copies; source masters and the Phase 0 baseline remain untouched. See `media-provenance.md` and `lib/media-manifest.ts`.

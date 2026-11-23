@@ -15,6 +15,8 @@ Every film has one primary placement. AA-0065 remains the only default autoplay 
 | AA-0003 | Gifts step 3 — final presentation | Ribboned packaging comes after preparation. No fulfillment promise. |
 | AA-0002 | The Maison arrival story | Depicted boutique is not represented as an Atelier Aurelia location. |
 
+Gift video posters are distinct, local frame extracts: AA-0098 uses `public/media/phase2/posters/aa-0098-poster.jpg` sampled at 5.0 seconds (necklace placed in the open box); AA-0003 uses `public/media/phase2/posters/aa-0003-poster.jpg` sampled at 4.0 seconds (finished ribboned presentation). Confirm the visible poster and playback in Edge before release; this has not yet had browser review.
+
 ## Gifting order
 
 1. Gift stills establish the visual context.

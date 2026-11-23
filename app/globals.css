@@ -333,6 +333,16 @@ img { display: block; }
   .collection-hero-image img { object-position: 58% center; }
   .collection-hero-copy h1 { font-size: clamp(3.6rem, 15vw, 5.8rem); }
   .collection-hero-index { right: 1.25rem; bottom: 1.25rem; font-size: 0.5rem; }
+  .collection-hero--gifts { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto; min-height: 0; align-items: stretch; background: var(--midnight); }
+  .collection-hero--gifts .collection-hero-image { position: relative; z-index: 0; inset: auto; grid-row: 1; width: 100%; aspect-ratio: 4 / 5; }
+  .collection-hero--gifts .collection-hero-image picture { position: absolute; inset: 0; display: block; }
+  .collection-hero--gifts .collection-hero-image img { object-fit: cover; object-position: center; }
+  .collection-hero--gifts .collection-hero-shade { display: none; }
+  .collection-hero--gifts .collection-hero-copy { grid-row: 2; width: 100%; padding: 1.5rem var(--page-gutter) 1rem; background: var(--midnight); }
+  .collection-hero--gifts .collection-hero-copy h1 { max-width: 13ch; margin-top: 0.7rem; font-size: clamp(2.8rem, 11vw, 4.2rem); }
+  .collection-hero--gifts .collection-hero-copy > p:not(.eyebrow) { margin-top: 1rem; font-size: 0.9rem; line-height: 1.65; }
+  .collection-hero--gifts .collection-hero-copy .text-link { margin-top: 1rem; }
+  .collection-hero--gifts .collection-hero-index { position: relative; right: auto; bottom: auto; grid-row: 3; width: 100%; padding: 0 var(--page-gutter) 1.25rem; background: var(--midnight); text-align: right; }
   .catalogue-section-heading { grid-template-columns: 1fr; gap: 0.8rem; }
   .collection-path-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 0.85rem; }
   .collection-path-link { min-height: 4.4rem; grid-template-columns: 1.55rem 1fr auto; gap: 0.3rem; }

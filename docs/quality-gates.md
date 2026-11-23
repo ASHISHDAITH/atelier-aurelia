@@ -92,3 +92,18 @@ AA-0065 has a source-reviewed start/end pose difference that may make the loop s
 | Publication status | All 27 app media files remain UNKNOWN in the rights register. Private code backup does not grant publication rights or clear the media for commercial use. |
 
 Browser visual/interaction QA and media rights/releases remain open; Phase 3A is not closed.
+
+## Phase 3A.3 Gift mobile correction
+
+Source inspection confirms the desktop hero still uses the original AA-0001 landscape asset; the mobile `<picture>` selects AA-0099 up to 767px. This is not visual browser verification. Manual Edge checks remain required: inspect `/collections/gifts` at 1440x900, 390x844 and 360x800, plus widths 320, 360, 375, 390, 414 and 430px; check framing, copy panel, no horizontal overflow, both poster frames, user-initiated playback, keyboard/focus, console and reduced-motion behavior. Capture genuine desktop/mobile screenshots. No browser automation or screenshots were performed. Rights and releases remain UNKNOWN.
+
+### Phase 3A.3 automated verification (2026-11-24)
+
+| Gate | Actual result |
+|---|---|
+| ESLint | `npm.cmd run lint` passed with 0 warnings after adding an explicit decorative `alt=""`. |
+| TypeScript | `npm.cmd run typecheck` passed. A first overlapping run raced `next build` while `.next` route types were regenerating; the sequential rerun passed. |
+| Automated tests | `npm.cmd test`: 13 passed, 0 failed (11 existing plus 2 Gift media regression tests). |
+| Production build | `npm.cmd run build` passed. Next generated 25/25 static pages, including the collection route set. |
+| Git whitespace | `git diff --check` passed; Git reported expected working-copy LF-to-CRLF normalization notices. |
+| Browser evidence | Not performed. Genuine screenshots, viewport overflow, keyboard/focus, console and real video playback remain pending. |

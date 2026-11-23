@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { EditorialCollection } from "@/components/catalogue/editorial-collection";
@@ -38,12 +38,15 @@ export default async function CollectionPage({ params, searchParams }: Collectio
   if (!collection) notFound();
 
   const cover = editorialAssets.find((asset) => collection.featuredAssetIds.includes(asset.id));
+  const isGiftCollection = slug === "gifts";
+  const giftDesktopImage = cover && isGiftCollection ? getImageProps({ alt: "", fill: true, priority: true, sizes: "100vw", src: cover.image }).props : null;
+  const giftMobileImage = isGiftCollection ? getImageProps({ alt: "", fill: true, priority: true, sizes: "100vw", src: "/media/phase2/aa-0001-mobile.jpg" }).props : null;
   return (
     <>
       <SiteHeader />
       <main id="main-content" tabIndex={-1}>
-        <section className={"collection-hero" + (cover ? "" : " collection-hero--no-image")} aria-labelledby="collection-title">
-          {cover ? <div className="collection-hero-image"><Image alt="" fill priority sizes="100vw" src={cover.image} /></div> : null}
+        <section className={`collection-hero${cover ? "" : " collection-hero--no-image"}${isGiftCollection ? " collection-hero--gifts" : ""}`} aria-labelledby="collection-title">
+          {cover ? <div className="collection-hero-image">{isGiftCollection && giftDesktopImage && giftMobileImage ? <picture><source media="(max-width: 767px)" srcSet={giftMobileImage.srcSet} sizes={giftMobileImage.sizes} /><img {...giftDesktopImage} alt="" /></picture> : <Image alt="" fill priority sizes="100vw" src={cover.image} />}</div> : null}
           <div className="collection-hero-shade" />
           <div className="collection-hero-copy">
             <p className="eyebrow">{collection.eyebrow}</p>

@@ -84,3 +84,10 @@ Historical palette references: Warm Ivory `#EDE7DC`, Parchment `#D8CCBA`, Espres
 - The two exact Latin variable font resources already emitted by the previous Next Google font build were copied unchanged from ignored `.next/dev/static/media` into `app/fonts/`; their SHA-256 hashes matched at copy time. Cormorant Garamond and Manrope retain the original family roles, CSS variables, and used 400/500/600 weights. No package dependency was added.
 - `app/layout.tsx` now uses `next/font/local`, removing the build-time Google Fonts request. OFL-1.1 license and attribution are committed alongside the files.
 - Verification and route results are recorded in `docs/quality-gates.md` and `docs/phase3a-release-readiness-report.md`. Browser QA and media rights/releases remain pending. The private GitHub backup was completed on 2026-11-24; see the dated verification entry in the release-readiness report. Phase 3A remains open; no Phase 4 work has started.
+
+## Phase 3A.3 Gift mobile hero and film posters (2026-11-24)
+
+- Gift mobile uses dedicated AA-0099 4:5 art direction cropped from AA-0001; the landscape desktop image source and other collection compositions remain unchanged in source. Mobile places title, copy and link below the image on a dark panel.
+- Gift films preserve AA-0098 preparation then AA-0003 final presentation, now with unique local frame posters AA-0100 (5.0 sec) and AA-0101 (4.0 sec). Playback remains native, user initiated, inline and `preload="none"`.
+- Regression coverage verifies Gift ordering, unique local posters and unchanged non-Gift poster mappings. Derivative dimensions, hashes, methods and UNKNOWN rights are documented.
+- Desktop/mobile browser review, genuine screenshots, playback, keyboard/focus, console and overflow checks remain pending. Phase 3A remains open; no Phase 4 work started.

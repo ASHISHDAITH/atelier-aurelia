@@ -66,3 +66,18 @@ Local release readiness is not closed. Browser screenshots, viewport/interaction
 - Immediately after the push, `git ls-remote origin refs/heads/main` returned `4437f7fdf08425c9fcc07be7f9f8763393ff99cc`, matching the local `HEAD` commit at that time. `git status --short` returned no changes.
 - `git ls-files | Select-String '(^|/)(photo|recovery)/'` returned no matches. This confirms no tracked paths with those directory names; it does not establish an independent backup of the original recovered media.
 - Backup scope: the private repository preserves the application source and its existing Git history, including the selected app media copies. The 27 app media files remain marked UNKNOWN in the rights register. The original recovered-media set still lacks a verified separate physical backup. Browser QA and rights/releases remain open; Phase 3A is not closed.
+
+## Phase 3A.3 mobile Gift editorial correction (2026-11-24)
+
+- Gift-only mobile hero uses local derivative AA-0099 (1229x1536), art-directed below 768px; mobile copy is placed below the image on a dark panel. Desktop continues using AA-0001 landscape source and other collections do not receive this responsive override.
+- Gift sequence retains AA-0098 preparation then AA-0003 final presentation, with distinct local posters AA-0100 (5.0 sec) and AA-0101 (4.0 sec). Native controls and `preload="none"` remain.
+- Regression tests added for video order, poster existence/uniqueness and unchanged non-Gift mappings. Derivative source methods, SHA-256, dimensions and UNKNOWN rights are recorded in media documentation.
+- Browser review was not performed: desktop/mobile screenshots, target-width overflow, keyboard/focus, console and video playback remain pending. Rights/releases remain UNKNOWN. Phase 3A is open; Phase 4 has not started.
+
+### Phase 3A.3 command results (2026-11-24)
+
+- `npm.cmd run lint`: passed with no warnings after the decorative image received explicit empty alt text.
+- `npm.cmd run typecheck`: passed sequentially. One initial concurrent run overlapped Next route type regeneration and briefly reported a missing `.next` route declaration; the subsequent standalone check passed.
+- `npm.cmd test`: 13 passed, 0 failed, including two Gift hero/video mapping regression checks.
+- `npm.cmd run build`: passed; Next generated 25/25 static pages, including the collection route set.
+- `git diff --check`: passed. No browser visual checks or screenshots were performed; release gates remain open.

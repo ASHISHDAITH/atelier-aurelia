@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-11-24 — Phase 3A.3 Gift mobile hero and editorial films
+
+- Added a Gift-only 4:5 mobile art-directed hero and a separate copy panel below it. Desktop retains the original landscape image source; other collection layouts are unchanged.
+- Added unique local posters for AA-0098 (5.0 sec, preparation) and AA-0003 (4.0 sec, final presentation). Films remain user initiated with native controls and no preload.
+- Added regression coverage and documented derivatives and UNKNOWN rights. Browser screenshots, real playback, keyboard/focus, console, overflow and rights/release checks remain pending. Phase 3A remains open; no Phase 4 work started.
+
 ## 2026-11-24 — Private GitHub code backup
 
 - Created and verified `ASHISHDAITH/atelier-aurelia` as a private repository and configured the local `origin` remote over HTTPS.
