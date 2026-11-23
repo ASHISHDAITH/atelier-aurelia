@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-11-24 — Private GitHub code backup
+
+- Created and verified `ASHISHDAITH/atelier-aurelia` as a private repository and configured the local `origin` remote over HTTPS.
+- Pushed the existing `main` history without rewriting commits. The initial remote ref matched `4437f7fdf08425c9fcc07be7f9f8763393ff99cc`; the local working tree was clean after the push.
+- The private repository backs up the application and selected app media copies. It is not an independent backup of the original recovered-media set; media rights/release review and browser QA remain open.
+
 ## 2026-11-24 — Phase 3A.2 offline font reliability
 
 - Replaced build-time `next/font/google` imports with `next/font/local` using unchanged Latin variable WOFF2 resources for Cormorant Garamond and Manrope from the existing Next-generated cache. The current design still uses the original 400/500/600 weights and CSS tokens.
