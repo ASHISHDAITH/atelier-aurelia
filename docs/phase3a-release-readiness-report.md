@@ -55,4 +55,14 @@ Local release readiness is not closed. Browser screenshots, viewport/interaction
 - Both exact Latin variable WOFF2 resources were already present in the ignored Next dev output from the earlier successful font resolution. They were copied unchanged to `app/fonts/`, and SHA-256 checks matched each source and destination. The full SIL OFL 1.1 text and copyright attribution for each family are included. Cormorant Garamond and Manrope OFL terms and attribution were checked against [Fontsource's Cormorant Garamond license record](https://github.com/fontsource/font-files/tree/main/fonts/google/cormorant-garamond) and [Manrope license record](https://github.com/fontsource/font-files/tree/main/fonts/google/manrope). No dependency was added.
 - `npm.cmd run lint`, `npm.cmd run typecheck`, `npm.cmd test` (11 passed, 0 failed), and `npm.cmd run build` passed on 2026-11-24. The build ran with all proxy variables pointed to an unavailable local port, confirming font-independent build behavior without relying on external network access. No Google Fonts warnings occurred.
 - The production prerender manifest contains `/` and all 17 `/collections` paths. No browser/session HTTP smoke test or visual comparison was performed. Browser layout, genuine screenshots, keyboard/focus, runtime hydration/console, and video playback checks remain pending.
-- Media rights and applicable model/property releases remain unknown; no private GitHub remote is configured. Phase 3A remains open, and Phase 4 has not started.
+- Media rights and applicable model/property releases remain unknown. The private GitHub code backup was completed on 2026-11-24; see the verification entry below. Phase 3A remains open, and Phase 4 has not started.
+
+
+## Private GitHub code backup verification (2026-11-24)
+
+- Repository: [`ASHISHDAITH/atelier-aurelia`](https://github.com/ASHISHDAITH/atelier-aurelia); GitHub metadata confirmed visibility `private` and default branch `main`.
+- Local GitHub CLI authentication was verified as `ASHISHDAITH`; the active `repo` scope was present. The project remote was configured as `origin` with the HTTPS clone URL.
+- `git push -u origin main` completed successfully and pushed the pre-existing commit history. The push uploaded 217 Git objects (31.56 MiB) and set local `main` to track `origin/main`.
+- Immediately after the push, `git ls-remote origin refs/heads/main` returned `4437f7fdf08425c9fcc07be7f9f8763393ff99cc`, matching the local `HEAD` commit at that time. `git status --short` returned no changes.
+- `git ls-files | Select-String '(^|/)(photo|recovery)/'` returned no matches. This confirms no tracked paths with those directory names; it does not establish an independent backup of the original recovered media.
+- Backup scope: the private repository preserves the application source and its existing Git history, including the selected app media copies. The 27 app media files remain marked UNKNOWN in the rights register. The original recovered-media set still lacks a verified separate physical backup. Browser QA and rights/releases remain open; Phase 3A is not closed.
