@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { navLinks } from "@/lib/site-config";
+import { DesktopNavigation } from "./desktop-navigation";
 import { MobileNavigation } from "./mobile-navigation";
 
 function BrandLockup() {
@@ -22,18 +22,9 @@ export function SiteHeader() {
       </div>
       <header className="site-header" id="top">
         <div className="header-inner">
-          <nav aria-label="Primary navigation" className="desktop-nav">
-            {navLinks.slice(0, 3).map((link) => (
-              <Link className="nav-link" href={link.href} key={link.href}>{link.label}</Link>
-            ))}
-          </nav>
+          <DesktopNavigation />
           <MobileNavigation />
           <BrandLockup />
-          <nav aria-label="Maison navigation" className="desktop-nav desktop-nav--right">
-            {navLinks.slice(3).map((link) => (
-              <Link className="nav-link" href={link.href} key={link.href}>{link.label}</Link>
-            ))}
-          </nav>
           <span aria-hidden="true" className="header-spacer" />
         </div>
       </header>

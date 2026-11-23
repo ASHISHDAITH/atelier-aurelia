@@ -2,7 +2,7 @@
 
 Atelier Aurelia is a new reconstruction of an editorial luxury-jewellery experience under the creative direction **The House of Light**. This repository is a fresh application; it does not contain recovered source code from the former project.
 
-The Phase 2 application adds audience, gemstone, metal, gifting, high-jewellery, and Maison editorial paths backed by recovered visual concepts. The original masters remain at `C:\jwellery\photo`; do not edit or move them. No verified product listings, shopping, booking, concierge backend, or accounts exist.
+Phase 3 adds product discovery architecture, responsive collection navigation, search, filters, product cards and dossier UI, and product detail/gallery templates. `verifiedProducts` remains empty, so no product is publishable until its facts and media rights are verified. The original masters remain at `C:\jwellery\photo`; do not edit or move them. No shopping, booking, concierge backend, or accounts exist.
 
 ## Prerequisites
 
@@ -26,6 +26,7 @@ Open `http://localhost:3000`.
 npm run lint
 npm run typecheck
 npm run build
+npm test
 npm run start
 ```
 
@@ -37,8 +38,10 @@ npm run start
 app/                       App Router, root layout, metadata, global CSS
 components/home/            Editorial sections and reduced-motion-aware hero video
 components/catalogue/        Shared collection template filters and native video cards
+components/discovery/        Search, product cards, dossier and verified product gallery
 components/layout/           Header, native-dialog mobile navigation, footer
 lib/catalogue.ts             Canonical taxonomy, collections and editorial concepts
+lib/discovery.ts             Active-product validation, search, filters and media allowlists
 lib/media-manifest.ts        Stable source ID to selected media copy mapping
 public/media/phase1/          Phase 1 stills and AA-0065 hero film
 public/media/phase2/          Selected stills and nine additional recovered films
@@ -61,12 +64,13 @@ The root `photo/`, `recovery/`, and archive paths are excluded by `.gitignore`. 
 - [Video placement](docs/video-placement.md)
 - [Development workflow](docs/development-workflow.md)
 - [Quality gates](docs/quality-gates.md)
+- [Phase 3 implementation report](docs/phase3-implementation-report.md)
 - [Initial stack decision](docs/decisions/0001-initial-stack.md)
 - [Current project brain](brain.md)
 - [Task checklist](task.md)
 
 ## Git and GitHub
 
-Git is initialized in this application root only. No raw media set, recovery files, secrets, or build output is tracked. Phase 1 commits are preserved; Phase 2 changes are currently uncommitted. No remote repository has been configured or pushed.
+Git is initialized in this application root only. No raw media set, recovery files, secrets, or build output is tracked. Phase 1 and Phase 2 checkpoints are preserved. Phase 3 is committed locally after verification; no remote repository has been configured or pushed.
 
 The original recovered-media set still has no verified independent physical backup. The local source hash snapshot is integrity evidence, not a backup.

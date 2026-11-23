@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { navLinks } from "@/lib/site-config";
+import { mobileNavGroups } from "@/lib/site-config";
 
 export function MobileNavigation() {
   const [isOpen, setIsOpen] = useState(false);
@@ -48,10 +48,15 @@ export function MobileNavigation() {
           <button aria-label="Close navigation menu" className="mobile-menu-close" onClick={() => setIsOpen(false)} type="button">×</button>
         </div>
         <nav aria-label="Mobile navigation" className="mobile-dialog-nav">
-          {navLinks.map((link, index) => (
-            <Link href={link.href} key={link.href} onClick={() => setIsOpen(false)} ref={index === 0 ? firstLinkRef : undefined}>
-              {link.label}<span aria-hidden="true">0{index + 1}</span>
-            </Link>
+          {mobileNavGroups.map((group, groupIndex) => (
+            <details className="mobile-nav-group" key={group.label} open={groupIndex === 0}>
+              <summary>{group.label}<span aria-hidden="true"><i className="mobile-group-open">−</i><i className="mobile-group-closed">+</i></span></summary>
+              <div>{group.links.map((link, index) => (
+                <Link href={link.href} key={link.href} onClick={() => setIsOpen(false)} ref={groupIndex === 0 && index === 0 ? firstLinkRef : undefined}>
+                  {link.label}<span aria-hidden="true">→</span>
+                </Link>
+              ))}</div>
+            </details>
           ))}
         </nav>
       </dialog>

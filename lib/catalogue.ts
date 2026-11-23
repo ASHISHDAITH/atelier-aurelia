@@ -9,6 +9,8 @@ export type Metal = "yellow-gold-appearance" | "rose-gold-appearance" | "white-m
 export type Gemstone = "diamond-appearance" | "emerald-appearance" | "ruby-appearance" | "sapphire-appearance" | "pearl-appearance" | "unassigned";
 export type Occasion = "bridal-editorial" | "gifting-editorial" | "heirloom-editorial" | "evening-editorial" | "everyday-editorial";
 export type ProductAudience = Exclude<Audience, "unassigned">;
+export type ProductOccasion = "bridal" | "anniversary" | "celebration" | "everyday" | "gift";
+export type ProductMetal = "yellow-gold" | "rose-gold" | "white-gold" | "silver" | "platinum";
 
 export type EditorialAsset = {
   id: string;
@@ -55,7 +57,8 @@ export type VerifiedProduct = {
   audience: ProductAudience;
   itemType: ProductItemType;
   collectionSlugs: string[];
-  metal: { material: string; purity?: string; evidenceId: string } | null;
+  occasions?: ProductOccasion[];
+  metal: { material: ProductMetal; purity?: string; evidenceId: string } | null;
   gemstones: { species: string; grade?: string; caratWeight?: number; certificationId?: string; evidenceId: string }[];
   specifications: { name: string; value: string | number; unit?: string; evidenceId: string }[];
   price: { minorUnits: number; currency: string } | null;
@@ -92,38 +95,80 @@ export const collections: Collection[] = [
   { slug: "precious-metals", label: "Precious Metals", eyebrow: "Material / surface / tone", title: "The language of metal", introduction: "A surface-led edit spanning gold-toned and white-metal-looking imagery. Composition does not establish alloy or purity; platinum is intentionally unrepresented.", facet: "metal", videoIds: ["AA-0076"], featuredAssetIds: ["AA-0041"], seoTitle: "Metal Editorial", seoDescription: "A surface-led editorial study of gold and white-metal-looking jewellery." },
   { slug: "high-jewellery", label: "High Jewellery", eyebrow: "Scale / detail / presence", title: "Made for closer looking", introduction: "An editorial perspective on expressive forms and magnified detail. No item is represented as a verified high jewellery piece.", facet: "high-jewellery", videoIds: ["AA-0055"], featuredAssetIds: ["AA-0025", "AA-0037", "AA-0084"], seoTitle: "High Jewellery Editorial", seoDescription: "Explore a high jewellery editorial study; product classifications are unverified." },
   { slug: "maison", label: "The Maison", eyebrow: "A setting for close looking", title: "The Maison", introduction: "An editorial study of place and presentation. The recovered boutique image and arrival film are references, not a verified Atelier Aurelia location.", facet: "maison", videoIds: ["AA-0002"], featuredAssetIds: ["AA-0057"], seoTitle: "The Maison", seoDescription: "An editorial study of jewellery spaces and presentation." },
+  { slug: "jewellery", label: "Jewellery", eyebrow: "The collection index", title: "Discover jewellery", introduction: "A single place to explore the Maison’s editorial studies and, when verified catalogue records are available, fine jewellery across every category.", videoIds: [], featuredAssetIds: [], seoTitle: "Jewellery Collections — Atelier Aurelia", seoDescription: "Explore jewellery collections and editorial studies from Atelier Aurelia." },
+  { slug: "silver", label: "Silver", eyebrow: "Material / considered form", title: "Silver", introduction: "Silver is a distinct material category. No verified silver product records are currently available; this page will show them when documented product data is approved.", facet: "metal", videoIds: [], featuredAssetIds: [], seoTitle: "Silver Jewellery — Atelier Aurelia", seoDescription: "Browse verified silver jewellery when approved catalogue records become available." },
+  { slug: "platinum", label: "Platinum", eyebrow: "Material / enduring form", title: "Platinum", introduction: "Platinum is a distinct material category. No verified platinum product records are currently available; appearance alone is not evidence of material or purity.", facet: "metal", videoIds: [], featuredAssetIds: [], seoTitle: "Platinum Jewellery — Atelier Aurelia", seoDescription: "Browse verified platinum jewellery when approved catalogue records become available." },
 ];
 
 // No live product records are loaded until human verification and rights clearance.
 export const verifiedProducts: VerifiedProduct[] = [];
 
+export const discoveryTaxonomy = {
+  audiences: ["women", "men", "kids"] as const,
+  metals: ["yellow-gold", "rose-gold", "white-gold", "silver", "platinum"] as const,
+  gemstones: ["diamond", "emerald", "ruby", "sapphire", "pearl", "other"] as const,
+  types: ["ring", "necklace", "pendant", "earrings", "bracelet", "bangle", "set"] as const,
+  occasions: ["bridal", "anniversary", "celebration", "everyday", "gift"] as const,
+} as const;
+
+export const discoveryLabels: Record<string, string> = {
+  "yellow-gold": "Yellow Gold", "rose-gold": "Rose Gold", "white-gold": "White Gold",
+  silver: "Silver", platinum: "Platinum", diamond: "Diamond", emerald: "Emerald",
+  ruby: "Ruby", sapphire: "Sapphire", pearl: "Pearl", other: "Other gemstones",
+  women: "Women", men: "Men", kids: "Kids", ring: "Rings", necklace: "Necklaces",
+  pendant: "Pendants", earrings: "Earrings", bracelet: "Bracelets", bangle: "Bangles",
+  set: "Sets", bridal: "Bridal", anniversary: "Anniversary", celebration: "Celebration",
+  everyday: "Everyday", gift: "Gifts",
+};
+
 export function validateVerifiedProduct(input: Record<string, unknown>): string[] {
   const required = catalogueTaxonomy.futureVerifiedProductFields;
   const issues = required.filter((field) => input[field] === undefined || (input[field] === null && field !== "price") || input[field] === "").map((field) => `Missing required field: ${field}`);
+  const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === "object" && value !== null && !Array.isArray(value);
+  if (typeof input.productId !== "string" || input.productId.trim().length < 3) issues.push("Product ID must be a stable non-empty identifier.");
+  if (typeof input.slug !== "string" || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(input.slug)) issues.push("Product slug must use lowercase letters, digits and single hyphens.");
+  if (typeof input.name !== "string" || !input.name.trim()) issues.push("Product name must be a verified non-empty string.");
+  if (typeof input.audience !== "string" || !catalogueTaxonomy.audiences.includes(input.audience as ProductAudience)) issues.push("Audience must match a supported category.");
+  if (typeof input.itemType !== "string" || !catalogueTaxonomy.jewelleryTypes.includes(input.itemType as ProductItemType)) issues.push("Jewellery type must match a supported category.");
   if (typeof input.sku === "string" && !/^AA-(WOM|MEN|KID|UNI)-(NEC|RIN|BRA|EAR|BAN|PEN|SET)-\d{5}$/.test(input.sku)) {
     issues.push("SKU must match AA-{WOM|MEN|KID|UNI}-{NEC|RIN|BRA|EAR|BAN|PEN|SET}-{00001}.");
   }
   if (typeof input.status === "string" && !["draft", "ready", "active", "archived"].includes(input.status)) {
     issues.push("Status must be draft, ready, active or archived.");
   }
-  if (input.price && typeof input.price === "object") {
+  if (input.price && isRecord(input.price)) {
     const price = input.price as { minorUnits?: unknown; currency?: unknown };
     if (typeof price.minorUnits !== "number" || !Number.isInteger(price.minorUnits) || price.minorUnits < 0) issues.push("Price must use verified non-negative integer minor units.");
     if (typeof price.currency !== "string" || !/^[A-Z]{3}$/.test(price.currency)) issues.push("Price currency must be a verified three-letter code.");
   }
-  if (input.price !== undefined && input.price !== null && typeof input.price !== "object") {
+  if (input.price !== undefined && input.price !== null && !isRecord(input.price)) {
     issues.push("Price must be a verified money object or null when no public price is approved.");
   }
+  if (!Array.isArray(input.collectionSlugs) || input.collectionSlugs.some((slug) => typeof slug !== "string" || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug))) issues.push("Collection memberships must be a list of valid route slugs.");
+  if (!Array.isArray(input.gemstones) || input.gemstones.some((stone) => !isRecord(stone) || typeof stone.species !== "string" || !stone.species.trim() || typeof stone.evidenceId !== "string" || !stone.evidenceId.trim() || (stone.caratWeight !== undefined && (typeof stone.caratWeight !== "number" || !Number.isFinite(stone.caratWeight) || stone.caratWeight < 0)))) issues.push("Gemstones need a verified species and evidence; optional weights must be finite non-negative numbers.");
+  if (!Array.isArray(input.specifications) || input.specifications.some((spec) => !isRecord(spec) || typeof spec.name !== "string" || !spec.name.trim() || (typeof spec.value !== "string" && typeof spec.value !== "number") || (typeof spec.value === "number" && !Number.isFinite(spec.value)) || typeof spec.evidenceId !== "string" || !spec.evidenceId.trim())) issues.push("Specifications need named, finite values with evidence.");
+  if (!Array.isArray(input.evidence) || input.evidence.some((record) => !isRecord(record) || typeof record.fieldGroup !== "string" || !record.fieldGroup.trim() || typeof record.sourceRecordId !== "string" || !record.sourceRecordId.trim() || typeof record.reviewerId !== "string" || !record.reviewerId.trim() || typeof record.verifiedAt !== "string" || !record.verifiedAt.trim())) issues.push("Evidence records need a field group, source, reviewer and verification date.");
+  if (!isRecord(input.metal) || !discoveryTaxonomy.metals.includes(input.metal.material as (typeof discoveryTaxonomy.metals)[number]) || typeof input.metal.evidenceId !== "string" || !input.metal.evidenceId.trim()) issues.push("Metal must use a distinct verified category and evidence; appearance is not a material.");
+  if (!["available", "made-to-order", "unavailable", "unknown"].includes(String(input.availability))) issues.push("Availability must come from the verified operational source.");
+  if (!isRecord(input.seo) || typeof input.seo.title !== "string" || !input.seo.title.trim() || typeof input.seo.description !== "string" || !input.seo.description.trim()) issues.push("SEO title and description must be approved factual text.");
+  if (input.occasions !== undefined && (!Array.isArray(input.occasions) || input.occasions.some((occasion) => !discoveryTaxonomy.occasions.includes(occasion as (typeof discoveryTaxonomy.occasions)[number])))) issues.push("Occasions must use supported categories.");
+  if (!Array.isArray(input.media) || input.media.some((record) => !isRecord(record) || typeof record.assetId !== "string" || !record.assetId.trim() || !["primary", "gallery", "detail", "video"].includes(String(record.role)) || !["pending", "cleared"].includes(String(record.rightsStatus)) || (record.rightsStatus === "cleared" && (typeof record.rightsEvidenceId !== "string" || !record.rightsEvidenceId.trim())))) issues.push("Media relationships need an allowlisted asset ID, role and rights evidence when cleared.");
   if (input.status === "active") {
-    const evidence = Array.isArray(input.evidence) ? input.evidence as ProductEvidence[] : [];
+    const evidence = Array.isArray(input.evidence) ? input.evidence.filter(isRecord) as unknown as ProductEvidence[] : [];
     for (const fieldGroup of ["product-identity", "specifications", "availability"]) {
       if (!evidence.some((record) => record.fieldGroup === fieldGroup && record.sourceRecordId && record.reviewerId && record.verifiedAt)) {
         issues.push(`Active records need verified ${fieldGroup} evidence.`);
       }
     }
-    const media = Array.isArray(input.media) ? input.media as ProductMediaRelationship[] : [];
+    const media = Array.isArray(input.media) ? input.media.filter(isRecord) as unknown as ProductMediaRelationship[] : [];
     if (!media.length || media.some((record) => record.rightsStatus !== "cleared" || !record.rightsEvidenceId)) {
       issues.push("Active records need media with cleared rights and evidence.");
+    }
+    if (!media.some((record) => record.role === "primary" && record.rightsStatus === "cleared" && record.rightsEvidenceId)) {
+      issues.push("Active records need one rights-cleared primary image relationship.");
+    }
+    if (!media.some((record) => record.role === "primary" && record.rightsStatus === "cleared" && record.rightsEvidenceId)) {
+      issues.push("Active records need one rights-cleared primary image relationship.");
     }
   }
   return issues;

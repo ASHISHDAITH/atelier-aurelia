@@ -20,4 +20,16 @@ Checks below separate completed command/HTTP evidence from browser and legal rev
 | Git | Phase 1 commits preserved; no remote configured. | Phase 2 diff reviewed and committed as `Complete Phase 2 jewellery catalogue and media architecture`; working tree clean. No remote configured or push made. |
 | Independent backup | Pending. | Still pending; local hash verification is not an independent backup. |
 
+## Phase 3 verification
+
+| Gate | Phase 3 evidence |
+|---|---|
+| TypeScript / ESLint / build | `npm.cmd run typecheck`, `npm.cmd run lint`, and `npm.cmd run build` re-run for Phase 3. |
+| Automated behavior | `npm.cmd test`: ten discovery and product-data tests. |
+| HTTP routes and local assets | Production preview smoke-tested discovery/search/editorial paths and all 27 media files. Product unknown-slug 404 is enforced before rendering by `proxy.ts`. |
+| Browser visual QA | Pending. Local desktop Chrome could not reach the command environment server; no screenshots are claimed. |
+| Product data | `verifiedProducts` remains empty; no unverified product listings or prices are exposed. |
+| Media rights / claims | Pending review; local product media requires a rights-cleared evidence relationship. |
+| Git / remote | Phase 2 baseline retained. Phase 3 local commit made after verification; no remote is configured. |
+
 AA-0065 has a source-reviewed start/end pose difference that may make the loop seam visible. The desktop browser and command environment cannot reach one another's local preview, so viewport, keyboard, menu, reduced-motion, focus, console, video playback and screenshot checks remain pending. See `phase2-final-report.md` for the close-out audit and remaining gates.

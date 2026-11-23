@@ -62,3 +62,9 @@ Historical palette references: Warm Ivory `#EDE7DC`, Parchment `#D8CCBA`, Espres
 - All stills were reviewed through the indexed contact sheets, and three representative timeline samples were decoded per video. Product facts and media rights remain pending.
 - Collection filters compose across suggested audience, jewellery form, metal appearance, gemstone appearance and occasion. They operate on editorial concepts; there are no SKUs, live products, price, stock or certification.
 - Non-hero films use native controls and `preload="none"`. AA-0065 is the sole autoplay film. Gift sequence: stills, AA-0098 preparation, then AA-0003 final presentation.
+
+## Phase 3 storefront and discovery
+
+- Phase 3 adds collection discovery, responsive desktop/mobile navigation, validated query search/facets/sort, verified-product cards and quick dossier, plus product detail/gallery/zoom/video templates.
+- `verifiedProducts` remains empty. Product media resolution requires rights evidence and a known local media ID; product URLs are gated by a pre-render slug allowlist in `proxy.ts`.
+- Ten automated catalogue/discovery tests are in `lib/discovery.test.mjs`. Browser screenshots and visual QA remain pending because desktop Chrome cannot reach the local dev server from its network context. See `docs/phase3-implementation-report.md`.

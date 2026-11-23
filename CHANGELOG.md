@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-11-23 — Phase 3 storefront and product discovery
+
+- Added collection index, expanded responsive navigation, search and composable audience, type, exact metal, gemstone and occasion filters with sorting.
+- Added validated product discovery cards, quick dossier, detail page, gallery navigation/zoom, and rights-evidence-gated image/video delivery. No verified products are published.
+- Added a pre-render product slug gate for true HTTP 404 responses and ten built-in Node tests.
+- `npm.cmd run build`, `npm.cmd run lint`, `npm.cmd run typecheck` and `npm.cmd test` passed after sequential verification. Desktop/mobile visual QA remains pending because Chrome could not connect to the local server.
+
 ## 2026-11-23 — Phase 2 catalogue architecture and editorial media
 
 - Added twelve static collection paths using one shared page template: Women, Men, Kids, Gifts, Diamond, Emerald, Ruby, Sapphire, Pearls, Precious Metals, High Jewellery and The Maison.

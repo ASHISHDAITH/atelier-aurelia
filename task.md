@@ -1,5 +1,16 @@
 # Atelier Aurelia — Milestones
 
+## Phase 3 — Complete luxury storefront and product discovery
+
+- [x] Add validated product schema, evidence requirements, SKU convention checks and expanded material/gem taxonomy.
+- [x] Add collection index, query search, composable verified-product filters and sorting.
+- [x] Add product cards, quick dossier, detail template, gallery navigation/zoom and rights-gated media.
+- [x] Add ten automated catalogue/discovery tests and Phase 3 documentation.
+- [x] Preserve the Phase 2 baseline; no Phase 4 work.
+- [ ] Browser QA and desktop/mobile screenshots; local browser/server networking prevented review.
+- [ ] Verify product identity, media usage rights and release requirements before populating the catalogue.
+- [ ] Configure private GitHub remote when account/repository creation is available.
+
 ## Phase 0 — Recovery and asset intelligence
 
 - [x] Inventory 98 recovered assets and generate contact sheets.
