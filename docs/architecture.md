@@ -37,3 +37,10 @@ Primary navigation links to real collection routes and the homepage Private Salo
 Collection routes are explicitly enumerated at build time. SEO metadata describes editorial studies, not inventory. No Product/Offer structured data or buy flows are generated. The full 88-image and 10-video source inventory, visual suggestions and caveats are in `media-library.md`.
 
 The footer copyright year is a static token in `lib/site-config.ts`. The generated Next.js configuration enables Cache Components, which requires deterministic prerendered output; refresh the year token when the calendar year changes.
+
+## Phase 4B security boundary
+
+- `proxy.ts` enforces canonical collection route slugs and only the explicitly published product slug set; the latter remains empty until products are verified. The request-boundary check is needed because streamed/PPR not-found pages may carry a 200 status.
+- `lib/security-config.ts` centralizes response headers and the tested route allowlists. The Next image optimizer is limited to local `/media/**` sources; remote image hosts are not enabled.
+- Security headers include nosniff, strict-origin referrer policy, frame denial, restricted permissions, and a report-only CSP. CSP is intentionally not enforced: the actual headless browser check recorded 17 expected report-only inline Next bootstrap notices. Nonce enforcement needs a rendering architecture that can issue per-request nonces.
+- HSTS is a deployment gate after a real HTTPS domain is configured. No accounts, API, payment, persistent user input, database, or external service are currently present.

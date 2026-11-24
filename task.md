@@ -136,3 +136,12 @@ The catalogue contains editorial references only. It intentionally has no produc
 ## Phase 6 — Final QA and launch
 
 - [ ] Complete end-to-end, accessibility, responsive, security, performance, backup/restore, deployment, and launch review.
+
+## Phase 4B security audit (2026-11-24)
+
+- [x] Audit routes, query handling, rendering sinks, redirects, local media handling, environment-secret patterns, and dependency inventory.
+- [x] Add shared response controls, constrain local image optimization to `/media/**`, and enforce canonical collection and unpublished-product route behavior at the request boundary.
+- [x] Add automated security regression tests and a production HTTP smoke script.
+- [x] Record dependency audit, production checks, residual controls and limits in `docs/phase4b-security-report.md`.
+- [ ] CSP enforcement and HSTS activation remain deployment decisions after nonce-capable rendering and a real HTTPS domain are available.
+- [ ] Phase 3A browser screenshots, keyboard/focus, console and video verification; rights/releases for all 27 media files; independent original-media backup remain open. Phase 3A is not closed.

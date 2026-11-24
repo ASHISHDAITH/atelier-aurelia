@@ -99,3 +99,9 @@ Historical palette references: Warm Ivory `#EDE7DC`, Parchment `#D8CCBA`, Espres
 - `next/image` collection `sizes` now match the actual two-column mobile card grid; editorial posters use responsive dimensions; measured route LCP images load eagerly with high fetch priority. Removing duplicate native `video poster` requests leaves the separately mapped optimized image as its visible poster layer. Source media, Gift poster IDs/order and video behavior are unchanged.
 - Collection image transfer decreased 76–89% in the tested mobile Gifts/Women/High Jewellery routes; home desktop image bytes decreased about 84.5%. Final mobile LCP: Home 2,938 ms, Gifts 3,075 ms, Women 2,152 ms and High Jewellery 2,136 ms. Scores/TBT varied; these lab results do not establish field INP/CWV.
 - Lint, typecheck, 13 tests and production build passed in a clean archive checkout. Reinstall in the primary folder is still blocked by Windows `EPERM` on its existing SWC native binary; the package files remain unchanged. Browser manual QA is deferred. All 27 media rights/releases and independent original-media backup remain pending. Phase 3A stays open; no Phase 4B/4C/4D work started.
+
+## Phase 4B security audit (2026-11-24)
+
+- Audited the static/editorial attack surface, dependency tree and production behavior. Added shared response headers, report-only CSP, local image optimizer restrictions and explicit route allowlists; added security tests and production smoke coverage.
+- `npm audit` and `npm audit --omit=dev` reported zero advisories. Lint, typecheck, 18 tests, production build (25 static pages) and security smoke passed in a clean archive checkout. See `docs/phase4b-security-report.md` for precise output and environmental caveat.
+- CSP remains report-only after observed inline Next bootstrap notices; HSTS awaits a real HTTPS deployment. Browser evidence, media rights/releases and independent original-media backup remain open. Phase 3A remains open.

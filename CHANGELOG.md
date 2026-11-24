@@ -74,3 +74,9 @@
 - No product catalogue, shopping flow, booking form, backend, or account functionality was added.
 - `npm run typecheck`, `npm run lint`, and `npm run build` pass. The production build statically prerenders `/`, `/_not-found`, and `/icon.svg`.
 - Phase 0 independent physical backup remains pending; this session did not modify the original masters or recovery records.
+
+## 2026-11-24 — Phase 4B security audit
+
+- Added shared security response headers, a restrictive report-only CSP, local image optimizer path allowlisting, and request-boundary allowlists for collection/product routes. Unknown and nested collection/product paths now return explicit 404 responses, including under streamed rendering.
+- Added security regression tests and a built-in Node production smoke script. No dependencies or lockfile changes were required. Full and production-only npm audits reported zero advisories.
+- Verification details and deployment limits are in `docs/phase4b-security-report.md`. CSP is report-only after 17 expected inline Next bootstrap notices; HSTS awaits HTTPS configuration. Phase 3A browser/publication gates remain open.

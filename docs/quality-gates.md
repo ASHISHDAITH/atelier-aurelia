@@ -124,3 +124,12 @@ Source inspection confirms the desktop hero still uses the original AA-0001 land
 | Production build | `npm.cmd run build` passed. Next generated 25/25 static pages, including the collection route set. |
 | Git whitespace | `git diff --check` passed; Git reported expected working-copy LF-to-CRLF normalization notices. |
 | Browser evidence | Not performed. Genuine screenshots, viewport overflow, keyboard/focus, console and real video playback remain pending. |
+
+## Phase 4B — Security audit (2026-11-24)
+
+- Scope: static editorial storefront; no account, API, payment, database, booking, persistent user input or external integrations. Search query is bounded and rendered through React escaping. No dynamic filesystem/media path mapping or redirect sink was found.
+- `npm ls --all --parseable`: exit 0, 367 package entries. `npm audit` and `npm audit --omit=dev`: exit 0, zero advisories at all severities.
+- Lint, typecheck, 18 automated tests, production build (25 static pages), and `security:smoke` passed in the clean archive checkout used for Phase 4A. The primary worktree's existing Windows SWC installation was not reused because of its recorded EPERM issue.
+- Production smoke covered route status, security headers, XSS escaping and bounded query display, redirect-like input, image optimizer allowlist, and local image/video HEAD requests.
+- Headless Chrome observed 17 CSP inline-script notices, all under `Content-Security-Policy-Report-Only`; no non-CSP page-console entries were observed. CSP remains report-only pending a nonce-compatible rendering design. HSTS remains pending HTTPS/domain deployment.
+- Manual browser screenshots/interaction QA and Phase 3A publication gates remain pending. See the security report for detail and limitations; this audit is not a penetration test.
