@@ -1,4 +1,4 @@
-﻿# Quality Gates
+# Quality Gates
 
 Checks below separate completed command/HTTP evidence from browser and legal review that remains open. No Lighthouse metrics are reported because no valid run was made.
 
@@ -92,3 +92,53 @@ AA-0065 has a source-reviewed start/end pose difference that may make the loop s
 | Publication status | All 27 app media files remain UNKNOWN in the rights register. Private code backup does not grant publication rights or clear the media for commercial use. |
 
 Browser visual/interaction QA and media rights/releases remain open; Phase 3A is not closed.
+
+## Phase 4A performance verification (2026-11-24)
+
+| Gate | Actual result |
+|---|---|
+| Baseline | Clean archive of `42b6ce1`; production build and 30 Lighthouse audits (5 routes × desktop/mobile × 3 runs). |
+| Final audit | Same browser, host, production mode, simulated mobile and audit procedure; 30 final reports. Medians and full route/profile values are in `docs/phase4a-performance-report.md`; raw reports are in `docs/performance/evidence/lighthouse-baseline.tar.gz` and `lighthouse-final.tar.gz`. |
+| Lighthouse browser | Chrome Headless 158 / Lighthouse 13.6.0. No failed network requests in the final audit set. These are lab metrics, not field CWV or INP. |
+| Lint | `npm.cmd run lint` passed in a clean archive checkout of the baseline plus final source. |
+| TypeScript | `npm.cmd run typecheck` passed in the same clean checkout. |
+| Automated tests | `npm.cmd test`: 13 passed, 0 failed. |
+| Production build | `npm.cmd run build` passed; Next generated all 25 static pages and route outputs. |
+| Production HTTP/cache smoke check | HEAD returned 200 for home, local font, Next-optimized image and hero MP4. Observed headers and caveats are recorded in the performance report. |
+| Measured corrections | Mobile two-column image `sizes` corrected; route LCP images are eager and high priority; duplicate eager native video poster fetches removed while separate optimized poster images and Gift poster mappings remain. Collection image transfer decreased 76–89% for the audited mobile routes. |
+| Primary worktree install limitation | `npm.cmd ci` failed with Windows `EPERM` unlinking the existing Next SWC binary. No dependency lockfile changes were made. Reproducible checks/build/audits completed in a clean archive checkout of the identical baseline and source. |
+| Remaining performance limits | Final simulated-mobile LCP medians: Home 2,938 ms and Gifts 3,075 ms. Women (2,152 ms) and High Jewellery (2,136 ms) meet the lab diagnostic threshold. Mobile TBT/score was noisy. Desktop hero autoplay media remains a measured, timing-variable exception. No field INP claim. |
+| Browser/publication gates | Manual desktop/mobile visual inspection and genuine screenshots remain deferred; keyboard/focus, console and real video playback are pending. Rights/releases remain UNKNOWN for all 27 media files; independent original-media backup remains pending. Phase 3A is open; no Phase 4B/4C/4D work started. |
+
+## Phase 3A.3 Gift mobile correction
+
+Source inspection confirms the desktop hero still uses the original AA-0001 landscape asset; the mobile `<picture>` selects AA-0099 up to 767px. This is not visual browser verification. Manual Edge checks remain required: inspect `/collections/gifts` at 1440x900, 390x844 and 360x800, plus widths 320, 360, 375, 390, 414 and 430px; check framing, copy panel, no horizontal overflow, both poster frames, user-initiated playback, keyboard/focus, console and reduced-motion behavior. Capture genuine desktop/mobile screenshots. No browser automation or screenshots were performed. Rights and releases remain UNKNOWN.
+
+### Phase 3A.3 automated verification (2026-11-24)
+
+| Gate | Actual result |
+|---|---|
+| ESLint | `npm.cmd run lint` passed with 0 warnings after adding an explicit decorative `alt=""`. |
+| TypeScript | `npm.cmd run typecheck` passed. A first overlapping run raced `next build` while `.next` route types were regenerating; the sequential rerun passed. |
+| Automated tests | `npm.cmd test`: 13 passed, 0 failed (11 existing plus 2 Gift media regression tests). |
+| Production build | `npm.cmd run build` passed. Next generated 25/25 static pages, including the collection route set. |
+| Git whitespace | `git diff --check` passed; Git reported expected working-copy LF-to-CRLF normalization notices. |
+| Browser evidence | Not performed. Genuine screenshots, viewport overflow, keyboard/focus, console and real video playback remain pending. |
+
+## Phase 4C — Private selection and comparison
+
+- Feature checks use test-only verified product fixtures. The production `verifiedProducts` list remains empty and the active-product selection boundary is derived from the existing validator.
+- `npm.cmd run lint` passed; `npm.cmd run typecheck` passed; `npm.cmd test` passed 35/35; `npm.cmd run build` passed and generated 27 static/prerender outputs; Phase 4B `npm.cmd run security:smoke` passed. These checks ran in the clean Phase 4A verification checkout because the primary worktree's installed ESLint/SWC dependencies are unavailable after the prior Windows EPERM issue.
+- Production HTTP checks confirmed `/selection` and `/selection/compare` return 200; unknown product and collection paths return 404. All four returned the expected `nosniff` and report-only CSP headers.
+- Manual viewport/layout and keyboard/focus checks are recorded separately from automated checks. A populated live tray cannot be demonstrated until verified products are approved; do not fabricate screenshots.
+- Phase 3A browser screenshots, media rights/releases and independent original-media backup remain pending. No Phase 4D, Phase 5 account or checkout work is included.
+- `git diff --check` result is recorded with the Phase 4C commit.
+
+## Phase 4B — Security audit (2026-11-24)
+
+- Scope: static editorial storefront; no account, API, payment, database, booking, persistent user input or external integrations. Search query is bounded and rendered through React escaping. No dynamic filesystem/media path mapping or redirect sink was found.
+- `npm ls --all --parseable`: exit 0, 367 package entries. `npm audit` and `npm audit --omit=dev`: exit 0, zero advisories at all severities.
+- Lint, typecheck, 18 automated tests, production build (25 static pages), and `security:smoke` passed in the clean archive checkout used for Phase 4A. The primary worktree's existing Windows SWC installation was not reused because of its recorded EPERM issue.
+- Production smoke covered route status, security headers, XSS escaping and bounded query display, redirect-like input, image optimizer allowlist, and local image/video HEAD requests.
+- Headless Chrome observed 17 CSP inline-script notices, all under `Content-Security-Policy-Report-Only`; no non-CSP page-console entries were observed. CSP remains report-only pending a nonce-compatible rendering design. HSTS remains pending HTTPS/domain deployment.
+- Manual browser screenshots/interaction QA and Phase 3A publication gates remain pending. See the security report for detail and limitations; this audit is not a penetration test.

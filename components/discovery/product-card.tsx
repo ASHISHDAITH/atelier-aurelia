@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { VerifiedProduct } from "@/lib/catalogue";
 import { formatVerifiedPrice } from "@/lib/discovery";
 import { QuickDossier } from "./quick-dossier";
+import { AddToSelection } from "@/components/selection/selection-provider";
 import type { ProductImage } from "./types";
 
 export function ProductCard({ product, image }: { product: VerifiedProduct; image: ProductImage }) {
@@ -19,6 +20,7 @@ export function ProductCard({ product, image }: { product: VerifiedProduct; imag
         <p className="product-summary">{product.seo.description}</p>
         <div className="product-card-actions">
           <Link className="product-details-link" href={"/products/" + product.slug}>Discover the piece</Link>
+          <AddToSelection product={product} />
           <QuickDossier image={image} product={product} />
         </div>
       </div>

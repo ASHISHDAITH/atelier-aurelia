@@ -20,7 +20,7 @@
 - [x] Run lint, typecheck and existing test suite on 2026-11-24; all passed, including 11/11 tests.
 - [x] Production build blocker resolved in Phase 3A.2 with local font files; see the verification record below.
 - [ ] Browser QA: desktop/mobile composition, genuine screenshots, keyboard/focus, console and real video playback remain pending. No screenshot is claimed or included.
-- [ ] Media rights and applicable release approval remain pending. The private GitHub code backup was completed on 2026-11-24. Phase 3A and Phase 3A.1 remain open; Phase 4A has not started.
+- [ ] Media rights and applicable release approval remain pending. The private GitHub code backup was completed on 2026-11-24. Phase 3A remains open; Phase 4A work is tracked below.
 
 ## Phase 3A.2 — Offline font reliability and production build
 
@@ -30,6 +30,17 @@
 - [x] Verify build output includes `/` and all 17 `/collections` paths in the prerender manifest.
 - [x] Update architecture/design/quality/release documents with actual command results.
 - [ ] Complete browser screenshots, keyboard/focus/console/video QA and media rights/releases. The private GitHub code backup is complete; the independent original-media backup remains pending. No Phase 4 work.
+
+## Phase 3A.3 — Gift mobile hero and editorial film correction
+
+- [x] Add Gift-only 4:5 mobile art direction and a non-overlapping copy panel; preserve desktop image source and other collection styles.
+- [x] Give AA-0098 and AA-0003 distinct local story posters; retain user-initiated native playback.
+- [x] Add regression tests for Gift order/poster relationships and unchanged non-Gift media mappings.
+- [x] Document derivatives, methods, hashes and unresolved rights/release state.
+- [ ] Manually inspect Gift page in Edge at desktop and mobile sizes; capture genuine screenshots.
+- [ ] Check widths 320, 360, 375, 390, 414 and 430 px for overflow and image/text framing.
+- [ ] Verify both film posters and playback, keyboard/focus, console and reduced-motion behavior.
+- [ ] Obtain media rights and applicable release approval. Phase 3A remains open; do not begin Phase 4.
 
 ## Phase 3 — Complete luxury storefront and product discovery
 
@@ -96,7 +107,15 @@ The catalogue contains editorial references only. It intentionally has no produc
 
 ## Phase 4A — Performance
 
-- [ ] Measure the new app and optimize against a recorded baseline.
+- [x] Preserve Phase 3A.3 commit `42b6ce1` and create local branch `feat/phase-4a-performance`.
+- [x] Record three-run desktop and simulated-mobile Lighthouse medians for five production routes before and after measured changes; preserve reports and analyzer exports in `docs/performance/evidence/`.
+- [x] Correct responsive image `sizes`, eager/high-priority route LCP image delivery, and duplicate eager native video poster requests while preserving mapped poster images and media files.
+- [x] Review Turbopack module graphs, route resource transfers, video loading, CSS/fonts and production cache headers; no dependency, asset or architecture changes were needed.
+- [x] Run lint, typecheck, 13 tests and production build; all passed in a clean archive checkout of the same baseline plus final source. The primary worktree's `npm ci` remains blocked by Windows `EPERM` on its existing SWC binary; see the report.
+- [x] Document results, budget and caveats in `docs/phase4a-performance-report.md`.
+- [ ] Continue LCP investigation on Home and Gifts; their current simulated-mobile medians remain above 2,500 ms. Women and High Jewellery are below this lab diagnostic threshold.
+- [ ] Complete manual desktop/mobile browser visual inspection, genuine screenshots, keyboard/focus, console and real video playback. This remains deferred; no screenshots or visual sign-off are claimed.
+- [ ] Resolve rights/releases for all 27 application media files and verify an independent backup of original media. Phase 3A remains open; no Phase 4B/4C/4D work started.
 
 ## Phase 4B — Security
 
@@ -104,7 +123,12 @@ The catalogue contains editorial references only. It intentionally has no produc
 
 ## Phase 4C — Private Selection Tray
 
-- [ ] Add an accessible, persistent, six-piece selection and comparison experience.
+- [x] Add a locally persistent tray capped at six active verified product IDs, with no demo production records.
+- [x] Add accessible selection and side-by-side comparison routes, selected-product cards, remove/clear actions, and empty catalogue states.
+- [x] Test selection, validation, persistence helpers and comparison values with isolated fixtures; see `docs/phase4c-selection-report.md`.
+- [x] Lint, TypeScript, 35 tests, production build (27 outputs), Phase 4B security smoke and four route/header assertions passed in the clean verification checkout.
+- [ ] Perform responsive browser QA, keyboard/focus and storage interaction review. The Edge automation tool could not establish browser URL confidence; no screenshots were captured. Populated tray QA also waits on verified products.
+- [ ] Preserve separate Phase 3A browser/screenshots, media-rights/release and original-media backup gates. No Phase 4D or Phase 5 implementation.
 
 ## Phase 4D — Concierge backend
 
@@ -117,3 +141,12 @@ The catalogue contains editorial references only. It intentionally has no produc
 ## Phase 6 — Final QA and launch
 
 - [ ] Complete end-to-end, accessibility, responsive, security, performance, backup/restore, deployment, and launch review.
+
+## Phase 4B security audit (2026-11-24)
+
+- [x] Audit routes, query handling, rendering sinks, redirects, local media handling, environment-secret patterns, and dependency inventory.
+- [x] Add shared response controls, constrain local image optimization to `/media/**`, and enforce canonical collection and unpublished-product route behavior at the request boundary.
+- [x] Add automated security regression tests and a production HTTP smoke script.
+- [x] Record dependency audit, production checks, residual controls and limits in `docs/phase4b-security-report.md`.
+- [ ] CSP enforcement and HSTS activation remain deployment decisions after nonce-capable rendering and a real HTTPS domain are available.
+- [ ] Phase 3A browser screenshots, keyboard/focus, console and video verification; rights/releases for all 27 media files; independent original-media backup remain open. Phase 3A is not closed.

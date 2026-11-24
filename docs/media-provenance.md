@@ -42,3 +42,13 @@ All destinations below are unchanged byte-for-byte copies of the corresponding o
 | AA-0084 | `Ruby_and_diamond_pendant_necklace_4d701161_2K-unmarked.jpg` | `C:\jwellery\photo\Ruby_and_diamond_pendant_necklace_4d701161_2K-unmarked.jpg` | `public/media/phase2/aa-0084.jpg` | 436040 | `b3a901df1bd95b0f1a71244ea39b0e41988f22fb85ee9e9f3db1376a54d10644` | Ruby and High Jewellery editorial concept. Status: NEEDS_REVIEW; rights and product facts are not verified. |
 | AA-0092 | `Sapphire_pendant_necklace_on_slate_3c843f3c_2K-unmarked.jpg` | `C:\jwellery\photo\Sapphire_pendant_necklace_on_slate_3c843f3c_2K-unmarked.jpg` | `public/media/phase2/aa-0092.jpg` | 430627 | `40a1ee51bf313d4be0a036bbcacfc0fccb105bfc95f4aebee8ff656d99e72dd4` | Sapphire editorial concept. Status: NEEDS_REVIEW; rights and product facts are not verified. |
 | AA-0098 | `Woman_placing_necklace_in_box_3602a130_1080p-clean.mp4` | `C:\jwellery\photo\Woman_placing_necklace_in_box_3602a130_1080p-clean.mp4` | `public/media/phase2/aa-0098.mp4` | 5204869 | `c761a13ac7e65ff6b09c0f4b969bcf2af522c20417aff6d38fbc7488e26420df` | Editorial film placement per `video-placement.md`; user-controlled playback.. Status: NEEDS_REVIEW; rights and product facts are not verified. |
+
+## Derived presentation assets
+
+These are app-only derivatives. The original files in `C:\jwellery\photo` remain untouched. Each derivative uses the source material identified below; SHA-256 values describe the committed output files.
+
+| Asset ID | Source app asset | Method / sampled frame | Destination | Bytes | Output dimensions | SHA-256 | Rights/publication state |
+|---|---|---|---|---:|---|---|---|
+| AA-0099 | AA-0001 (`aa-0001.jpg`) | Center-right 4:5 crop, left=1120, top=0, width=1229, height=1536; JPEG quality 90 | `public/media/phase2/aa-0001-mobile.jpg` | 109906 | 1229x1536 | `3fe821efae20260aca562aead146bf92428f9d161f61e9d78177d8d7953e51b1` | Inherited source rights UNKNOWN; do not publish commercially pending review. |
+| AA-0100 | AA-0098 (`aa-0098.mp4`) | FFmpeg frame extract at 5.0 sec; JPEG quality 2 | `public/media/phase2/posters/aa-0098-poster.jpg` | 87481 | 1280x720 | `3a4d92c32cb88c79ae864d8b88519de3b2fcd8cc2a35b302639a1ace04915de0` | Inherited video rights and depicted-person release UNKNOWN; do not publish commercially pending review. |
+| AA-0101 | AA-0003 (`aa-0003.mp4`) | FFmpeg frame extract at 4.0 sec; JPEG quality 2 | `public/media/phase2/posters/aa-0003-poster.jpg` | 72317 | 1280x720 | `8adf3fdf6e9463fbce11e7d77501589e4797ac5d4e4ead42314825a2b8d5c9b5` | Inherited video rights UNKNOWN; do not publish commercially pending review. |

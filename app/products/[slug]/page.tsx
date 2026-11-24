@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ProductGallery } from "@/components/discovery/product-gallery";
+import { AddToSelection } from "@/components/selection/selection-provider";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { editorialAssets, verifiedProducts } from "@/lib/catalogue";
@@ -60,11 +61,11 @@ export default async function ProductPage({ params }: ProductPageProps) {
               {product.specifications.map((spec) => <div key={spec.name}><dt>{spec.name}</dt><dd>{spec.value}{spec.unit ? " " + spec.unit : ""}</dd></div>)}
             </dl>
             <p className="product-evidence-note">Specifications shown are drawn from approved product records and supporting evidence.</p>
-            <div className="product-detail-actions"><Link className="button button--dark" href="/collections">Explore the collections</Link></div>
+            <div className="product-detail-actions"><AddToSelection product={product} /><Link className="button button--dark" href="/collections">Explore the collections</Link></div>
             <div className="product-collection-links">{product.collectionSlugs.map((collection) => <Link href={"/collections/" + collection} key={collection}>{collection.replaceAll("-", " ")}</Link>)}</div>
           </div>
         </article>
-        {films.length ? <section className="product-story section-wrap"><p className="eyebrow">The story behind the piece</p><h2 className="section-title">Craft, <em>considered.</em></h2><div className="product-film-grid">{films.map((film) => <figure key={film.id}><div className="film-frame"><Image alt="" fill sizes="(max-width: 767px) 90vw, 70vw" src={film.poster} /><video aria-label={film.placement} controls playsInline preload="none" poster={film.poster}><source src={film.src} type="video/mp4" />This editorial film could not be played. Its approved poster remains available above.</video></div><figcaption>{film.note}</figcaption></figure>)}</div></section> : null}
+        {films.length ? <section className="product-story section-wrap"><p className="eyebrow">The story behind the piece</p><h2 className="section-title">Craft, <em>considered.</em></h2><div className="product-film-grid">{films.map((film) => <figure key={film.id}><div className="film-frame"><Image alt="" fill sizes="(max-width: 767px) 90vw, 70vw" src={film.poster} /><video aria-label={film.placement} controls playsInline preload="none"><source src={film.src} type="video/mp4" />This editorial film could not be played. Its image remains available above.</video></div><figcaption>{film.note}</figcaption></figure>)}</div></section> : null}
         <section className="related-creations section-wrap"><div><p className="eyebrow">Continue exploring</p><h2 className="section-title">A related <em>study.</em></h2></div><Link href="/collections">Return to the collections <span aria-hidden="true">→</span></Link></section>
       </main>
       <SiteFooter />

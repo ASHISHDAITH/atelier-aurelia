@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-11-24 — Phase 4A measured performance work
+
+- Recorded three-run production Lighthouse medians for desktop and simulated mobile across Home, Gifts, Women, High Jewellery and Search, with compressed reports and Turbopack analyzer exports under `docs/performance/evidence/`.
+- Corrected collection image `sizes` to match the two-column card layout and adjusted the editorial poster sizes. Audited routes show substantially lower collection image transfer, especially on mobile.
+- Prioritized each route's measured hero/LCP image and removed duplicate eager native video poster fetches where the separately mapped, Next-optimized poster image is already rendered; source video and poster mappings remain unchanged.
+- Preserved design, content and client boundaries. Lint, TypeScript, 13 tests and production build pass in a clean archive checkout; see `docs/phase4a-performance-report.md` for environment limitations, noisy lab metrics and remaining gates. Manual browser QA, media rights/releases and original-media backup remain pending. No Phase 4B/4C/4D work started.
+
+## 2026-11-24 — Phase 3A.3 Gift mobile hero and editorial films
+
+- Added a Gift-only 4:5 mobile art-directed hero and a separate copy panel below it. Desktop retains the original landscape image source; other collection layouts are unchanged.
+- Added unique local posters for AA-0098 (5.0 sec, preparation) and AA-0003 (4.0 sec, final presentation). Films remain user initiated with native controls and no preload.
+- Added regression coverage and documented derivatives and UNKNOWN rights. Browser screenshots, real playback, keyboard/focus, console, overflow and rights/release checks remain pending. Phase 3A remains open; no Phase 4 work started.
+
 ## 2026-11-24 — Private GitHub code backup
 
 - Created and verified `ASHISHDAITH/atelier-aurelia` as a private repository and configured the local `origin` remote over HTTPS.
@@ -61,3 +74,15 @@
 - No product catalogue, shopping flow, booking form, backend, or account functionality was added.
 - `npm run typecheck`, `npm run lint`, and `npm run build` pass. The production build statically prerenders `/`, `/_not-found`, and `/icon.svg`.
 - Phase 0 independent physical backup remains pending; this session did not modify the original masters or recovery records.
+
+## 2026-11-24 — Phase 4B security audit
+
+- Added shared security response headers, a restrictive report-only CSP, local image optimizer path allowlisting, and request-boundary allowlists for collection/product routes. Unknown and nested collection/product paths now return explicit 404 responses, including under streamed rendering.
+- Added security regression tests and a built-in Node production smoke script. No dependencies or lockfile changes were required. Full and production-only npm audits reported zero advisories.
+- Verification details and deployment limits are in `docs/phase4b-security-report.md`. CSP is report-only after 17 expected inline Next bootstrap notices; HSTS awaits HTTPS configuration. Phase 3A browser/publication gates remain open.
+
+## 2026-11-24 — Phase 4C private selection and comparison
+
+- Added a local-only selection tray capped at six validated active products, a dedicated selection page and a side-by-side documented-facts comparison.
+- Persisted a versioned list of product IDs only; malformed, stale, duplicate, unpublished and over-capacity values are normalized. Browser storage failure falls back to in-memory state and storage events synchronize tabs.
+- The production catalogue remains empty. No editorial reference has an Add to Selection control; selection and comparison routes present honest empty states until verified products exist. Automated and build results are recorded in `docs/phase4c-selection-report.md`.

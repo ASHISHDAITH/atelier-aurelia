@@ -3,11 +3,13 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { mobileNavGroups, mobileNavUtilityLinks } from "@/lib/site-config";
+import { useSelection } from "@/components/selection/selection-provider";
 
 export function MobileNavigation() {
   const [isOpen, setIsOpen] = useState(false);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const firstLinkRef = useRef<HTMLAnchorElement>(null);
+  const selection = useSelection();
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -53,6 +55,7 @@ export function MobileNavigation() {
               {link.label}<span aria-hidden="true">→</span>
             </Link>
           ))}
+          <button aria-label={`Open saved selection, ${selection.count} of 6 pieces`} className="mobile-selection-action" onClick={() => { selection.openDrawer(document.querySelector(".mobile-menu-toggle")); setIsOpen(false); }} type="button">Selection <span aria-hidden="true">· {selection.count}/6</span></button>
         </div>
         <nav aria-label="Mobile navigation" className="mobile-dialog-nav">
           {mobileNavGroups.map((group, groupIndex) => (

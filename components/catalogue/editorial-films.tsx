@@ -1,6 +1,8 @@
 import Image from "next/image";
 import { getVideo } from "@/lib/media-manifest";
 
+const posterSizes = "(max-width: 767px) 88vw, (max-width: 1199px) 46vw, 40vw";
+
 export function EditorialFilms({ ids, collectionSlug }: { ids: string[]; collectionSlug: string }) {
   const films = ids.map(getVideo).filter((film) => film !== undefined);
   if (!films.length) return null;
@@ -21,8 +23,8 @@ export function EditorialFilms({ ids, collectionSlug }: { ids: string[]; collect
           {films.map((film) => (
             <article className="film-card" key={film.id}>
               <div className="film-frame">
-                <Image alt="" fill sizes="(max-width: 767px) 88vw, 70vw" src={film.poster} />
-                <video aria-label={`${film.id} editorial film`} controls playsInline preload="none" poster={film.poster}>
+                <Image alt="" fill sizes={posterSizes} src={film.poster} />
+                <video aria-label={`${film.id} editorial film`} controls playsInline preload="none">
                   <source src={film.src} type="video/mp4" />
                   Your browser does not support embedded video.
                 </video>

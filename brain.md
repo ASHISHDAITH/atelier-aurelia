@@ -84,3 +84,31 @@ Historical palette references: Warm Ivory `#EDE7DC`, Parchment `#D8CCBA`, Espres
 - The two exact Latin variable font resources already emitted by the previous Next Google font build were copied unchanged from ignored `.next/dev/static/media` into `app/fonts/`; their SHA-256 hashes matched at copy time. Cormorant Garamond and Manrope retain the original family roles, CSS variables, and used 400/500/600 weights. No package dependency was added.
 - `app/layout.tsx` now uses `next/font/local`, removing the build-time Google Fonts request. OFL-1.1 license and attribution are committed alongside the files.
 - Verification and route results are recorded in `docs/quality-gates.md` and `docs/phase3a-release-readiness-report.md`. Browser QA and media rights/releases remain pending. The private GitHub backup was completed on 2026-11-24; see the dated verification entry in the release-readiness report. Phase 3A remains open; no Phase 4 work has started.
+
+## Phase 3A.3 Gift mobile hero and film posters (2026-11-24)
+
+- Gift mobile uses dedicated AA-0099 4:5 art direction cropped from AA-0001; the landscape desktop image source and other collection compositions remain unchanged in source. Mobile places title, copy and link below the image on a dark panel.
+- Gift films preserve AA-0098 preparation then AA-0003 final presentation, now with unique local frame posters AA-0100 (5.0 sec) and AA-0101 (4.0 sec). Playback remains native, user initiated, inline and `preload="none"`.
+- Regression coverage verifies Gift ordering, unique local posters and unchanged non-Gift poster mappings. Derivative dimensions, hashes, methods and UNKNOWN rights are documented.
+- Desktop/mobile browser review, genuine screenshots, playback, keyboard/focus, console and overflow checks remain pending. Phase 3A remains open; no Phase 4 work started.
+
+## Phase 4A performance engineering (2026-11-24)
+
+- Started from clean Phase 3A.3 commit `42b6ce1` on local branch `feat/phase-4a-performance`; previous commits and the private remote history were not rewritten. No push or merge occurred.
+- Production baseline and final audits cover `/`, `/collections/gifts`, `/collections/women`, `/collections/high-jewellery`, and `/search`, three Lighthouse runs per route in desktop and simulated-mobile profiles. Raw JSON reports and baseline/final Turbopack graph exports are retained in `docs/performance/evidence/`; medians and caveats are in `docs/phase4a-performance-report.md`.
+- `next/image` collection `sizes` now match the actual two-column mobile card grid; editorial posters use responsive dimensions; measured route LCP images load eagerly with high fetch priority. Removing duplicate native `video poster` requests leaves the separately mapped optimized image as its visible poster layer. Source media, Gift poster IDs/order and video behavior are unchanged.
+- Collection image transfer decreased 76–89% in the tested mobile Gifts/Women/High Jewellery routes; home desktop image bytes decreased about 84.5%. Final mobile LCP: Home 2,938 ms, Gifts 3,075 ms, Women 2,152 ms and High Jewellery 2,136 ms. Scores/TBT varied; these lab results do not establish field INP/CWV.
+- Lint, typecheck, 13 tests and production build passed in a clean archive checkout. Reinstall in the primary folder is still blocked by Windows `EPERM` on its existing SWC native binary; the package files remain unchanged. Browser manual QA is deferred. All 27 media rights/releases and independent original-media backup remain pending. Phase 3A stays open; no Phase 4B/4C/4D work started.
+
+## Phase 4B security audit (2026-11-24)
+
+- Audited the static/editorial attack surface, dependency tree and production behavior. Added shared response headers, report-only CSP, local image optimizer restrictions and explicit route allowlists; added security tests and production smoke coverage.
+- `npm audit` and `npm audit --omit=dev` reported zero advisories. Lint, typecheck, 18 tests, production build (25 static pages) and security smoke passed in a clean archive checkout. See `docs/phase4b-security-report.md` for precise output and environmental caveat.
+- CSP remains report-only after observed inline Next bootstrap notices; HSTS awaits a real HTTPS deployment. Browser evidence, media rights/releases and independent original-media backup remain open. Phase 3A remains open.
+
+## Phase 4C private selection (2026-11-24)
+
+- Added a six-item device-local selection tray and side-by-side comparison routes. Versioned localStorage holds stable product IDs only; IDs are revalidated against active records on hydration and cross-tab changes.
+- `verifiedProducts` remains empty. No production test products are introduced; editorial cards receive no selection action and the selection/compare routes render designed empty states.
+- The comparison uses only validated product fields and labels absent optional facts “Not provided”; zero price and null price retain distinct meanings. Architecture and privacy details are in `docs/phase4c-selection-report.md`.
+- Browser storage is best-effort, unencrypted local browser storage. No accounts, cookies, API, backend or analytics were added. Phase 3A manual QA, rights/releases and independent original-media backup remain open.

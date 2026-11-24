@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { SelectionProvider } from "@/components/selection/selection-provider";
+import { editorialAssets, verifiedProducts } from "@/lib/catalogue";
+import { getApprovedProductImages, getPublishedProducts } from "@/lib/discovery";
 import "./globals.css";
 
 const editorialFont = localFont({
@@ -56,13 +59,17 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const selectionProducts = getPublishedProducts(verifiedProducts).flatMap((product) => {
+    const image = getApprovedProductImages(product, editorialAssets)[0];
+    return image ? [{ product, image }] : [];
+  });
   return (
     <html lang="en" className={`${editorialFont.variable} ${interfaceFont.variable}`}>
       <body>
         <a className="skip-link" href="#main-content">
           Skip to content
         </a>
-        {children}
+        <SelectionProvider products={selectionProducts}>{children}</SelectionProvider>
       </body>
     </html>
   );

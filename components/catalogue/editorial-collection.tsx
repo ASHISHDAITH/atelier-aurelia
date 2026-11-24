@@ -50,7 +50,7 @@ export function EditorialCollection({ slug }: { slug: string }) {
       {visible.length ? <div className="catalogue-grid">
         {visible.map((asset: EditorialAsset) => (
           <article className="catalogue-card" key={asset.id}>
-            <div className="catalogue-image"><Image alt={asset.alt} fill sizes="(max-width: 767px) 88vw, (max-width: 1023px) 43vw, 30vw" src={asset.image} /></div>
+            <div className="catalogue-image"><Image alt={asset.alt} fill sizes="(max-width: 767px) 46vw, (max-width: 1023px) 43vw, 30vw" src={asset.image} /></div>
             <div className="catalogue-card-copy">
               <p className="catalogue-card-id">{asset.id} · Editorial study</p>
               <h3>{asset.title}</h3>
