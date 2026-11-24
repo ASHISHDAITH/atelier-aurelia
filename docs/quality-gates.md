@@ -105,9 +105,9 @@ Browser visual/interaction QA and media rights/releases remain open; Phase 3A is
 | Automated tests | `npm.cmd test`: 13 passed, 0 failed. |
 | Production build | `npm.cmd run build` passed; Next generated all 25 static pages and route outputs. |
 | Production HTTP/cache smoke check | HEAD returned 200 for home, local font, Next-optimized image and hero MP4. Observed headers and caveats are recorded in the performance report. |
-| Measured corrections | Mobile two-column image `sizes` corrected; route hero image priority aligned with LCP; duplicate eager native video poster fetches removed while separate optimized poster images and Gift poster mappings remain. Collection image transfer decreased 87–92% for the audited mobile routes. |
+| Measured corrections | Mobile two-column image `sizes` corrected; route LCP images are eager and high priority; duplicate eager native video poster fetches removed while separate optimized poster images and Gift poster mappings remain. Collection image transfer decreased 76–89% for the audited mobile routes. |
 | Primary worktree install limitation | `npm.cmd ci` failed with Windows `EPERM` unlinking the existing Next SWC binary. No dependency lockfile changes were made. Reproducible checks/build/audits completed in a clean archive checkout of the identical baseline and source. |
-| Remaining performance limits | Final simulated-mobile LCP medians: Home 2,800 ms, Gifts 3,239 ms, High Jewellery 3,152 ms. Mobile TBT/score was noisy. Desktop hero autoplay media remains a measured, timing-variable exception. No field INP claim. |
+| Remaining performance limits | Final simulated-mobile LCP medians: Home 2,938 ms and Gifts 3,075 ms. Women (2,152 ms) and High Jewellery (2,136 ms) meet the lab diagnostic threshold. Mobile TBT/score was noisy. Desktop hero autoplay media remains a measured, timing-variable exception. No field INP claim. |
 | Browser/publication gates | Manual desktop/mobile visual inspection and genuine screenshots remain deferred; keyboard/focus, console and real video playback are pending. Rights/releases remain UNKNOWN for all 27 media files; independent original-media backup remains pending. Phase 3A is open; no Phase 4B/4C/4D work started. |
 
 ## Phase 3A.3 Gift mobile correction

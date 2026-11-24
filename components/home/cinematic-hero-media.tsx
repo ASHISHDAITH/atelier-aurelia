@@ -72,7 +72,7 @@ export function CinematicHeroMedia() {
       <Image
         alt=""
         fill
-        preload
+        loading="eager"
         fetchPriority="high"
         sizes="100vw"
         src={poster}

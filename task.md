@@ -109,11 +109,11 @@ The catalogue contains editorial references only. It intentionally has no produc
 
 - [x] Preserve Phase 3A.3 commit `42b6ce1` and create local branch `feat/phase-4a-performance`.
 - [x] Record three-run desktop and simulated-mobile Lighthouse medians for five production routes before and after measured changes; preserve reports and analyzer exports in `docs/performance/evidence/`.
-- [x] Correct responsive image `sizes`, high-priority route LCP image delivery, and duplicate eager native video poster requests while preserving mapped poster images and media files.
+- [x] Correct responsive image `sizes`, eager/high-priority route LCP image delivery, and duplicate eager native video poster requests while preserving mapped poster images and media files.
 - [x] Review Turbopack module graphs, route resource transfers, video loading, CSS/fonts and production cache headers; no dependency, asset or architecture changes were needed.
 - [x] Run lint, typecheck, 13 tests and production build; all passed in a clean archive checkout of the same baseline plus final source. The primary worktree's `npm ci` remains blocked by Windows `EPERM` on its existing SWC binary; see the report.
 - [x] Document results, budget and caveats in `docs/phase4a-performance-report.md`.
-- [ ] Recheck mobile LCP on Home, Gifts and High Jewellery; current lab medians remain above 2,500 ms.
+- [ ] Continue LCP investigation on Home and Gifts; their current simulated-mobile medians remain above 2,500 ms. Women and High Jewellery are below this lab diagnostic threshold.
 - [ ] Complete manual desktop/mobile browser visual inspection, genuine screenshots, keyboard/focus, console and real video playback. This remains deferred; no screenshots or visual sign-off are claimed.
 - [ ] Resolve rights/releases for all 27 application media files and verify an independent backup of original media. Phase 3A remains open; no Phase 4B/4C/4D work started.
 

@@ -46,7 +46,7 @@ export default async function CollectionPage({ params, searchParams }: Collectio
       <SiteHeader />
       <main id="main-content" tabIndex={-1}>
         <section className={`collection-hero${cover ? "" : " collection-hero--no-image"}${isGiftCollection ? " collection-hero--gifts" : ""}`} aria-labelledby="collection-title">
-          {cover ? <div className="collection-hero-image">{isGiftCollection && giftDesktopImage && giftMobileImage ? <picture><source media="(max-width: 767px)" srcSet={giftMobileImage.srcSet} sizes={giftMobileImage.sizes} /><img {...giftDesktopImage} alt="" /></picture> : <Image alt="" fill preload fetchPriority="high" sizes="100vw" src={cover.image} />}</div> : null}
+          {cover ? <div className="collection-hero-image">{isGiftCollection && giftDesktopImage && giftMobileImage ? <picture><source media="(max-width: 767px)" srcSet={giftMobileImage.srcSet} sizes={giftMobileImage.sizes} /><img {...giftDesktopImage} alt="" /></picture> : <Image alt="" fill loading="eager" fetchPriority="high" sizes="100vw" src={cover.image} />}</div> : null}
           <div className="collection-hero-shade" />
           <div className="collection-hero-copy">
             <p className="eyebrow">{collection.eyebrow}</p>
