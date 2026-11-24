@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-11-24 — Phase 4A measured performance work
+
+- Recorded three-run production Lighthouse medians for desktop and simulated mobile across Home, Gifts, Women, High Jewellery and Search, with compressed reports and Turbopack analyzer exports under `docs/performance/evidence/`.
+- Corrected collection image `sizes` to match the two-column card layout and adjusted the editorial poster sizes. Audited routes show substantially lower collection image transfer, especially on mobile.
+- Prioritized each route's measured hero/LCP image and removed duplicate eager native video poster fetches where the separately mapped, Next-optimized poster image is already rendered; source video and poster mappings remain unchanged.
+- Preserved design, content and client boundaries. Lint, TypeScript, 13 tests and production build pass in a clean archive checkout; see `docs/phase4a-performance-report.md` for environment limitations, noisy lab metrics and remaining gates. Manual browser QA, media rights/releases and original-media backup remain pending. No Phase 4B/4C/4D work started.
+
 ## 2026-11-24 — Phase 3A.3 Gift mobile hero and editorial films
 
 - Added a Gift-only 4:5 mobile art-directed hero and a separate copy panel below it. Desktop retains the original landscape image source; other collection layouts are unchanged.

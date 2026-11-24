@@ -93,6 +93,23 @@ AA-0065 has a source-reviewed start/end pose difference that may make the loop s
 
 Browser visual/interaction QA and media rights/releases remain open; Phase 3A is not closed.
 
+## Phase 4A performance verification (2026-11-24)
+
+| Gate | Actual result |
+|---|---|
+| Baseline | Clean archive of `42b6ce1`; production build and 30 Lighthouse audits (5 routes × desktop/mobile × 3 runs). |
+| Final audit | Same browser, host, production mode, simulated mobile and audit procedure; 30 final reports. Medians and full route/profile values are in `docs/phase4a-performance-report.md`; raw reports are in `docs/performance/evidence/lighthouse-baseline.tar.gz` and `lighthouse-final.tar.gz`. |
+| Lighthouse browser | Chrome Headless 158 / Lighthouse 13.6.0. No failed network requests in the final audit set. These are lab metrics, not field CWV or INP. |
+| Lint | `npm.cmd run lint` passed in a clean archive checkout of the baseline plus final source. |
+| TypeScript | `npm.cmd run typecheck` passed in the same clean checkout. |
+| Automated tests | `npm.cmd test`: 13 passed, 0 failed. |
+| Production build | `npm.cmd run build` passed; Next generated all 25 static pages and route outputs. |
+| Production HTTP/cache smoke check | HEAD returned 200 for home, local font, Next-optimized image and hero MP4. Observed headers and caveats are recorded in the performance report. |
+| Measured corrections | Mobile two-column image `sizes` corrected; route hero image priority aligned with LCP; duplicate eager native video poster fetches removed while separate optimized poster images and Gift poster mappings remain. Collection image transfer decreased 87–92% for the audited mobile routes. |
+| Primary worktree install limitation | `npm.cmd ci` failed with Windows `EPERM` unlinking the existing Next SWC binary. No dependency lockfile changes were made. Reproducible checks/build/audits completed in a clean archive checkout of the identical baseline and source. |
+| Remaining performance limits | Final simulated-mobile LCP medians: Home 2,800 ms, Gifts 3,239 ms, High Jewellery 3,152 ms. Mobile TBT/score was noisy. Desktop hero autoplay media remains a measured, timing-variable exception. No field INP claim. |
+| Browser/publication gates | Manual desktop/mobile visual inspection and genuine screenshots remain deferred; keyboard/focus, console and real video playback are pending. Rights/releases remain UNKNOWN for all 27 media files; independent original-media backup remains pending. Phase 3A is open; no Phase 4B/4C/4D work started. |
+
 ## Phase 3A.3 Gift mobile correction
 
 Source inspection confirms the desktop hero still uses the original AA-0001 landscape asset; the mobile `<picture>` selects AA-0099 up to 767px. This is not visual browser verification. Manual Edge checks remain required: inspect `/collections/gifts` at 1440x900, 390x844 and 360x800, plus widths 320, 360, 375, 390, 414 and 430px; check framing, copy panel, no horizontal overflow, both poster frames, user-initiated playback, keyboard/focus, console and reduced-motion behavior. Capture genuine desktop/mobile screenshots. No browser automation or screenshots were performed. Rights and releases remain UNKNOWN.

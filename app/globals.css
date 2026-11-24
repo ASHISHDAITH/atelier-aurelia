@@ -104,7 +104,7 @@ img { display: block; }
 }
 .hero-media, .hero-shade { position: absolute; z-index: -1; inset: 0; }
 .hero-media img { object-fit: cover; object-position: 61% 43%; }
-.hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% center; transform: scale(1.1) translateX(3%); opacity: 0; transition: opacity 700ms ease; }
+.hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% center; transform: scale(1.1) translateX(3%); background: transparent; opacity: 0; transition: opacity 700ms ease; }
 .hero-video--playing { opacity: 1; }
 .hero-shade {
   z-index: 0;
@@ -301,7 +301,7 @@ img { display: block; }
 .film-card { min-width: 0; }
 .film-frame { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: var(--midnight); }
 .film-frame > img { object-fit: cover; opacity: 0.72; }
-.film-frame video { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.film-frame video { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; object-fit: cover; background: transparent; }
 .film-caption { padding-top: 0.8rem; }
 .film-caption > p:last-child { max-width: 38rem; margin: 0.45rem 0 0; color: rgb(237 231 220 / 72%); font-size: 0.72rem; line-height: 1.65; }
 .gift-sequence { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 0 0 2rem; padding: 0; list-style: none; }

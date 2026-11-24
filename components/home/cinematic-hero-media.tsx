@@ -72,7 +72,8 @@ export function CinematicHeroMedia() {
       <Image
         alt=""
         fill
-        priority
+        preload
+        fetchPriority="high"
         sizes="100vw"
         src={poster}
       />
@@ -87,7 +88,6 @@ export function CinematicHeroMedia() {
           onPause={() => setIsPlaying(false)}
           onPlaying={() => setIsPlaying(true)}
           playsInline
-          poster={poster}
           preload="metadata"
           ref={videoRef}
         >
