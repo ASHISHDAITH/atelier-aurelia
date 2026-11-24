@@ -105,3 +105,10 @@ Historical palette references: Warm Ivory `#EDE7DC`, Parchment `#D8CCBA`, Espres
 - Audited the static/editorial attack surface, dependency tree and production behavior. Added shared response headers, report-only CSP, local image optimizer restrictions and explicit route allowlists; added security tests and production smoke coverage.
 - `npm audit` and `npm audit --omit=dev` reported zero advisories. Lint, typecheck, 18 tests, production build (25 static pages) and security smoke passed in a clean archive checkout. See `docs/phase4b-security-report.md` for precise output and environmental caveat.
 - CSP remains report-only after observed inline Next bootstrap notices; HSTS awaits a real HTTPS deployment. Browser evidence, media rights/releases and independent original-media backup remain open. Phase 3A remains open.
+
+## Phase 4C private selection (2026-11-24)
+
+- Added a six-item device-local selection tray and side-by-side comparison routes. Versioned localStorage holds stable product IDs only; IDs are revalidated against active records on hydration and cross-tab changes.
+- `verifiedProducts` remains empty. No production test products are introduced; editorial cards receive no selection action and the selection/compare routes render designed empty states.
+- The comparison uses only validated product fields and labels absent optional facts “Not provided”; zero price and null price retain distinct meanings. Architecture and privacy details are in `docs/phase4c-selection-report.md`.
+- Browser storage is best-effort, unencrypted local browser storage. No accounts, cookies, API, backend or analytics were added. Phase 3A manual QA, rights/releases and independent original-media backup remain open.

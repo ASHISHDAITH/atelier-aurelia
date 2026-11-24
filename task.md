@@ -123,7 +123,12 @@ The catalogue contains editorial references only. It intentionally has no produc
 
 ## Phase 4C — Private Selection Tray
 
-- [ ] Add an accessible, persistent, six-piece selection and comparison experience.
+- [x] Add a locally persistent tray capped at six active verified product IDs, with no demo production records.
+- [x] Add accessible selection and side-by-side comparison routes, selected-product cards, remove/clear actions, and empty catalogue states.
+- [x] Test selection, validation, persistence helpers and comparison values with isolated fixtures; see `docs/phase4c-selection-report.md`.
+- [x] Lint, TypeScript, 35 tests, production build (27 outputs), Phase 4B security smoke and four route/header assertions passed in the clean verification checkout.
+- [ ] Perform responsive browser QA, keyboard/focus and storage interaction review. The Edge automation tool could not establish browser URL confidence; no screenshots were captured. Populated tray QA also waits on verified products.
+- [ ] Preserve separate Phase 3A browser/screenshots, media-rights/release and original-media backup gates. No Phase 4D or Phase 5 implementation.
 
 ## Phase 4D — Concierge backend
 

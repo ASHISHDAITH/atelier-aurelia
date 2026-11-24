@@ -1,4 +1,4 @@
-﻿# Quality Gates
+# Quality Gates
 
 Checks below separate completed command/HTTP evidence from browser and legal review that remains open. No Lighthouse metrics are reported because no valid run was made.
 
@@ -124,6 +124,15 @@ Source inspection confirms the desktop hero still uses the original AA-0001 land
 | Production build | `npm.cmd run build` passed. Next generated 25/25 static pages, including the collection route set. |
 | Git whitespace | `git diff --check` passed; Git reported expected working-copy LF-to-CRLF normalization notices. |
 | Browser evidence | Not performed. Genuine screenshots, viewport overflow, keyboard/focus, console and real video playback remain pending. |
+
+## Phase 4C — Private selection and comparison
+
+- Feature checks use test-only verified product fixtures. The production `verifiedProducts` list remains empty and the active-product selection boundary is derived from the existing validator.
+- `npm.cmd run lint` passed; `npm.cmd run typecheck` passed; `npm.cmd test` passed 35/35; `npm.cmd run build` passed and generated 27 static/prerender outputs; Phase 4B `npm.cmd run security:smoke` passed. These checks ran in the clean Phase 4A verification checkout because the primary worktree's installed ESLint/SWC dependencies are unavailable after the prior Windows EPERM issue.
+- Production HTTP checks confirmed `/selection` and `/selection/compare` return 200; unknown product and collection paths return 404. All four returned the expected `nosniff` and report-only CSP headers.
+- Manual viewport/layout and keyboard/focus checks are recorded separately from automated checks. A populated live tray cannot be demonstrated until verified products are approved; do not fabricate screenshots.
+- Phase 3A browser screenshots, media rights/releases and independent original-media backup remain pending. No Phase 4D, Phase 5 account or checkout work is included.
+- `git diff --check` result is recorded with the Phase 4C commit.
 
 ## Phase 4B — Security audit (2026-11-24)
 

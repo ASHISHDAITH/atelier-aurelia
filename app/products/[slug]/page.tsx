@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ProductGallery } from "@/components/discovery/product-gallery";
+import { AddToSelection } from "@/components/selection/selection-provider";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { editorialAssets, verifiedProducts } from "@/lib/catalogue";
@@ -60,7 +61,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
               {product.specifications.map((spec) => <div key={spec.name}><dt>{spec.name}</dt><dd>{spec.value}{spec.unit ? " " + spec.unit : ""}</dd></div>)}
             </dl>
             <p className="product-evidence-note">Specifications shown are drawn from approved product records and supporting evidence.</p>
-            <div className="product-detail-actions"><Link className="button button--dark" href="/collections">Explore the collections</Link></div>
+            <div className="product-detail-actions"><AddToSelection product={product} /><Link className="button button--dark" href="/collections">Explore the collections</Link></div>
             <div className="product-collection-links">{product.collectionSlugs.map((collection) => <Link href={"/collections/" + collection} key={collection}>{collection.replaceAll("-", " ")}</Link>)}</div>
           </div>
         </article>

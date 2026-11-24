@@ -44,3 +44,12 @@ The footer copyright year is a static token in `lib/site-config.ts`. The generat
 - `lib/security-config.ts` centralizes response headers and the tested route allowlists. The Next image optimizer is limited to local `/media/**` sources; remote image hosts are not enabled.
 - Security headers include nosniff, strict-origin referrer policy, frame denial, restricted permissions, and a report-only CSP. CSP is intentionally not enforced: the actual headless browser check recorded 17 expected report-only inline Next bootstrap notices. Nonce enforcement needs a rendering architecture that can issue per-request nonces.
 - HSTS is a deployment gate after a real HTTPS domain is configured. No accounts, API, payment, persistent user input, database, or external service are currently present.
+
+## Phase 4C private selection
+
+- `lib/selection.ts` contains deterministic six-item selection and comparison helpers. Every restored identifier is checked against server-provided products filtered through the existing active-record validator. Editorial assets are not in that product list.
+- The root layout supplies only validated active products with one approved primary image to `SelectionProvider`; no gallery or editorial asset dataset is copied into the client feature boundary. The current list is empty because `verifiedProducts` is empty.
+- The provider starts with an empty server-compatible state, reads browser storage after hydration, then persists the normalized version-1 `{ version, productIds }` payload. Reads/writes are guarded; storage denial/quota failure leaves the feature in memory. `storage` events synchronize tabs.
+- The local key is `atelier-aurelia:private-selection:v1`. It contains stable product IDs only, never contact details, notes, tokens or product copies. This is unencrypted browser storage and is not sent to the Maison.
+- `/selection` and `/selection/compare` are server-rendered route shells with small client content boundaries. Comparison presents a semantic table and scrolls within its own region on narrow screens; product facts are drawn only from validated product records and missing values remain “Not provided”.
+- A native modal dialog provides the shared tray, browser focus containment, Escape dismissal and opener-focus restoration. There is no server endpoint or account dependency.

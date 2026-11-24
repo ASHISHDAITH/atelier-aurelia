@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { SelectionTrigger } from "@/components/selection/selection-provider";
 import { useEffect, useRef } from "react";
 
 const jewelleryLinks = [
@@ -89,6 +90,7 @@ export function DesktopNavigation() {
         <Link className="nav-link" href="/collections/high-jewellery">High Jewellery</Link>
         <Link className="nav-link" href="/collections/maison">The Maison</Link>
         <Link className="nav-link" href="/#private-salon">Private Salon</Link>
+        <SelectionTrigger className="nav-link" />
         <Link aria-label="Search" className="nav-link search-nav-link" href="/search">⌕</Link>
       </div>
     </nav>

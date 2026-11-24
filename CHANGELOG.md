@@ -80,3 +80,9 @@
 - Added shared security response headers, a restrictive report-only CSP, local image optimizer path allowlisting, and request-boundary allowlists for collection/product routes. Unknown and nested collection/product paths now return explicit 404 responses, including under streamed rendering.
 - Added security regression tests and a built-in Node production smoke script. No dependencies or lockfile changes were required. Full and production-only npm audits reported zero advisories.
 - Verification details and deployment limits are in `docs/phase4b-security-report.md`. CSP is report-only after 17 expected inline Next bootstrap notices; HSTS awaits HTTPS configuration. Phase 3A browser/publication gates remain open.
+
+## 2026-11-24 — Phase 4C private selection and comparison
+
+- Added a local-only selection tray capped at six validated active products, a dedicated selection page and a side-by-side documented-facts comparison.
+- Persisted a versioned list of product IDs only; malformed, stale, duplicate, unpublished and over-capacity values are normalized. Browser storage failure falls back to in-memory state and storage events synchronize tabs.
+- The production catalogue remains empty. No editorial reference has an Add to Selection control; selection and comparison routes present honest empty states until verified products exist. Automated and build results are recorded in `docs/phase4c-selection-report.md`.
