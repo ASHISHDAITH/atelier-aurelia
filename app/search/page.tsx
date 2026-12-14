@@ -51,9 +51,7 @@ async function SearchResults({ searchParams }: SearchPageProps) {
 
   return (
     <>
-      <section className="search-hero section-wrap">
-        <p className="eyebrow">A more personal search</p>
-        <h1 className="section-title">Find what <em>speaks to you.</em></h1>
+      <section className="search-hero section-wrap" style={{ paddingTop: 0 }}>
         <form action="/search" className="search-form" method="get" role="search">
           <label htmlFor="catalogue-search">Search the verified catalogue</label>
           <div><input autoComplete="off" defaultValue={queryValue} id="catalogue-search" maxLength={80} name="q" placeholder="Try a jewellery form or gemstone" type="search" /><button className="button button--dark" type="submit">Search</button></div>
@@ -82,7 +80,7 @@ async function SearchResults({ searchParams }: SearchPageProps) {
 }
 
 function SearchFallback() {
-  return <section className="search-hero section-wrap"><p className="eyebrow">A more personal search</p><h1 className="section-title">Find what <em>speaks to you.</em></h1><p>Preparing catalogue search…</p></section>;
+  return <section aria-live="polite" className="search-hero section-wrap" style={{ minHeight: "42rem" }}><p>Preparing catalogue search…</p></section>;
 }
 
 export default function SearchPage({ searchParams }: SearchPageProps) {
@@ -90,6 +88,10 @@ export default function SearchPage({ searchParams }: SearchPageProps) {
     <>
       <SiteHeader />
       <main id="main-content" tabIndex={-1}>
+        <section className="search-hero section-wrap" style={{ paddingBottom: "1.25rem" }}>
+          <p className="eyebrow">A more personal search</p>
+          <h1 className="section-title">Find what <em>speaks to you.</em></h1>
+        </section>
         <Suspense fallback={<SearchFallback />}>
           <SearchResults searchParams={searchParams} />
         </Suspense>

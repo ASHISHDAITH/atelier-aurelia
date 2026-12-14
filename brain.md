@@ -1,5 +1,11 @@
 # Atelier Aurelia — Project Brain
 
+## Phase 27 — Complete Website QA, Performance Engineering & Accessibility Certification (2026-12-14)
+- **Engineering QA Status:** **PASS** (`77` routes inventoried, `0` defects, `71/71` internal links, `60/60` 12-viewport responsive checks with `0` overflow and `0` broken images, `16/16` `axe-core` WCAG 2.2 AA scans with `0` violations, `0` console/network errors).
+- **Lab Perf & Fixes:** Fixed `/search` duplicate `<h1>` + `CLS = 0.4395` streaming shift -> **`CLS = 0`**, fixed `320px` header crest overlap (`app/globals.css`), fixed `7` WCAG 2.5.3 `label-content-name-mismatch` items + `.announcement` `role="region"`, added `preload` on hero `<Image>` (`LCP 1248 ms -> 264 ms` desktop `/`).
+- **Field Web Vitals:** `NOT AVAILABLE — DOMAIN / FIELD DATA NOT CONFIGURED`.
+- **Preserved Release Blockers (Ready for Phase 28 Gate):** Phase 25 external/offsite backup, Phase 26 hosting/DNS/TLS/indexing lock, Phase 23 `80` media coverage findings + holds, Phase 24 empty verified catalogue (`verifiedProducts = []`, `publishedProductSlugs = []`), `98` master photos intact.
+
 ## Phase 26 — Production Infrastructure, Hosting & Security Hardening (2026-12-14)
 - **Classifications:** `APPLICATION SECURITY IMPLEMENTATION COMPLETE`; `HOSTING CONFIGURATION VERIFIED`: **BLOCKED** (no `.vercel/` or host config); `DOMAIN AND TLS VERIFIED`: **BLOCKED**; `SEARCH INDEXING APPROVED`: **BLOCKED (`Disallow: /`)**; `PRODUCTION DEPLOYMENT APPROVED`: **BLOCKED**.
 - **Hardening Implemented:**

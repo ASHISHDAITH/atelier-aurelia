@@ -1,5 +1,10 @@
 # Quality Gates
 
+## Phase 27 QA, performance & accessibility gates (2026-12-14)
+1. **WCAG 2.2 AA & Semantic Parity:** `axe-core` across primary categories (`1440x900`, `390x844`) maintains `0` violations; `BrandLockup`, hero toggles, and editorial cards preserve visible-label-in-name parity (`lib/phase27-qa.test.mjs`).
+2. **Lab Performance & Stability:** Desktop/mobile primary lab targets stay within `LCP <= 2500 ms` (`<= 264 ms` local) and `CLS <= 0.1` (`0` across all routes), with single `<h1>` and mobile reduced-motion video suppression intact. Field CrUX data stays marked unavailable until live domain deployment.
+3. **12-Viewport Zero-Overflow Matrix:** `scripts/phase27/run-phase27-qa.mjs` enforces `0` horizontal overflows (`1920x1080` down to `320x720`), `0` broken visible images, and `0` console/network errors.
+
 ## Phase 26 production infrastructure & security gates (2026-12-14)
 1. **Enforced CSP & Isolation Headers:** `lib/security-config.ts` enforces `Content-Security-Policy`, `COOP: same-origin`, `CORP: same-origin`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, and `Permissions-Policy`. HSTS (`max-age=31536000`) stays off unless `ATELIER_ENABLE_HSTS=true` and `isVerifiedCanonicalOrigin()` pass.
 2. **Prelaunch Indexing Lock:** `evaluateIndexingGate()` keeps `/robots.txt` `Disallow: /` and `/sitemap.xml` empty until canonical HTTPS domain, HSTS, search opt-in, and Phase 28 approval all evaluate `true`.

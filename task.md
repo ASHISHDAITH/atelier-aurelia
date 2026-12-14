@@ -1,5 +1,12 @@
 # Atelier Aurelia — Milestones
 
+## Phase 27 — Complete Website QA, Performance Engineering & Accessibility Certification (2026-12-14)
+- [x] Inventoried and probed all `77` routes + `71` internal links (`docs/phase27/route-inventory.csv`, `0` defects)
+- [x] Measured and optimized lab performance (`LCP 264 ms` desktop `/`, `/search` `CLS 0.4395 -> 0.000`) -> `docs/phase27/performance-baseline.md`, `performance-optimization-report.md`
+- [x] Remediated `axe-core` WCAG 2.2 AA violations (`0` violations across `16` scans) & verified keyboard focus/return + reduced motion -> `docs/phase27/accessibility-audit.md`, `accessibility-remediation-register.csv`
+- [x] Passed 12-viewport responsive matrix (`1920` down to `320px`, fixing `320px` header overlap), 8 E2E journeys, media/SEO/security regressions, and added `lib/phase27-qa.test.mjs`
+- [ ] Phase 28 Commercial Launch Blockers (Owner Action): External backup, hosting/DNS/TLS, field Core Web Vitals, media rights/coverage closure, verified product catalogue -> `docs/phase27/phase27-owner-actions.md`
+
 ## Phase 26 — Production Infrastructure, Hosting & Security Hardening (2026-12-14)
 - [x] Full architecture, dependency (`0` npm vulns), and attack-surface security audit (`docs/phase26/production-architecture-audit.md`, `application-security-audit.md`, `dependency-security-report.md`)
 - [x] Server-only environment variable contract (`lib/env-contract.ts`, `.env.example`, `docs/phase26/environment-configuration.md`)

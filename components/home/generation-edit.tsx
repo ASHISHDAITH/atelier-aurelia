@@ -63,7 +63,6 @@ export function GenerationEdit() {
 
             return (
               <Link
-                aria-label={`Explore ${path.audience} editorial path`}
                 className={`generation-card ${path.treatment}`}
                 href={path.route}
                 key={path.imageId}

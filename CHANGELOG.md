@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-14 — Phase 27 Complete Website QA, Performance Engineering & Accessibility Certification
+- Fixed `/search` duplicate `<h1>` and streaming `CLS = 0.4395 -> 0` by moving primary heading outside `<Suspense>` and reserving fallback height (`app/search/page.tsx`).
+- Remediated WCAG 2.5.3 `label-content-name-mismatch` (`BrandLockup`, `.hero-video-toggle`, `GenerationEdit`, `.current-edit-feature-image`), added `role="region"` to `.announcement` (`components/layout/site-header.tsx`), achieving `0` `axe-core` violations across `16` scans.
+- Enabled Next.js 16 `preload` on primary hero `<Image>` (`components/home/cinematic-hero-media.tsx`, `app/collections/[slug]/page.tsx`) improving desktop `/` lab LCP from `1248 ms` to `264 ms`, and resolved `320px` narrow mobile header crest overlap (`app/globals.css`).
+- Added reusable Phase 27 QA suite (`scripts/phase27/{audit-media-assets.mjs,run-phase27-qa.mjs}`), `lib/phase27-qa.test.mjs` (`66/66` total unit tests passing), and 13 certification reports in `docs/phase27/`.
+
 ## 2026-12-14 — Phase 26 Production Infrastructure, Hosting & Security Hardening
 - Created server-only environment variable contract (`lib/env-contract.ts`, `.env.example`) removing hardcoded fallback domains from `app/layout.tsx` and `app/products/[slug]/page.tsx`.
 - Graduated security headers (`lib/security-config.ts`, `scripts/security-smoke-test.mjs`) to enforced `Content-Security-Policy`, added `Cross-Origin-Opener-Policy: same-origin` and `Cross-Origin-Resource-Policy: same-origin`, and gated `Strict-Transport-Security` strictly on verified HTTPS production flags.

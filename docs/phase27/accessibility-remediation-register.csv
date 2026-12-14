@@ -1,0 +1,7 @@
+finding_id,rule_id,wcag_criterion,impact,affected_selector,route_scope,baseline_status,remediation_action,post_fix_status
+A11Y-001,label-content-name-mismatch,2.5.3 Label in Name,serious,.brand-lockup,Header and footer across all routes,FAIL,Removed mismatched aria-label='Atelier Aurelia home' and appended sr-only ' — Home' preserving visible brand lockup text at start of accessible name,PASS
+A11Y-002,label-content-name-mismatch,2.5.3 Label in Name,serious,.hero-video-toggle,Homepage (/),FAIL,Removed mismatched 'campaign film' aria-label and appended sr-only ' (hero editorial video)' matching visible 'Pause film' / 'Play film' / 'Retry film',PASS
+A11Y-003,label-content-name-mismatch,2.5.3 Label in Name,serious,.generation-card--*,Homepage (/),FAIL,Removed overriding aria-label on GenerationEdit card links so visible audience label and descriptor lead accessible name,PASS
+A11Y-004,label-content-name-mismatch,2.5.3 Label in Name,serious,.current-edit-feature-image,/collections,FAIL,Replaced overriding aria-label with leading sr-only 'Explore Sculptural Forms — ' before visible span text,PASS
+A11Y-005,region,Best Practice Landmark,moderate,.announcement,All routes,FAIL,Added role='region' and aria-label='House announcement' onto announcement bar preserving sticky header behavior,PASS
+A11Y-006,page-has-heading-one-unique,1.3.1 / 2.4.6 Headings,moderate,h1 on /search,/search,FAIL,Moved primary h1 outside Suspense fallback so SSR and hydrated DOM render strictly one h1,PASS

@@ -100,7 +100,7 @@ export function CinematicHeroMedia() {
         <Image
           alt=""
           fill
-          loading="eager"
+          preload
           fetchPriority="high"
           sizes="100vw"
           src={poster}
@@ -124,7 +124,6 @@ export function CinematicHeroMedia() {
         ) : null}
       </div>
       <button
-        aria-label={isPlaying ? "Pause campaign film" : playbackFailed ? "Retry campaign film" : "Play campaign film"}
         aria-pressed={isPlaying}
         className="hero-video-toggle"
         onClick={togglePlayback}
@@ -132,6 +131,7 @@ export function CinematicHeroMedia() {
       >
         <span aria-hidden="true">{isPlaying ? "Ⅱ" : "▶"}</span>
         {isPlaying ? "Pause film" : playbackFailed ? "Retry film" : "Play film"}
+        <span className="sr-only"> (hero editorial video)</span>
       </button>
     </>
   );

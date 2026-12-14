@@ -853,6 +853,32 @@ img {
   }
 }
 
+@media (max-width: 359px) {
+  .header-inner {
+    grid-template-columns: auto 1fr;
+  }
+
+  .header-spacer {
+    display: none;
+  }
+
+  .header-inner > .brand-lockup {
+    justify-self: end;
+    gap: 0.45rem;
+  }
+
+  .brand-mark {
+    width: 1.95rem;
+    height: 1.95rem;
+    font-size: 1.1rem;
+  }
+
+  .brand-wordmark {
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+  }
+}
+
 /* Homepage base hero / intro / expressions / collection-paths / maison */
 .hero {
   position: relative;

@@ -12,9 +12,10 @@ export function SiteFooter({ variant = "default" }: { variant?: "default" | "hom
     <footer className={`site-footer${variant === "homepage" ? " site-footer--homepage" : ""}`}>
       <div className="section-wrap footer-inner">
         <div className="footer-brand">
-          <Link aria-label="Atelier Aurelia home" className="brand-lockup" href="/">
+          <Link className="brand-lockup" href="/">
             <span aria-hidden="true" className="brand-mark">A</span>
             <span className="brand-wordmark">ATELIER AURELIA<small>THE HOUSE OF LIGHT</small></span>
+            <span className="sr-only"> — Home</span>
           </Link>
           <p className="footer-brand-note">
             A considered expression of light, form, and fine jewellery.
