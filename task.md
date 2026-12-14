@@ -1,5 +1,14 @@
 # Atelier Aurelia — Milestones
 
+## Phase 26 — Production Infrastructure, Hosting & Security Hardening (2026-12-14)
+- [x] Full architecture, dependency (`0` npm vulns), and attack-surface security audit (`docs/phase26/production-architecture-audit.md`, `application-security-audit.md`, `dependency-security-report.md`)
+- [x] Server-only environment variable contract (`lib/env-contract.ts`, `.env.example`, `docs/phase26/environment-configuration.md`)
+- [x] Enforced `Content-Security-Policy`, `COOP`, `CORP`, conditional HSTS, and extended smoke tests (`lib/security-config.ts`, `scripts/security-smoke-test.mjs`, `docs/phase26/security-headers-policy.md`)
+- [x] Four-factor indexing release gate & empty prelaunch sitemap (`lib/indexing-policy.ts`, `app/robots.ts`, `app/sitemap.ts`, `lib/indexing-policy.test.mjs`)
+- [x] Root global error boundary (`app/global-error.tsx`) and least-privilege SHA-pinned CI security workflow (`.github/workflows/ci-security.yml`)
+- [x] Authored all 13 `docs/phase26/` deliverables and verified via headless Chrome CSP QA + `62/62` unit tests + `85`-route production build
+- [ ] External Hosting, Domain, TLS & Prelaunch Blockers (Owner Action): Configure hosting target, canonical HTTPS domain, DNS/CAA/TLS, HSTS activation, and resolve Phase 23–25 blockers before Phase 28 launch
+
 ## Phase 25 — External Backup, Data Integrity & Disaster Recovery (2026-12-14)
 - [x] Inspected Git baseline (`a1e7fbe`) and Windows storage hardware (`Disk 0 NVMe EVMNV/512GB`, `C:\` only) -> `docs/phase25/backup-destination-inventory.md`
 - [x] Implemented reusable backup engine & manifest validator (`scripts/phase25/{backup-common.psm1,discover-backup-targets.ps1,create-backup.ps1,verify-backup.ps1,restore-drill.ps1,validate-backup-manifest.mjs}`) + automated tests (`lib/backup-manifest.test.mjs`)

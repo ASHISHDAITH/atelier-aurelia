@@ -1,5 +1,10 @@
 # Quality Gates
 
+## Phase 26 production infrastructure & security gates (2026-12-14)
+1. **Enforced CSP & Isolation Headers:** `lib/security-config.ts` enforces `Content-Security-Policy`, `COOP: same-origin`, `CORP: same-origin`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, and `Permissions-Policy`. HSTS (`max-age=31536000`) stays off unless `ATELIER_ENABLE_HSTS=true` and `isVerifiedCanonicalOrigin()` pass.
+2. **Prelaunch Indexing Lock:** `evaluateIndexingGate()` keeps `/robots.txt` `Disallow: /` and `/sitemap.xml` empty until canonical HTTPS domain, HSTS, search opt-in, and Phase 28 approval all evaluate `true`.
+3. **Zero-Vulnerability Baseline & CI Gate:** `npm audit --omit=dev` passes cleanly (`0` vulns) and `.github/workflows/ci-security.yml` enforces lint, typecheck, unit tests, build, whitespace hygiene, intake boundary, heritage integrity, and live `security:smoke`.
+
 ## Phase 25 backup & disaster recovery gates (2026-12-14)
 1. **Honest Destination Classification:** `scripts/phase25/backup-common.psm1` classifies targets into `CLASS A`–`CLASS D` and refuses (`exit 2`) to treat same-drive paths (`C:\jwellery\recovery`, `$env:TEMP`) as independent physical or offsite backups.
 2. **UTF-8 & Byte-for-Byte Fidelity:** Archive creation (`ZipFile`, UTF-8 `NoCompression`) and PowerShell manifest I/O (`UTF-8` without BOM) preserve all Unicode filenames (`U+2026` ellipsis in `C:\jwellery\photo`) and verify every file via `SHA-256`.

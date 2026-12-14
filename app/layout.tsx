@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import { SelectionProvider } from "@/components/selection/selection-provider";
 import { editorialAssets, verifiedProducts } from "@/lib/catalogue";
 import { getApprovedProductImages, getPublishedProducts } from "@/lib/discovery";
+import { getCanonicalOrigin } from "@/lib/env-contract";
 import "./globals.css";
 import "./phase18a.css";
 import "./phase18d.css";
@@ -25,7 +26,7 @@ const interfaceFont = localFont({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://atelier-aurelia.example"),
+  metadataBase: new URL(getCanonicalOrigin()),
   title: {
     default: "Atelier Aurelia — The House of Light",
     template: "%s | Atelier Aurelia",

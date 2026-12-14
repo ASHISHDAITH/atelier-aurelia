@@ -1,5 +1,15 @@
 # Atelier Aurelia — Project Brain
 
+## Phase 26 — Production Infrastructure, Hosting & Security Hardening (2026-12-14)
+- **Classifications:** `APPLICATION SECURITY IMPLEMENTATION COMPLETE`; `HOSTING CONFIGURATION VERIFIED`: **BLOCKED** (no `.vercel/` or host config); `DOMAIN AND TLS VERIFIED`: **BLOCKED**; `SEARCH INDEXING APPROVED`: **BLOCKED (`Disallow: /`)**; `PRODUCTION DEPLOYMENT APPROVED`: **BLOCKED**.
+- **Hardening Implemented:**
+  - `lib/env-contract.ts` + `.env.example`: server-only `ATELIER_CANONICAL_ORIGIN`, `ATELIER_ENABLE_HSTS`, `ATELIER_ALLOW_SEARCH_INDEXING`, `ATELIER_PHASE28_LAUNCH_APPROVED` (no secrets required; zero `NEXT_PUBLIC_*`).
+  - `lib/security-config.ts` + `scripts/security-smoke-test.mjs`: graduated CSP from `Report-Only` to enforced `Content-Security-Policy`, added `COOP: same-origin` & `CORP: same-origin`, kept HSTS gated (`false` on local HTTP).
+  - `lib/indexing-policy.ts` + `app/robots.ts` + `app/sitemap.ts` + `lib/indexing-policy.test.mjs`: 4-factor launch gate keeps `/robots.txt` `Disallow: /` and `/sitemap.xml` empty until Phase 28 sign-off.
+  - `app/global-error.tsx`: Obsidian-themed root error boundary (zero stack traces/paths).
+  - `.github/workflows/ci-security.yml`: least-privilege SHA-pinned CI workflow (`lint`, `typecheck`, `62` tests, `build`, `git diff --check`, Phase 24 intake check, heritage checks, live `security:smoke`).
+  - `npm audit --omit=dev`: `0` vulnerabilities. `13` reports created in `docs/phase26/`.
+
 ## Phase 25 — External Backup, Data Integrity & Disaster Recovery (2026-12-14)
 - **Completion Classifications:**
   - `PHASE 25 TECHNICAL IMPLEMENTATION COMPLETE` (reusable PowerShell + Node backup/verify/restore engine under `scripts/phase25/`, 7 unit test blocks in `lib/backup-manifest.test.mjs`, 10 docs in `docs/phase25/`).

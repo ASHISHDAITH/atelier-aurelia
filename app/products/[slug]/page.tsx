@@ -9,6 +9,7 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { editorialAssets, verifiedProducts } from "@/lib/catalogue";
 import { buildVerifiedProductJsonLd } from "@/lib/catalogue-contract";
 import { findPublishedProduct, formatVerifiedPrice, getApprovedProductImages, getApprovedProductVideos } from "@/lib/discovery";
+import { getCanonicalOrigin } from "@/lib/env-contract";
 import { publishedProductSlugs } from "@/lib/security-config";
 
 export function generateStaticParams() {
@@ -46,7 +47,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
   if (!item) notFound();
   const { product, images } = item;
   const films = getApprovedProductVideos(product);
-  const productJsonLd = buildVerifiedProductJsonLd(product, images, "https://atelier-aurelia.example");
+  const productJsonLd = buildVerifiedProductJsonLd(product, images, getCanonicalOrigin());
 
   return (
     <>

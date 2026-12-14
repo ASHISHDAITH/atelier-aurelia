@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-14 — Phase 26 Production Infrastructure, Hosting & Security Hardening
+- Created server-only environment variable contract (`lib/env-contract.ts`, `.env.example`) removing hardcoded fallback domains from `app/layout.tsx` and `app/products/[slug]/page.tsx`.
+- Graduated security headers (`lib/security-config.ts`, `scripts/security-smoke-test.mjs`) to enforced `Content-Security-Policy`, added `Cross-Origin-Opener-Policy: same-origin` and `Cross-Origin-Resource-Policy: same-origin`, and gated `Strict-Transport-Security` strictly on verified HTTPS production flags.
+- Added four-factor prelaunch indexing gate (`lib/indexing-policy.ts`), `app/sitemap.ts` (empty until Phase 28 approval), updated `app/robots.ts`, and added `lib/indexing-policy.test.mjs` (`62/62` total tests passing).
+- Added Obsidian-themed `app/global-error.tsx` fallback and SHA-pinned, `contents: read` CI security workflow `.github/workflows/ci-security.yml`.
+- Completed `docs/phase26/` reports documenting hosting, DNS/TLS, privacy/telemetry, build (`85` routes), and `0` npm audit vulnerabilities while keeping launch blocked until owner external controls complete.
+
 ## 2026-12-14 — Phase 25 External Backup, Data Integrity & Disaster Recovery
 - Audited connected Windows storage (`Disk 0 NVMe EVMNV/512GB`, single `C:\` volume; zero `CLASS A`/`CLASS B`/`CLASS C` targets) in `docs/phase25/backup-destination-inventory.md`.
 - Implemented reusable Phase 25 backup, verification, and isolated restore-drill engine (`scripts/phase25/*`) using UTF-8 `System.IO.Compression.ZipFile` (`NoCompression`) + portable `git bundle` + SHA-256 manifests (`backup-manifest.json`, `backup-checksums.sha256`, `backup-verification-report.json`).

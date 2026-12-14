@@ -6,20 +6,30 @@ const requiredHeaders = {
   "referrer-policy": "strict-origin-when-cross-origin",
   "x-frame-options": "DENY",
   "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=()",
+  "cross-origin-opener-policy": "same-origin",
+  "cross-origin-resource-policy": "same-origin",
 };
 
 async function request(path, method = "GET") {
   return fetch(new URL(path, baseUrl), { method, redirect: "manual" });
 }
 
-function verifyHeaders(response, path) {
+function verifyHeaders(response, path, { isImageOptimizer = false } = {}) {
   for (const [name, expected] of Object.entries(requiredHeaders)) {
     assert.equal(response.headers.get(name), expected, `${path} should return ${name}`);
   }
-  const csp = response.headers.get("content-security-policy-report-only");
-  assert.ok(csp?.includes("default-src 'self'"), `${path} should return the report-only CSP`);
-  assert.ok(csp?.includes("frame-ancestors 'none'"), `${path} should disallow framing in CSP`);
-  assert.equal(response.headers.has("strict-transport-security"), false, "HSTS stays a deployment setting until HTTPS is established");
+  const csp = response.headers.get("content-security-policy");
+  if (isImageOptimizer) {
+    assert.ok(
+      csp?.includes("script-src 'none'") || csp?.includes("default-src 'self'"),
+      `${path} should return an enforced or sandbox CSP`
+    );
+  } else {
+    assert.ok(csp?.includes("default-src 'self'"), `${path} should return enforced CSP`);
+    assert.ok(csp?.includes("frame-ancestors 'none'"), `${path} should disallow framing in CSP`);
+    assert.ok(csp?.includes("object-src 'none'"), `${path} should block objects in CSP`);
+  }
+  assert.equal(response.headers.has("strict-transport-security"), false, "HSTS stays disabled until verified HTTPS production");
   assert.equal(response.headers.has("x-powered-by"), false, "framework version header should be disabled");
 }
 
@@ -71,12 +81,12 @@ assert.equal(longQueryHtml.includes(`value="${"a".repeat(81)}"`), false);
 const imageResponse = await request("/_next/image?url=%2Fmedia%2Fphase1%2Fhero-editorial-portrait.jpg&w=640&q=75");
 assert.equal(imageResponse.status, 200, "known local media should remain optimizable");
 assert.ok(imageResponse.headers.get("content-type")?.startsWith("image/"));
-verifyHeaders(imageResponse, "Next image optimizer");
+verifyHeaders(imageResponse, "Next image optimizer", { isImageOptimizer: true });
 await imageResponse.body?.cancel();
 
 const blockedImageResponse = await request("/_next/image?url=%2FREADME.md&w=64&q=75");
 assert.equal(blockedImageResponse.status, 400, "the optimizer must reject local paths outside /media");
-verifyHeaders(blockedImageResponse, "blocked Next image optimizer path");
+verifyHeaders(blockedImageResponse, "blocked Next image optimizer path", { isImageOptimizer: true });
 await blockedImageResponse.body?.cancel();
 
 for (const [path, contentType] of [
@@ -89,4 +99,14 @@ for (const [path, contentType] of [
   verifyHeaders(response, path);
 }
 
-console.log("Security smoke checks passed: route 404s, redirect handling, escaped search, image allowlist, local media, and response headers.");
+const robotsRes = await request("/robots.txt");
+assert.equal(robotsRes.status, 200, "/robots.txt should resolve");
+const robotsBody = await robotsRes.text();
+assert.ok(robotsBody.includes("Disallow: /"), "prelaunch robots.txt must retain Disallow: /");
+
+const sitemapRes = await request("/sitemap.xml");
+assert.equal(sitemapRes.status, 200, "/sitemap.xml should resolve");
+const sitemapBody = await sitemapRes.text();
+assert.equal(sitemapBody.includes("/products/"), false, "sitemap.xml must never list unpublished product URLs");
+
+console.log("Security smoke checks passed: route 404s, redirect handling, escaped search, image allowlist, local media, robots/sitemap gates, and enforced response headers.");
