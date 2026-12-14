@@ -1,5 +1,11 @@
 # Quality Gates
 
+## Phase 25 backup & disaster recovery gates (2026-12-14)
+1. **Honest Destination Classification:** `scripts/phase25/backup-common.psm1` classifies targets into `CLASS A`–`CLASS D` and refuses (`exit 2`) to treat same-drive paths (`C:\jwellery\recovery`, `$env:TEMP`) as independent physical or offsite backups.
+2. **UTF-8 & Byte-for-Byte Fidelity:** Archive creation (`ZipFile`, UTF-8 `NoCompression`) and PowerShell manifest I/O (`UTF-8` without BOM) preserve all Unicode filenames (`U+2026` ellipsis in `C:\jwellery\photo`) and verify every file via `SHA-256`.
+3. **Secret & Traversal Prevention:** `validate-backup-manifest.mjs` and `lib/backup-manifest.test.mjs` reject `.env*`, keys, `.cache/`, `.vercel/`, `startup-logs/`, traversal (`..`), and destination collisions with source roots.
+4. **Restore Drill Gate:** Every backup must pass `restore-drill.ps1` checksum reconciliation and isolated application build/test verification before being considered recoverable.
+
 ## Phase 24 catalogue integrity gates (2026-12-14)
 1. **Empty Catalogue Guardrails:** `verifiedProducts` (`lib/catalogue.ts`) and `publishedProductSlugs` (`lib/security-config.ts`) stay `[]` until owner-approved primary evidence is verified via `.cache/phase24-owner-intake/`.
 2. **Allow-Listed Publication Gate (`evaluatePublicationGate`):** Every record defaults to `NOT VERIFIED`; contradictions (`platinum` + `18k`, held `AA-\d+` / `FEI-0041` / Adobe Stock IDs, missing `certificationBody`, unsafe markup) yield `REJECTED`.

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-14 — Phase 25 External Backup, Data Integrity & Disaster Recovery
+- Audited connected Windows storage (`Disk 0 NVMe EVMNV/512GB`, single `C:\` volume; zero `CLASS A`/`CLASS B`/`CLASS C` targets) in `docs/phase25/backup-destination-inventory.md`.
+- Implemented reusable Phase 25 backup, verification, and isolated restore-drill engine (`scripts/phase25/*`) using UTF-8 `System.IO.Compression.ZipFile` (`NoCompression`) + portable `git bundle` + SHA-256 manifests (`backup-manifest.json`, `backup-checksums.sha256`, `backup-verification-report.json`).
+- Added unit tests in `lib/backup-manifest.test.mjs` covering schema validity, duplicate paths, truncation, wrong hashes, missing files, 15% capacity headroom, interrupted backups, traversal, unsafe roots, and secret exclusions.
+- Executed full `CLASS D` staging backup (`871` files, `98/98` untouched master photos, `0` mismatches) and isolated restore drill (`npm ci --prefer-offline`, `lint`, `typecheck`, `test`, `build` all PASS); documented owner actions in `docs/phase25/`.
+
 ## 2026-12-14 — Phase 24 Verified Jewellery Catalogue & Product Data Integrity
 - Audited complete catalogue data flow, empty states, routing, search, and structured data (`docs/phase24/catalogue-architecture-audit.md`).
 - Created strict owner catalogue schema and publication gate module (`lib/catalogue-contract.ts`, contract `2026-12-14.v1`), deduplicating primary-media check in `lib/catalogue.ts`.

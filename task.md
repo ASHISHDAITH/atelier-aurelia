@@ -1,5 +1,12 @@
 # Atelier Aurelia — Milestones
 
+## Phase 25 — External Backup, Data Integrity & Disaster Recovery (2026-12-14)
+- [x] Inspected Git baseline (`a1e7fbe`) and Windows storage hardware (`Disk 0 NVMe EVMNV/512GB`, `C:\` only) -> `docs/phase25/backup-destination-inventory.md`
+- [x] Implemented reusable backup engine & manifest validator (`scripts/phase25/{backup-common.psm1,discover-backup-targets.ps1,create-backup.ps1,verify-backup.ps1,restore-drill.ps1,validate-backup-manifest.mjs}`) + automated tests (`lib/backup-manifest.test.mjs`)
+- [x] Executed local `CLASS D` staging backup (`AA-BKP-2026-12-14_144102`, `871` files, `490,960,978` B) & isolated checksum + app restore drill (`871/871` SHA-256 + `npm ci`/`lint`/`typecheck`/`test`/`build` PASS) -> `docs/phase25/restore-drill-report.md`
+- [x] Completed all 10 Phase 25 docs under `docs/phase25/`
+- [ ] Independent Physical / Offsite Backup Blocker (Owner Action): Connect an encrypted `CLASS A` external drive (`>= 402.7 MB` free, recommend `>= 1 GB`) and establish `CLASS B` offsite vault -> `docs/phase25/phase25-owner-actions.md`
+
 ## Phase 24 — Verified Jewellery Catalogue & Product Data Integrity (2026-12-14)
 - [x] Objective A — Complete catalogue architecture audit (`docs/phase24/catalogue-architecture-audit.md`)
 - [x] Objective B — Strict owner-verified product data contract (`lib/catalogue-contract.ts`, `docs/phase24/catalogue-data-contract.md`)

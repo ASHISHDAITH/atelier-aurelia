@@ -1,5 +1,13 @@
 # Atelier Aurelia — Project Brain
 
+## Phase 25 — External Backup, Data Integrity & Disaster Recovery (2026-12-14)
+- **Completion Classifications:**
+  - `PHASE 25 TECHNICAL IMPLEMENTATION COMPLETE` (reusable PowerShell + Node backup/verify/restore engine under `scripts/phase25/`, 7 unit test blocks in `lib/backup-manifest.test.mjs`, 10 docs in `docs/phase25/`).
+  - `INDEPENDENT BACKUP VERIFIED`: **`BLOCKED — INDEPENDENT DESTINATION REQUIRED`** (only Disk `0` `NVMe EVMNV/512GB` `C:\` is mounted; zero `CLASS A` physical drives or `CLASS B` remote vaults exist).
+  - `DISASTER RECOVERY VERIFIED`: Local staging restore drill (`CLASS D` outside repo at `$env:TEMP`) passed `871/871` SHA-256 verification (`98/98` master photos untouched), `git bundle` clone, and isolated `npm ci` + `lint` + `typecheck` + `test` + `build`; external hardware recovery stays `BLOCKED — DESTINATION REQUIRED`.
+  - `OFFSITE BACKUP VERIFIED`: **`BLOCKED — DESTINATION REQUIRED`** (`origin` GitHub hosts committed repo refs only; no offsite archive/master photo backup exists).
+- **Preserved Invariants:** `verifiedProducts = []`, `publishedProductSlugs = []`, `validate-image-coverage.mjs` strict (`80` findings), `98` master files in `C:\jwellery\photo` untouched.
+
 ## Phase 24 — Verified Jewellery Catalogue & Product Data Integrity (2026-12-14)
 - **Technical Status:** COMPLETE (`lint=0`, `typecheck=0`, `test=51/51`, `next build` verified `84` routes).
 - **Commercial Catalogue Status:** `BLOCKED — OWNER EVIDENCE REQUIRED` (`verifiedProducts = []`, `publishedProductSlugs = []` remain strictly empty; zero fabricated SKUs, prices, purities, gemstones, or `Product` JSON-LD).
