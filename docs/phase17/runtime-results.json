@@ -1,0 +1,1389 @@
+{
+  "branch": "feat/phase-4c-private-selection",
+  "head": "0e8636159dd24e4b73ff32e73db4557116d5c78f",
+  "buildId": "1PE5NXO1j6dh0KgmznSt9",
+  "buildTimestamp": "2026-12-11T23:05:34.1663586+05:30",
+  "port": 3005,
+  "origin": "http://127.0.0.1:3005",
+  "serverProcessId": 32760,
+  "serverOwnedByThisRun": true,
+  "serverCommandLine": "\"C:\\Program Files\\nodejs\\node.exe\" \"C:\\jwellery\\atelier-aurelia\\node_modules\\next\\dist\\bin\\next\" start --hostname 0.0.0.0 --port 3005",
+  "hostOrigins": [
+    {
+      "Origin": "http://127.0.0.1:3005",
+      "Status": 200,
+      "TitlePresent": true,
+      "Result": "PASS"
+    },
+    {
+      "Origin": "http://localhost:3005",
+      "Status": 200,
+      "TitlePresent": true,
+      "Result": "PASS"
+    }
+  ],
+  "inventoryCount": 51,
+  "inventoryIssues": [],
+  "discoveryRoutePass": 51,
+  "discoveryRouteFail": 0,
+  "routeResults": [
+    {
+      "Category": "discovery",
+      "Route": "/discover/wearer/women",
+      "Status": 200,
+      "ResponseMilliseconds": 432.3,
+      "PageTitle": "Women | Atelier Aurelia",
+      "CanonicalUrl": "https://atelier-aurelia.example/discover/wearer/women",
+      "ExpectedContentMarker": "Women | By wearer",
+      "RelatedLinks": "/discover/occasion/bride | /discover/expression/timeless-heirloom | /discover/current-edit/sculptural-forms | /collections/women | /collections/gifts | /collections/diamond | /collections/emerald | /collections/ruby | /collections/sapphire | /collections/pearls | /collections/precious-metals | /collections/high-jewellery",
+      "Result": "PASS",
+      "ErrorDetails": ""
+    },
+    {
+      "Category": "discovery",
+      "Route": "/discover/wearer/men",
+      "Status": 200,
+      "ResponseMilliseconds": 124.8,
+      "PageTitle": "Men | Atelier Aurelia",
+      "CanonicalUrl": "https://atelier-aurelia.example/discover/wearer/men",
+      "ExpectedContentMarker": "Men | By wearer",
+      "RelatedLinks": "/discover/occasion/everyday | /discover/expression/minimal-understated | /discover/current-edit/bold-signatures | /collections/men | /collections/diamond",
+      "Result": "PASS",
+      "ErrorDetails": ""
+    },
+    {
+      "Category": "discovery",
+      "Route": "/discover/wearer/kids",
+      "Status": 200,
+      "ResponseMilliseconds": 164.1,
+      "PageTitle": "Kids | Atelier Aurelia",
+      "CanonicalUrl": "https://atelier-aurelia.example/discover/wearer/kids",
+      "ExpectedContentMarker": "Kids | By wearer",
+      "RelatedLinks": "/discover/occasion/birthday | /discover/expression/timeless-heirloom | /collections/kids | /collections/gifts",
+      "Result": "PASS",
+      "ErrorDetails": ""
+    },
+    {
+      "Category": "discovery",
+      "Route": "/discover/wearer/unisex-shared",
+      "Status": 200,
+      "ResponseMilliseconds": 245.7,
+      "PageTitle": "Unisex & Shared Signatures | Atelier Aurelia",
+      "CanonicalUrl": "https://atelier-aurelia.example/discover/wearer/unisex-shared",
+      "ExpectedContentMarker": "Unisex & Shared Signatures | By wearer",
+      "RelatedLinks": "/discover/expression/contemporary-gen-z | /discover/occasion/self-gifting | /collections/jewellery",
+      "Result": "PASS",
+      "ErrorDetails": ""
+    },
+    {
+      "Category": "discovery",
+      "Route": "/discover/occasion/everyday",
+      "Status": 200,
+      "ResponseMilliseconds": 224.9,
+      "PageTitle": "Everyday Essentials | Atelier Aurelia",
+      "CanonicalUrl": "https://atelier-aurelia.example/discover/occasion/everyday",
+      "ExpectedContentMarker": "Everyday Essentials | Everyday & personal style",
+      "RelatedLinks": "/discover/wearer/men | /discover/expression/minimal-understated | /discover/current-edit/everyday-fine-jewellery | /collections/women | /collections/men | /collections/gifts | /collections/diamond | /collections/pearls",
+      "Result": "PASS",
+      "ErrorDetails": ""
+    },
+    {
+      "Category": "discovery",
+      "Route": "/discover/occasion/work-professional",
+      "Status": 200,
+      "ResponseMilliseconds": 146.9,
+      "PageTitle": "Work & Professional | Atelier Aurelia",
+      "CanonicalUrl": "https://atelier-aurelia.example/discover/occasion/work-professional",
+      "ExpectedContentMarker": "Work & Professional | Everyday & personal style",
+      "RelatedLinks": "/discover/occasion/day-to-evening | /discover/expression/minimal-understated",
+      "Result": "PASS",
+      "ErrorDetails": ""
+    },
+    {
+      "Category": "discovery",
+      "Route": "/discover/occasion/weekend-leisure",
+      "Status": 200,
+      "ResponseMilliseconds": 3001,
+      "PageTitle": "Weekend & Leisure | Atelier Aurelia",
+      "CanonicalUrl": "https://atelier-aurelia.example/discover/occasion/weekend-leisure",
+      "ExpectedContentMarker": "Weekend & Leisure | Everyday & personal style",
+      "RelatedLinks": "/discover/occasion/everyday | /discover/expression/contemporary-gen-z",
+      "Result": "PASS",
+      "ErrorDetails": ""
+    },
+    {
+      "Category": "discovery",
+      "Route": "/discover/occasion/day-to-evening",
+      "Status": 200,
+      "ResponseMilliseconds": 114.1,
+      "PageTitle": "Day to Evening | Atelier Aurelia",
+      "CanonicalUrl": "https://atelier-aurelia.example/discover/occasion/day-to-evening",
+      "ExpectedContentMarker": "Day to Evening | Everyday & personal style",
+      "RelatedLinks": "/discover/occasion/evening-black-tie | /discover/expression/bold-expressive | /collections/women | /collections/diamond | /collections/emerald | /collections/ruby | /collections/sapphire | /collections/precious-metals | /collections/high-jewellery | /collections/maison",
+      "Result": "PASS",
+      "ErrorDetails": ""
+    },
+    {
+      "Category": "discovery",
+      "Route": "/discover/occasion/travel-signatures",
+      "Status": 200,
+      "ResponseMilliseconds": 119.3,
+      "PageTitle": "Travel Signatures | Atelier Aurelia",
+      "CanonicalUrl": "https://atelier-aurelia.example/discover/occasion/travel-signatures",
+      "ExpectedContentMarker": "Travel Signatures | Everyday & personal style",
+      "RelatedLinks": "/discover/occasion/everyday | /discover/expression/contemporary-heritage",
+      "Result": "PASS",
+      "ErrorDetails": ""
+    },
+    {
+      "Category": "discovery",
+      "Route": "/discover/occasion/engagement",
+      "Status": 200,
+      "ResponseMilliseconds": 101,
+      "PageTitle": "Engagement | Atelier Aurelia",
+      "CanonicalUrl": "https://atelier-aurelia.example/discover/occasion/engagement",
+      "ExpectedContentMarker": "Engagement | Love & relationships",
+      "RelatedLinks": "/discover/occasion/wedding | /discover/occasion/anniversary",
+      "Result": "PASS",
+      "ErrorDetails": ""
+    },
+    {
+      "Category": "discovery",
+      "Route": "/discover/occasion/wedding",
+      "Status": 200,
+      "ResponseMilliseconds": 96,
+      "PageTitle": "Wedding | Atelier Aurelia",
+      "CanonicalUrl": "https://atelier-aurelia.example/discover/occasion/wedding",
+      "ExpectedContentMarker": "Wedding | Love & relationships",
+      "RelatedLinks": "/discover/occasion/bride | /discover/occasion/groom | /discover/occasion/wedding-guest | /collections/women | /collections/men | /collections/diamond | /collections/high-jewellery",
+      "Result": "PASS",
+      "ErrorDetails": ""
+    },
+    {
+      "Category": "discovery",
+      "Route": "/discover/occasion/bride",
+      "Status": 200,
+      "ResponseMilliseconds": 90.8,
+      "PageTitle": "Bride | Atelier Aurelia",
+      "CanonicalUrl": "https://atelier-aurelia.example/discover/occasion/bride",
+      "ExpectedContentMarker": "Bride | Wedding, considered by role",
+      "RelatedLinks": "/discover/occasion/bridesmaids | /discover/expression/romantic-delicate | /discover/current-edit/adaptable-wedding-jewellery | /collections/women | /collections/diamond | /collections/high-jewellery",
+      "Result": "PASS",
+      "ErrorDetails": ""
+    },
+    {
+      "Category": "discovery",
+      "Route": "/discover/occasion/groom",
+      "Status": 200,
+      "ResponseMilliseconds": 86.6,
+      "PageTitle": "Groom | Atelier Aurelia",
+      "CanonicalUrl": "https://atelier-aurelia.example/discover/occasion/groom",
+      "ExpectedContentMarker": "Groom | Wedding, considered by role",
+      "RelatedLinks": "/discover/occasion/family-celebrations | /discover/expression/contemporary-heritage | /collections/men",
+      "Result": "PASS",
+      "ErrorDetails": ""
+    },
+    {
+      "Category": "discovery",
+      "Route": "/discover/occasion/wedding-guest",
+      "Status": 200,
+      "ResponseMilliseconds": 107,
+      "PageTitle": "Wedding Guest | Atelier Aurelia",
+      "CanonicalUrl": "https://atelier-aurelia.example/discover/occasion/wedding-guest",
+      "ExpectedContentMarker": "Wedding Guest | Wedding, considered by role",
+      "RelatedLinks": "/discover/occasion/family-celebrations | /discover/occasion/evening-black-tie",
+      "Result": "PASS",
+      "ErrorDetails": ""
+    },
+    {
+      "Category": "discovery",
+      "Route": "/discover/occasion/bridesmaids",
+      "Status": 200,
+      "ResponseMilliseconds": 178.1,
+      "PageTitle": "Bridesmaids | Atelier Aurelia",
+      "CanonicalUrl": "https://atelier-aurelia.example/discover/occasion/bridesmaids",
+      "ExpectedContentMarker": "Bridesmaids | Wedding, considered by role",
+      "RelatedLinks": "/discover/occasion/bride | /discover/occasion/family-celebrations",
+      "Result": "PASS",
+      "ErrorDetails": ""
+    },
+    {
+      "Category": "discovery",
+      "Route": "/discover/occasion/family-celebrations",
+      "Status": 200,
+      "ResponseMilliseconds": 212.1,
+      "PageTitle": "Family Celebrations | Atelier Aurelia",
+      "CanonicalUrl": "https://atelier-aurelia.example/discover/occasion/family-celebrations",
+      "ExpectedContentMarker": "Family Celebrations | Wedding, considered by role",
+      "RelatedLinks": "/discover/occasion/festive-celebrations | /discover/occasion/personal-milestones",
+      "Result": "PASS",
+      "ErrorDetails": ""
+    },
+    {
+      "Category": "discovery",
+      "Route": "/discover/occasion/anniversary",
+      "Status": 200,
+      "ResponseMilliseconds": 87.7,
+      "PageTitle": "Anniversary | Atelier Aurelia",
+      "CanonicalUrl": "https://atelier-aurelia.example/discover/occasion/anniversary",
+      "ExpectedContentMarker": "Anniversary | Love & relationships",
+      "RelatedLinks": "/discover/occasion/anniversary-gifting | /discover/expression/timeless-heirloom",
+      "Result": "PASS",
+      "ErrorDetails": ""
+    },
+    {
+      "Category": "discovery",
+      "Route": "/discover/occasion/festive-celebrations",
+      "Status": 200,
+      "ResponseMilliseconds": 378.5,
+      "PageTitle": "Festive Celebrations | Atelier Aurelia",
+      "CanonicalUrl": "https://atelier-aurelia.example/discover/occasion/festive-celebrations",
+      "ExpectedContentMarker": "Festive Celebrations | Celebrations",
+      "RelatedLinks": "/discover/occasion/cultural-occasions | /discover/occasion/festive-gifts",
+      "Result": "PASS",
+      "ErrorDetails": ""
+    },
+    {
+      "Category": "discovery",
+      "Route": "/discover/occasion/cultural-occasions",
+      "Status": 200,
+      "ResponseMilliseconds": 116.7,
+      "PageTitle": "Cultural Occasions | Atelier Aurelia",
+      "CanonicalUrl": "https://atelier-aurelia.example/discover/occasion/cultural-occasions",
+      "ExpectedContentMarker": "Cultural Occasions | Celebrations",
+      "RelatedLinks": "/discover/occasion/festive-celebrations | /discover/occasion/wedding",
+      "Result": "PASS",
+      "ErrorDetails": ""
+    },
+    {
+      "Category": "discovery",
+      "Route": "/discover/occasion/birthday",
+      "Status": 200,
+      "ResponseMilliseconds": 122.5,
+      "PageTitle": "Birthday & Milestones | Atelier Aurelia",
+      "CanonicalUrl": "https://atelier-aurelia.example/discover/occasion/birthday",
+      "ExpectedContentMarker": "Birthday & Milestones | Celebrations",
+      "RelatedLinks": "/discover/occasion/personal-milestones | /discover/occasion/birthday-gifting",
+      "Result": "PASS",
+      "ErrorDetails": ""
+    },
+    {
+      "Category": "discovery",
+      "Route": "/discover/occasion/graduations-milestones",
+      "Status": 200,
+      "ResponseMilliseconds": 305.7,
+      "PageTitle": "Graduations & Milestones | Atelier Aurelia",
+      "CanonicalUrl": "https://atelier-aurelia.example/discover/occasion/graduations-milestones",
+      "ExpectedContentMarker": "Graduations & Milestones | Celebrations",
+      "RelatedLinks": "/discover/occasion/personal-milestones | /discover/occasion/self-gifting",
+      "Result": "PASS",
+      "ErrorDetails": ""
+    },
+    {
+      "Category": "discovery",
+      "Route": "/discover/occasion/evening-black-tie",
+      "Status": 200,
+      "ResponseMilliseconds": 143.3,
+      "PageTitle": "Evening & Black Tie | Atelier Aurelia",
+      "CanonicalUrl": "https://atelier-aurelia.example/discover/occasion/evening-black-tie",
+      "ExpectedContentMarker": "Evening & Black Tie | Celebrations",
+      "RelatedLinks": "/discover/occasion/day-to-evening | /discover/expression/bold-expressive | /collections/women | /collections/diamond | /collections/emerald | /collections/ruby | /collections/sapphire | /collections/precious-metals | /collections/high-jewellery | /collections/maison",
+      "Result": "PASS",
+      "ErrorDetails": ""
+    },
+    {
+      "Category": "discovery",
+      "Route": "/discover/occasion/special-gatherings",
+      "Status": 200,
+      "ResponseMilliseconds": 139.2,
+      "PageTitle": "Special Gatherings | Atelier Aurelia",
+      "CanonicalUrl": "https://atelier-aurelia.example/discover/occasion/special-gatherings",
+      "ExpectedContentMarker": "Special Gatherings | Celebrations",
+      "RelatedLinks": "/discover/occasion/family-celebrations | /discover/expression/romantic-delicate",
+      "Result": "PASS",
+      "ErrorDetails": ""
+    },
+    {
+      "Category": "discovery",
+      "Route": "/discover/occasion/gifting",
+      "Status": 200,
+      "ResponseMilliseconds": 1719.8,
+      "PageTitle": "Gifting | Atelier Aurelia",
+      "CanonicalUrl": "https://atelier-aurelia.example/discover/occasion/gifting",
+      "ExpectedContentMarker": "Gifting | Gifting",
+      "RelatedLinks": "/discover/occasion/birthday-gifting | /discover/occasion/self-gifting | /discover/current-edit/personal-symbols | /collections/women | /collections/gifts | /collections/pearls",
+      "Result": "PASS",
+      "ErrorDetails": ""
+    },
+    {
+      "Category": "discovery",
+      "Route": "/discover/occasion/birthday-gifting",
+      "Status": 200,
+      "ResponseMilliseconds": 1053.5,
+      "PageTitle": "Birthday Gifting | Atelier Aurelia",
+      "CanonicalUrl": "https://atelier-aurelia.example/discover/occasion/birthday-gifting",
+      "ExpectedContentMarker": "Birthday Gifting | Gifting",
+      "RelatedLinks": "/discover/occasion/birthday | /discover/occasion/gifting",
+      "Result": "PASS",
+      "ErrorDetails": ""
+    },
+    {
+      "Category": "discovery",
+      "Route": "/discover/occasion/anniversary-gifting",
+      "Status": 200,
+      "ResponseMilliseconds": 84.6,
+      "PageTitle": "Anniversary Gifting | Atelier Aurelia",
+      "CanonicalUrl": "https://atelier-aurelia.example/discover/occasion/anniversary-gifting",
+      "ExpectedContentMarker": "Anniversary Gifting | Gifting",
+      "RelatedLinks": "/discover/occasion/anniversary | /discover/occasion/gifting",
+      "Result": "PASS",
+      "ErrorDetails": ""
+    },
+    {
+      "Category": "discovery",
+      "Route": "/discover/occasion/wedding-gifts",
+      "Status": 200,
+      "ResponseMilliseconds": 268.4,
+      "PageTitle": "Wedding Gifts | Atelier Aurelia",
+      "CanonicalUrl": "https://atelier-aurelia.example/discover/occasion/wedding-gifts",
+      "ExpectedContentMarker": "Wedding Gifts | Gifting",
+      "RelatedLinks": "/discover/occasion/wedding | /discover/occasion/gifting",
+      "Result": "PASS",
+      "ErrorDetails": ""
+    },
+    {
+      "Category": "discovery",
+      "Route": "/discover/occasion/festive-gifts",
+      "Status": 200,
+      "ResponseMilliseconds": 228.3,
+      "PageTitle": "Festive Gifts | Atelier Aurelia",
+      "CanonicalUrl": "https://atelier-aurelia.example/discover/occasion/festive-gifts",
+      "ExpectedContentMarker": "Festive Gifts | Gifting",
+      "RelatedLinks": "/discover/occasion/festive-celebrations | /discover/occasion/gifting",
+      "Result": "PASS",
+      "ErrorDetails": ""
+    },
+    {
+      "Category": "discovery",
+      "Route": "/discover/occasion/personal-milestones",
+      "Status": 200,
+      "ResponseMilliseconds": 1317.3,
+      "PageTitle": "Personal Milestones | Atelier Aurelia",
+      "CanonicalUrl": "https://atelier-aurelia.example/discover/occasion/personal-milestones",
+      "ExpectedContentMarker": "Personal Milestones | Gifting",
+      "RelatedLinks": "/discover/occasion/graduations-milestones | /discover/occasion/anniversary",
+      "Result": "PASS",
+      "ErrorDetails": ""
+    },
+    {
+      "Category": "discovery",
+      "Route": "/discover/occasion/self-gifting",
+      "Status": 200,
+      "ResponseMilliseconds": 1237.7,
+      "PageTitle": "Self-Gifting | Atelier Aurelia",
+      "CanonicalUrl": "https://atelier-aurelia.example/discover/occasion/self-gifting",
+      "ExpectedContentMarker": "Self-Gifting | Gifting",
+      "RelatedLinks": "/discover/occasion/everyday | /discover/expression/personal-symbols",
+      "Result": "PASS",
+      "ErrorDetails": ""
+    },
+    {
+      "Category": "discovery",
+      "Route": "/discover/expression/contemporary-gen-z",
+      "Status": 200,
+      "ResponseMilliseconds": 603.3,
+      "PageTitle": "Contemporary / Gen Z | Atelier Aurelia",
+      "CanonicalUrl": "https://atelier-aurelia.example/discover/expression/contemporary-gen-z",
+      "ExpectedContentMarker": "Contemporary / Gen Z | Contemporary expression",
+      "RelatedLinks": "/discover/wearer/women | /discover/occasion/everyday | /discover/current-edit/sculptural-forms | /collections/women | /collections/ruby | /collections/sapphire | /collections/high-jewellery",
+      "Result": "PASS",
+      "ErrorDetails": ""
+    },
+    {
+      "Category": "discovery",
+      "Route": "/discover/expression/timeless-heirloom",
+      "Status": 200,
+      "ResponseMilliseconds": 812.4,
+      "PageTitle": "Timeless & Heirloom | Atelier Aurelia",
+      "CanonicalUrl": "https://atelier-aurelia.example/discover/expression/timeless-heirloom",
+      "ExpectedContentMarker": "Timeless & Heirloom | Enduring expression",
+      "RelatedLinks": "/discover/occasion/anniversary | /discover/current-edit/modern-heirlooms | /collections/men | /collections/kids | /collections/gifts | /collections/diamond",
+      "Result": "PASS",
+      "ErrorDetails": ""
+    },
+    {
+      "Category": "discovery",
+      "Route": "/discover/expression/minimal-understated",
+      "Status": 200,
+      "ResponseMilliseconds": 302.5,
+      "PageTitle": "Minimal & Understated | Atelier Aurelia",
+      "CanonicalUrl": "https://atelier-aurelia.example/discover/expression/minimal-understated",
+      "ExpectedContentMarker": "Minimal & Understated | Contemporary expression",
+      "RelatedLinks": "/discover/wearer/women | /discover/occasion/everyday | /discover/current-edit/sculptural-forms | /collections/men | /collections/diamond",
+      "Result": "PASS",
+      "ErrorDetails": ""
+    },
+    {
+      "Category": "discovery",
+      "Route": "/discover/expression/sculptural-architectural",
+      "Status": 200,
+      "ResponseMilliseconds": 1960,
+      "PageTitle": "Sculptural & Architectural | Atelier Aurelia",
+      "CanonicalUrl": "https://atelier-aurelia.example/discover/expression/sculptural-architectural",
+      "ExpectedContentMarker": "Sculptural & Architectural | Contemporary expression",
+      "RelatedLinks": "/discover/wearer/women | /discover/occasion/everyday | /discover/current-edit/sculptural-forms | /collections/women | /collections/men | /collections/diamond | /collections/ruby | /collections/precious-metals | /collections/high-jewellery",
+      "Result": "PASS",
+      "ErrorDetails": ""
+    },
+    {
+      "Category": "discovery",
+      "Route": "/discover/expression/bold-expressive",
+      "Status": 200,
+      "ResponseMilliseconds": 217.3,
+      "PageTitle": "Bold & Expressive | Atelier Aurelia",
+      "CanonicalUrl": "https://atelier-aurelia.example/discover/expression/bold-expressive",
+      "ExpectedContentMarker": "Bold & Expressive | Contemporary expression",
+      "RelatedLinks": "/discover/wearer/women | /discover/occasion/everyday | /discover/current-edit/sculptural-forms | /collections/women | /collections/diamond | /collections/ruby | /collections/precious-metals | /collections/high-jewellery",
+      "Result": "PASS",
+      "ErrorDetails": ""
+    },
+    {
+      "Category": "discovery",
+      "Route": "/discover/expression/romantic-delicate",
+      "Status": 200,
+      "ResponseMilliseconds": 357.8,
+      "PageTitle": "Romantic & Delicate | Atelier Aurelia",
+      "CanonicalUrl": "https://atelier-aurelia.example/discover/expression/romantic-delicate",
+      "ExpectedContentMarker": "Romantic & Delicate | Personal expression",
+      "RelatedLinks": "/discover/wearer/women | /discover/occasion/everyday | /discover/current-edit/sculptural-forms | /collections/women | /collections/gifts | /collections/pearls",
+      "Result": "PASS",
+      "ErrorDetails": ""
+    },
+    {
+      "Category": "discovery",
+      "Route": "/discover/expression/nature-inspired",
+      "Status": 200,
+      "ResponseMilliseconds": 775.4,
+      "PageTitle": "Nature-Inspired | Atelier Aurelia",
+      "CanonicalUrl": "https://atelier-aurelia.example/discover/expression/nature-inspired",
+      "ExpectedContentMarker": "Nature-Inspired | Personal expression",
+      "RelatedLinks": "/discover/wearer/women | /discover/occasion/everyday | /discover/current-edit/sculptural-forms | /collections/women | /collections/emerald | /collections/sapphire | /collections/high-jewellery",
+      "Result": "PASS",
+      "ErrorDetails": ""
+    },
+    {
+      "Category": "discovery",
+      "Route": "/discover/expression/geometric",
+      "Status": 200,
+      "ResponseMilliseconds": 155.4,
+      "PageTitle": "Geometric | Atelier Aurelia",
+      "CanonicalUrl": "https://atelier-aurelia.example/discover/expression/geometric",
+      "ExpectedContentMarker": "Geometric | Personal expression",
+      "RelatedLinks": "/discover/wearer/women | /discover/occasion/everyday | /discover/current-edit/sculptural-forms | /collections/men | /collections/diamond",
+      "Result": "PASS",
+      "ErrorDetails": ""
+    },
+    {
+      "Category": "discovery",
+      "Route": "/discover/expression/colour-character",
+      "Status": 200,
+      "ResponseMilliseconds": 154.3,
+      "PageTitle": "Colour & Character | Atelier Aurelia",
+      "CanonicalUrl": "https://atelier-aurelia.example/discover/expression/colour-character",
+      "ExpectedContentMarker": "Colour & Character | Personal expression",
+      "RelatedLinks": "/discover/wearer/women | /discover/occasion/everyday | /discover/current-edit/sculptural-forms | /collections/women | /collections/emerald | /collections/ruby | /collections/sapphire | /collections/high-jewellery",
+      "Result": "PASS",
+      "ErrorDetails": ""
+    },
+    {
+      "Category": "discovery",
+      "Route": "/discover/expression/contemporary-heritage",
+      "Status": 200,
+      "ResponseMilliseconds": 182.6,
+      "PageTitle": "Contemporary Heritage | Atelier Aurelia",
+      "CanonicalUrl": "https://atelier-aurelia.example/discover/expression/contemporary-heritage",
+      "ExpectedContentMarker": "Contemporary Heritage | Enduring expression",
+      "RelatedLinks": "/discover/wearer/women | /discover/occasion/everyday | /discover/current-edit/sculptural-forms | /collections/women | /collections/men | /collections/kids | /collections/gifts | /collections/diamond | /collections/high-jewellery",
+      "Result": "PASS",
+      "ErrorDetails": ""
+    },
+    {
+      "Category": "discovery",
+      "Route": "/discover/expression/personal-symbols",
+      "Status": 200,
+      "ResponseMilliseconds": 972.4,
+      "PageTitle": "Personal Symbols | Atelier Aurelia",
+      "CanonicalUrl": "https://atelier-aurelia.example/discover/expression/personal-symbols",
+      "ExpectedContentMarker": "Personal Symbols | Personal expression",
+      "RelatedLinks": "/discover/wearer/women | /discover/occasion/everyday | /discover/current-edit/sculptural-forms",
+      "Result": "PASS",
+      "ErrorDetails": ""
+    },
+    {
+      "Category": "discovery",
+      "Route": "/discover/expression/layered-styling",
+      "Status": 200,
+      "ResponseMilliseconds": 92.8,
+      "PageTitle": "Layered Styling | Atelier Aurelia",
+      "CanonicalUrl": "https://atelier-aurelia.example/discover/expression/layered-styling",
+      "ExpectedContentMarker": "Layered Styling | Personal expression",
+      "RelatedLinks": "/discover/wearer/women | /discover/occasion/everyday | /discover/current-edit/sculptural-forms",
+      "Result": "PASS",
+      "ErrorDetails": ""
+    },
+    {
+      "Category": "discovery",
+      "Route": "/discover/current-edit/sculptural-forms",
+      "Status": 200,
+      "ResponseMilliseconds": 310.9,
+      "PageTitle": "Sculptural Forms · The Current Edit | Atelier Aurelia",
+      "CanonicalUrl": "https://atelier-aurelia.example/discover/current-edit/sculptural-forms",
+      "ExpectedContentMarker": "Sculptural Forms | Edition 01 · 11 December 2026 | 2026-12-11",
+      "RelatedLinks": "/discover/wearer/women | /discover/occasion/everyday | /discover/expression/contemporary-heritage | /collections/women | /collections/men | /collections/diamond | /collections/ruby | /collections/precious-metals | /collections/high-jewellery",
+      "Result": "PASS",
+      "ErrorDetails": ""
+    },
+    {
+      "Category": "discovery",
+      "Route": "/discover/current-edit/mixed-metals",
+      "Status": 200,
+      "ResponseMilliseconds": 1688.1,
+      "PageTitle": "Mixed Metals · The Current Edit | Atelier Aurelia",
+      "CanonicalUrl": "https://atelier-aurelia.example/discover/current-edit/mixed-metals",
+      "ExpectedContentMarker": "Mixed Metals | Edition 01 · 11 December 2026 | 2026-12-11",
+      "RelatedLinks": "/discover/wearer/women | /discover/occasion/everyday | /discover/expression/contemporary-heritage",
+      "Result": "PASS",
+      "ErrorDetails": ""
+    },
+    {
+      "Category": "discovery",
+      "Route": "/discover/current-edit/bold-signatures",
+      "Status": 200,
+      "ResponseMilliseconds": 674.8,
+      "PageTitle": "Bold Signatures · The Current Edit | Atelier Aurelia",
+      "CanonicalUrl": "https://atelier-aurelia.example/discover/current-edit/bold-signatures",
+      "ExpectedContentMarker": "Bold Signatures | Edition 01 · 11 December 2026 | 2026-12-11",
+      "RelatedLinks": "/discover/wearer/women | /discover/occasion/everyday | /discover/expression/contemporary-heritage | /collections/women | /collections/men | /collections/diamond | /collections/ruby | /collections/precious-metals | /collections/high-jewellery",
+      "Result": "PASS",
+      "ErrorDetails": ""
+    },
+    {
+      "Category": "discovery",
+      "Route": "/discover/current-edit/colour-character",
+      "Status": 200,
+      "ResponseMilliseconds": 779.6,
+      "PageTitle": "Colour & Character · The Current Edit | Atelier Aurelia",
+      "CanonicalUrl": "https://atelier-aurelia.example/discover/current-edit/colour-character",
+      "ExpectedContentMarker": "Colour & Character | Edition 01 · 11 December 2026 | 2026-12-11",
+      "RelatedLinks": "/discover/wearer/women | /discover/occasion/everyday | /discover/expression/contemporary-heritage | /collections/women | /collections/emerald | /collections/ruby | /collections/sapphire | /collections/high-jewellery",
+      "Result": "PASS",
+      "ErrorDetails": ""
+    },
+    {
+      "Category": "discovery",
+      "Route": "/discover/current-edit/personal-symbols",
+      "Status": 200,
+      "ResponseMilliseconds": 439.4,
+      "PageTitle": "Personal Symbols · The Current Edit | Atelier Aurelia",
+      "CanonicalUrl": "https://atelier-aurelia.example/discover/current-edit/personal-symbols",
+      "ExpectedContentMarker": "Personal Symbols | Edition 01 · 11 December 2026 | 2026-12-11",
+      "RelatedLinks": "/discover/wearer/women | /discover/occasion/everyday | /discover/expression/contemporary-heritage",
+      "Result": "PASS",
+      "ErrorDetails": ""
+    },
+    {
+      "Category": "discovery",
+      "Route": "/discover/current-edit/stack-layer",
+      "Status": 200,
+      "ResponseMilliseconds": 149.2,
+      "PageTitle": "Stack & Layer · The Current Edit | Atelier Aurelia",
+      "CanonicalUrl": "https://atelier-aurelia.example/discover/current-edit/stack-layer",
+      "ExpectedContentMarker": "Stack & Layer | Edition 01 · 11 December 2026 | 2026-12-11",
+      "RelatedLinks": "/discover/wearer/women | /discover/occasion/everyday | /discover/expression/contemporary-heritage",
+      "Result": "PASS",
+      "ErrorDetails": ""
+    },
+    {
+      "Category": "discovery",
+      "Route": "/discover/current-edit/modern-heirlooms",
+      "Status": 200,
+      "ResponseMilliseconds": 293.8,
+      "PageTitle": "Modern Heirlooms · The Current Edit | Atelier Aurelia",
+      "CanonicalUrl": "https://atelier-aurelia.example/discover/current-edit/modern-heirlooms",
+      "ExpectedContentMarker": "Modern Heirlooms | Edition 01 · 11 December 2026 | 2026-12-11",
+      "RelatedLinks": "/discover/wearer/women | /discover/occasion/everyday | /discover/expression/contemporary-heritage | /collections/men | /collections/kids | /collections/gifts | /collections/diamond",
+      "Result": "PASS",
+      "ErrorDetails": ""
+    },
+    {
+      "Category": "discovery",
+      "Route": "/discover/current-edit/everyday-fine-jewellery",
+      "Status": 200,
+      "ResponseMilliseconds": 104.6,
+      "PageTitle": "Everyday Fine Jewellery · The Current Edit | Atelier Aurelia",
+      "CanonicalUrl": "https://atelier-aurelia.example/discover/current-edit/everyday-fine-jewellery",
+      "ExpectedContentMarker": "Everyday Fine Jewellery | Edition 01 · 11 December 2026 | 2026-12-11",
+      "RelatedLinks": "/discover/wearer/women | /discover/occasion/everyday | /discover/expression/contemporary-heritage | /collections/women | /collections/men | /collections/gifts | /collections/diamond | /collections/pearls",
+      "Result": "PASS",
+      "ErrorDetails": ""
+    },
+    {
+      "Category": "discovery",
+      "Route": "/discover/current-edit/adaptable-wedding-jewellery",
+      "Status": 200,
+      "ResponseMilliseconds": 249.1,
+      "PageTitle": "Adaptable Wedding Jewellery · The Current Edit | Atelier Aurelia",
+      "CanonicalUrl": "https://atelier-aurelia.example/discover/current-edit/adaptable-wedding-jewellery",
+      "ExpectedContentMarker": "Adaptable Wedding Jewellery | Edition 01 · 11 December 2026 | 2026-12-11",
+      "RelatedLinks": "/discover/wearer/women | /discover/occasion/everyday | /discover/expression/contemporary-heritage",
+      "Result": "PASS",
+      "ErrorDetails": ""
+    }
+  ],
+  "additionalRouteResults": [
+    {
+      "Category": "core",
+      "Route": "/",
+      "Status": 200,
+      "ResponseMilliseconds": 5.8,
+      "PageTitle": "Atelier Aurelia — The House of Light",
+      "CanonicalUrl": "",
+      "ExpectedContentMarker": "Expected HTTP 200",
+      "RelatedLinks": "",
+      "Result": "PASS",
+      "ErrorDetails": "",
+      "Location": ""
+    },
+    {
+      "Category": "core",
+      "Route": "/collections",
+      "Status": 200,
+      "ResponseMilliseconds": 3130.2,
+      "PageTitle": "Collections &amp; Discovery | Atelier Aurelia",
+      "CanonicalUrl": "",
+      "ExpectedContentMarker": "Expected HTTP 200",
+      "RelatedLinks": "",
+      "Result": "PASS",
+      "ErrorDetails": "",
+      "Location": ""
+    },
+    {
+      "Category": "core",
+      "Route": "/search",
+      "Status": 200,
+      "ResponseMilliseconds": 215.5,
+      "PageTitle": "Search the Catalogue | Atelier Aurelia",
+      "CanonicalUrl": "",
+      "ExpectedContentMarker": "Expected HTTP 200",
+      "RelatedLinks": "",
+      "Result": "PASS",
+      "ErrorDetails": "",
+      "Location": ""
+    },
+    {
+      "Category": "core",
+      "Route": "/selection",
+      "Status": 200,
+      "ResponseMilliseconds": 710.3,
+      "PageTitle": "Your Private Selection | Atelier Aurelia",
+      "CanonicalUrl": "",
+      "ExpectedContentMarker": "Expected HTTP 200",
+      "RelatedLinks": "",
+      "Result": "PASS",
+      "ErrorDetails": "",
+      "Location": ""
+    },
+    {
+      "Category": "core",
+      "Route": "/selection/compare",
+      "Status": 200,
+      "ResponseMilliseconds": 107.6,
+      "PageTitle": "Compare Your Selection | Atelier Aurelia",
+      "CanonicalUrl": "",
+      "ExpectedContentMarker": "Expected HTTP 200",
+      "RelatedLinks": "",
+      "Result": "PASS",
+      "ErrorDetails": "",
+      "Location": ""
+    },
+    {
+      "Category": "legacy-redirect",
+      "Route": "/collections/gifting",
+      "Status": 308,
+      "ResponseMilliseconds": 136.8,
+      "PageTitle": "",
+      "CanonicalUrl": "",
+      "ExpectedContentMarker": "Expected HTTP 308",
+      "RelatedLinks": "",
+      "Result": "PASS",
+      "ErrorDetails": "",
+      "Location": "/collections/gifts"
+    },
+    {
+      "Category": "invalid",
+      "Route": "/discover/no-such-dimension/women",
+      "Status": 200,
+      "ResponseMilliseconds": 238.2,
+      "PageTitle": "Atelier Aurelia — The House of Light",
+      "CanonicalUrl": "",
+      "ExpectedContentMarker": "Expected HTTP 404",
+      "RelatedLinks": "",
+      "Result": "PASS",
+      "ErrorDetails": "HTTP 200 with the not-found h1 and robots noindex, consistent with Next.js streamed not-found behavior.",
+      "Location": "",
+      "NotFoundMode": "streamed-soft-404"
+    },
+    {
+      "Category": "invalid",
+      "Route": "/discover/wearer/no-such-slug",
+      "Status": 200,
+      "ResponseMilliseconds": 430.8,
+      "PageTitle": "Atelier Aurelia — The House of Light",
+      "CanonicalUrl": "",
+      "ExpectedContentMarker": "Expected HTTP 404",
+      "RelatedLinks": "",
+      "Result": "PASS",
+      "ErrorDetails": "HTTP 200 with the not-found h1 and robots noindex, consistent with Next.js streamed not-found behavior.",
+      "Location": "",
+      "NotFoundMode": "streamed-soft-404"
+    },
+    {
+      "Category": "invalid",
+      "Route": "/discover/wearer/women/extra",
+      "Status": 404,
+      "ResponseMilliseconds": 3310.6,
+      "PageTitle": "",
+      "CanonicalUrl": "",
+      "ExpectedContentMarker": "Expected HTTP 404",
+      "RelatedLinks": "",
+      "Result": "PASS",
+      "ErrorDetails": "",
+      "Location": ""
+    },
+    {
+      "Category": "canonical-alias",
+      "Route": "/discover/currentEdit/mixed-metals",
+      "Status": 200,
+      "ResponseMilliseconds": 248.2,
+      "PageTitle": "Mixed Metals · The Current Edit | Atelier Aurelia",
+      "CanonicalUrl": "https://atelier-aurelia.example/discover/current-edit/mixed-metals",
+      "ExpectedContentMarker": "Expected HTTP 404",
+      "RelatedLinks": "",
+      "Result": "PASS",
+      "ErrorDetails": "Valid legacy casing alias; canonical URL points to the hyphenated Current Edit path.",
+      "Location": "",
+      "NotFoundMode": "canonical-link"
+    },
+    {
+      "Category": "invalid",
+      "Route": "/collections/no-such-collection",
+      "Status": 404,
+      "ResponseMilliseconds": 15.2,
+      "PageTitle": "",
+      "CanonicalUrl": "",
+      "ExpectedContentMarker": "Expected HTTP 404",
+      "RelatedLinks": "",
+      "Result": "PASS",
+      "ErrorDetails": "",
+      "Location": ""
+    },
+    {
+      "Category": "invalid",
+      "Route": "/products/no-such-product",
+      "Status": 404,
+      "ResponseMilliseconds": 20.5,
+      "PageTitle": "",
+      "CanonicalUrl": "",
+      "ExpectedContentMarker": "Expected HTTP 404",
+      "RelatedLinks": "",
+      "Result": "PASS",
+      "ErrorDetails": "",
+      "Location": ""
+    },
+    {
+      "Category": "invalid",
+      "Route": "/products/__no_verified_products__",
+      "Status": 404,
+      "ResponseMilliseconds": 17.5,
+      "PageTitle": "",
+      "CanonicalUrl": "",
+      "ExpectedContentMarker": "Expected HTTP 404",
+      "RelatedLinks": "",
+      "Result": "PASS",
+      "ErrorDetails": "",
+      "Location": ""
+    },
+    {
+      "Category": "canonical-collection",
+      "Route": "/collections/women",
+      "Status": 200,
+      "ResponseMilliseconds": 292.4,
+      "PageTitle": "Women’s Jewellery Editorial | Atelier Aurelia",
+      "CanonicalUrl": "",
+      "ExpectedContentMarker": "Expected HTTP 200",
+      "RelatedLinks": "",
+      "Result": "PASS",
+      "ErrorDetails": "",
+      "Location": ""
+    },
+    {
+      "Category": "canonical-collection",
+      "Route": "/collections/men",
+      "Status": 200,
+      "ResponseMilliseconds": 105.7,
+      "PageTitle": "Men’s Jewellery Editorial | Atelier Aurelia",
+      "CanonicalUrl": "",
+      "ExpectedContentMarker": "Expected HTTP 200",
+      "RelatedLinks": "",
+      "Result": "PASS",
+      "ErrorDetails": "",
+      "Location": ""
+    },
+    {
+      "Category": "canonical-collection",
+      "Route": "/collections/kids",
+      "Status": 200,
+      "ResponseMilliseconds": 115.6,
+      "PageTitle": "Children’s Jewellery Editorial | Atelier Aurelia",
+      "CanonicalUrl": "",
+      "ExpectedContentMarker": "Expected HTTP 200",
+      "RelatedLinks": "",
+      "Result": "PASS",
+      "ErrorDetails": "",
+      "Location": ""
+    },
+    {
+      "Category": "canonical-collection",
+      "Route": "/collections/gifts",
+      "Status": 200,
+      "ResponseMilliseconds": 141.2,
+      "PageTitle": "Gifting Editorial | Atelier Aurelia",
+      "CanonicalUrl": "",
+      "ExpectedContentMarker": "Expected HTTP 200",
+      "RelatedLinks": "",
+      "Result": "PASS",
+      "ErrorDetails": "",
+      "Location": ""
+    },
+    {
+      "Category": "canonical-collection",
+      "Route": "/collections/diamond",
+      "Status": 200,
+      "ResponseMilliseconds": 144,
+      "PageTitle": "Diamond Editorial | Atelier Aurelia",
+      "CanonicalUrl": "",
+      "ExpectedContentMarker": "Expected HTTP 200",
+      "RelatedLinks": "",
+      "Result": "PASS",
+      "ErrorDetails": "",
+      "Location": ""
+    },
+    {
+      "Category": "canonical-collection",
+      "Route": "/collections/emerald",
+      "Status": 200,
+      "ResponseMilliseconds": 591.4,
+      "PageTitle": "Emerald Editorial | Atelier Aurelia",
+      "CanonicalUrl": "",
+      "ExpectedContentMarker": "Expected HTTP 200",
+      "RelatedLinks": "",
+      "Result": "PASS",
+      "ErrorDetails": "",
+      "Location": ""
+    },
+    {
+      "Category": "canonical-collection",
+      "Route": "/collections/ruby",
+      "Status": 200,
+      "ResponseMilliseconds": 521.2,
+      "PageTitle": "Ruby Editorial | Atelier Aurelia",
+      "CanonicalUrl": "",
+      "ExpectedContentMarker": "Expected HTTP 200",
+      "RelatedLinks": "",
+      "Result": "PASS",
+      "ErrorDetails": "",
+      "Location": ""
+    },
+    {
+      "Category": "canonical-collection",
+      "Route": "/collections/sapphire",
+      "Status": 200,
+      "ResponseMilliseconds": 404.9,
+      "PageTitle": "Sapphire Editorial | Atelier Aurelia",
+      "CanonicalUrl": "",
+      "ExpectedContentMarker": "Expected HTTP 200",
+      "RelatedLinks": "",
+      "Result": "PASS",
+      "ErrorDetails": "",
+      "Location": ""
+    },
+    {
+      "Category": "canonical-collection",
+      "Route": "/collections/pearls",
+      "Status": 200,
+      "ResponseMilliseconds": 440.4,
+      "PageTitle": "Pearl Editorial | Atelier Aurelia",
+      "CanonicalUrl": "",
+      "ExpectedContentMarker": "Expected HTTP 200",
+      "RelatedLinks": "",
+      "Result": "PASS",
+      "ErrorDetails": "",
+      "Location": ""
+    },
+    {
+      "Category": "canonical-collection",
+      "Route": "/collections/precious-metals",
+      "Status": 200,
+      "ResponseMilliseconds": 184.6,
+      "PageTitle": "Metal Editorial | Atelier Aurelia",
+      "CanonicalUrl": "",
+      "ExpectedContentMarker": "Expected HTTP 200",
+      "RelatedLinks": "",
+      "Result": "PASS",
+      "ErrorDetails": "",
+      "Location": ""
+    },
+    {
+      "Category": "canonical-collection",
+      "Route": "/collections/high-jewellery",
+      "Status": 200,
+      "ResponseMilliseconds": 232.9,
+      "PageTitle": "High Jewellery Editorial | Atelier Aurelia",
+      "CanonicalUrl": "",
+      "ExpectedContentMarker": "Expected HTTP 200",
+      "RelatedLinks": "",
+      "Result": "PASS",
+      "ErrorDetails": "",
+      "Location": ""
+    },
+    {
+      "Category": "canonical-collection",
+      "Route": "/collections/maison",
+      "Status": 200,
+      "ResponseMilliseconds": 464.1,
+      "PageTitle": "The Maison | Atelier Aurelia",
+      "CanonicalUrl": "",
+      "ExpectedContentMarker": "Expected HTTP 200",
+      "RelatedLinks": "",
+      "Result": "PASS",
+      "ErrorDetails": "",
+      "Location": ""
+    },
+    {
+      "Category": "canonical-collection",
+      "Route": "/collections/jewellery",
+      "Status": 200,
+      "ResponseMilliseconds": 1083.4,
+      "PageTitle": "Jewellery Collections — Atelier Aurelia | Atelier Aurelia",
+      "CanonicalUrl": "",
+      "ExpectedContentMarker": "Expected HTTP 200",
+      "RelatedLinks": "",
+      "Result": "PASS",
+      "ErrorDetails": "",
+      "Location": ""
+    },
+    {
+      "Category": "canonical-collection",
+      "Route": "/collections/silver",
+      "Status": 200,
+      "ResponseMilliseconds": 2096.3,
+      "PageTitle": "Silver Jewellery — Atelier Aurelia | Atelier Aurelia",
+      "CanonicalUrl": "",
+      "ExpectedContentMarker": "Expected HTTP 200",
+      "RelatedLinks": "",
+      "Result": "PASS",
+      "ErrorDetails": "",
+      "Location": ""
+    },
+    {
+      "Category": "canonical-collection",
+      "Route": "/collections/platinum",
+      "Status": 200,
+      "ResponseMilliseconds": 317.5,
+      "PageTitle": "Platinum Jewellery — Atelier Aurelia | Atelier Aurelia",
+      "CanonicalUrl": "",
+      "ExpectedContentMarker": "Expected HTTP 200",
+      "RelatedLinks": "",
+      "Result": "PASS",
+      "ErrorDetails": "",
+      "Location": ""
+    }
+  ],
+  "filterResults": [
+    {
+      "Test": "Women + Wedding",
+      "Query": "wearer=women&occasion=wedding",
+      "Status": 200,
+      "ExpectedAssetIds": "AA-0025 | AA-0054",
+      "Result": "PASS",
+      "EmptyState": false
+    },
+    {
+      "Test": "Men + Everyday",
+      "Query": "wearer=men&occasion=everyday",
+      "Status": 200,
+      "ExpectedAssetIds": "AA-0019 | AA-0029",
+      "Result": "PASS",
+      "EmptyState": false
+    },
+    {
+      "Test": "Kids + Birthday",
+      "Query": "wearer=kids&occasion=birthday",
+      "Status": 200,
+      "ExpectedAssetIds": "",
+      "Result": "PASS",
+      "EmptyState": true
+    },
+    {
+      "Test": "Contemporary + Gifting",
+      "Query": "occasion=gifting&expression=contemporary-gen-z",
+      "Status": 200,
+      "ExpectedAssetIds": "",
+      "Result": "PASS",
+      "EmptyState": true
+    },
+    {
+      "Test": "Timeless + Anniversary",
+      "Query": "occasion=anniversary&expression=timeless-heirloom",
+      "Status": 200,
+      "ExpectedAssetIds": "",
+      "Result": "PASS",
+      "EmptyState": true
+    },
+    {
+      "Test": "Sculptural + Evening",
+      "Query": "occasion=evening-black-tie&expression=sculptural-architectural",
+      "Status": 200,
+      "ExpectedAssetIds": "AA-0041 | AA-0084",
+      "Result": "PASS",
+      "EmptyState": false
+    },
+    {
+      "Test": "Mixed Metals + Everyday",
+      "Query": "occasion=everyday&currentEdit=mixed-metals",
+      "Status": 200,
+      "ExpectedAssetIds": "",
+      "Result": "PASS",
+      "EmptyState": true
+    }
+  ],
+  "securityHeaderResults": [
+    {
+      "Header": "permissions-policy",
+      "Expected": "camera=(), microphone=(), geolocation=(), payment=()",
+      "Actual": "camera=(), microphone=(), geolocation=(), payment=()",
+      "Result": "PASS"
+    },
+    {
+      "Header": "x-frame-options",
+      "Expected": "DENY",
+      "Actual": "DENY",
+      "Result": "PASS"
+    },
+    {
+      "Header": "x-content-type-options",
+      "Expected": "nosniff",
+      "Actual": "nosniff",
+      "Result": "PASS"
+    },
+    {
+      "Header": "referrer-policy",
+      "Expected": "strict-origin-when-cross-origin",
+      "Actual": "strict-origin-when-cross-origin",
+      "Result": "PASS"
+    },
+    {
+      "Header": "content-security-policy-report-only",
+      "Expected": "default-src 'self'; frame-ancestors 'none'",
+      "Actual": "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self'; connect-src 'self'",
+      "Result": "PASS"
+    }
+  ],
+  "optimizerResults": [
+    {
+      "Test": "Known local image optimizer",
+      "Status": 200,
+      "Result": "PASS"
+    },
+    {
+      "Test": "Optimizer rejects non-media path",
+      "Status": 400,
+      "Result": "PASS"
+    }
+  ],
+  "securitySmokeExitCode": 0,
+  "securitySmokeOutput": [
+    "Security smoke checks passed: route 404s, redirect handling, escaped search, image allowlist, local media, and response headers."
+  ],
+  "mediaAssetResults": [
+    {
+      "AssetId": "AA-0001",
+      "Path": "/media/phase2/aa-0001.jpg",
+      "Status": 200,
+      "ContentType": "image/jpeg",
+      "RightsStatus": "UNKNOWN",
+      "Result": "PASS"
+    },
+    {
+      "AssetId": "AA-0002",
+      "Path": "/media/phase2/aa-0002.mp4",
+      "Status": 200,
+      "ContentType": "video/mp4",
+      "RightsStatus": "UNKNOWN",
+      "Result": "PASS"
+    },
+    {
+      "AssetId": "AA-0003",
+      "Path": "/media/phase2/aa-0003.mp4",
+      "Status": 200,
+      "ContentType": "video/mp4",
+      "RightsStatus": "UNKNOWN",
+      "Result": "PASS"
+    },
+    {
+      "AssetId": "AA-0018",
+      "Path": "/media/phase2/aa-0018.mp4",
+      "Status": 200,
+      "ContentType": "video/mp4",
+      "RightsStatus": "UNKNOWN",
+      "Result": "PASS"
+    },
+    {
+      "AssetId": "AA-0019",
+      "Path": "/media/phase2/aa-0019.jpg",
+      "Status": 200,
+      "ContentType": "image/jpeg",
+      "RightsStatus": "UNKNOWN",
+      "Result": "PASS"
+    },
+    {
+      "AssetId": "AA-0024",
+      "Path": "/media/phase1/expression-one.jpg",
+      "Status": 200,
+      "ContentType": "image/jpeg",
+      "RightsStatus": "UNKNOWN",
+      "Result": "PASS"
+    },
+    {
+      "AssetId": "AA-0025",
+      "Path": "/media/phase2/aa-0025.jpg",
+      "Status": 200,
+      "ContentType": "image/jpeg",
+      "RightsStatus": "UNKNOWN",
+      "Result": "PASS"
+    },
+    {
+      "AssetId": "AA-0029",
+      "Path": "/media/phase2/aa-0029.jpg",
+      "Status": 200,
+      "ContentType": "image/jpeg",
+      "RightsStatus": "UNKNOWN",
+      "Result": "PASS"
+    },
+    {
+      "AssetId": "AA-0031",
+      "Path": "/media/phase1/hero-editorial-portrait.jpg",
+      "Status": 200,
+      "ContentType": "image/jpeg",
+      "RightsStatus": "UNKNOWN",
+      "Result": "PASS"
+    },
+    {
+      "AssetId": "AA-0037",
+      "Path": "/media/phase2/aa-0037.jpg",
+      "Status": 200,
+      "ContentType": "image/jpeg",
+      "RightsStatus": "UNKNOWN",
+      "Result": "PASS"
+    },
+    {
+      "AssetId": "AA-0038",
+      "Path": "/media/phase1/expression-three.jpg",
+      "Status": 200,
+      "ContentType": "image/jpeg",
+      "RightsStatus": "UNKNOWN",
+      "Result": "PASS"
+    },
+    {
+      "AssetId": "AA-0039",
+      "Path": "/media/phase2/aa-0039.mp4",
+      "Status": 200,
+      "ContentType": "video/mp4",
+      "RightsStatus": "UNKNOWN",
+      "Result": "PASS"
+    },
+    {
+      "AssetId": "AA-0041",
+      "Path": "/media/phase2/aa-0041.jpg",
+      "Status": 200,
+      "ContentType": "image/jpeg",
+      "RightsStatus": "UNKNOWN",
+      "Result": "PASS"
+    },
+    {
+      "AssetId": "AA-0043",
+      "Path": "/media/phase2/aa-0043.jpg",
+      "Status": 200,
+      "ContentType": "image/jpeg",
+      "RightsStatus": "UNKNOWN",
+      "Result": "PASS"
+    },
+    {
+      "AssetId": "AA-0044",
+      "Path": "/media/phase1/expression-two.jpg",
+      "Status": 200,
+      "ContentType": "image/jpeg",
+      "RightsStatus": "UNKNOWN",
+      "Result": "PASS"
+    },
+    {
+      "AssetId": "AA-0054",
+      "Path": "/media/phase2/aa-0054.png",
+      "Status": 200,
+      "ContentType": "image/png",
+      "RightsStatus": "UNKNOWN",
+      "Result": "PASS"
+    },
+    {
+      "AssetId": "AA-0055",
+      "Path": "/media/phase2/aa-0055.mp4",
+      "Status": 200,
+      "ContentType": "video/mp4",
+      "RightsStatus": "UNKNOWN",
+      "Result": "PASS"
+    },
+    {
+      "AssetId": "AA-0057",
+      "Path": "/media/phase1/maison-interior.jpg",
+      "Status": 200,
+      "ContentType": "image/jpeg",
+      "RightsStatus": "UNKNOWN",
+      "Result": "PASS"
+    },
+    {
+      "AssetId": "AA-0063",
+      "Path": "/media/phase2/aa-0063.mp4",
+      "Status": 200,
+      "ContentType": "video/mp4",
+      "RightsStatus": "UNKNOWN",
+      "Result": "PASS"
+    },
+    {
+      "AssetId": "AA-0064",
+      "Path": "/media/phase2/aa-0064.jpg",
+      "Status": 200,
+      "ContentType": "image/jpeg",
+      "RightsStatus": "UNKNOWN",
+      "Result": "PASS"
+    },
+    {
+      "AssetId": "AA-0065",
+      "Path": "/media/phase1/model-wearing-diamond-necklace-editorial.mp4",
+      "Status": 200,
+      "ContentType": "video/mp4",
+      "RightsStatus": "UNKNOWN",
+      "Result": "PASS"
+    },
+    {
+      "AssetId": "AA-0069",
+      "Path": "/media/phase2/aa-0069.mp4",
+      "Status": 200,
+      "ContentType": "video/mp4",
+      "RightsStatus": "UNKNOWN",
+      "Result": "PASS"
+    },
+    {
+      "AssetId": "AA-0072",
+      "Path": "/media/phase2/aa-0072.jpg",
+      "Status": 200,
+      "ContentType": "image/jpeg",
+      "RightsStatus": "UNKNOWN",
+      "Result": "PASS"
+    },
+    {
+      "AssetId": "AA-0076",
+      "Path": "/media/phase2/aa-0076.mp4",
+      "Status": 200,
+      "ContentType": "video/mp4",
+      "RightsStatus": "UNKNOWN",
+      "Result": "PASS"
+    },
+    {
+      "AssetId": "AA-0084",
+      "Path": "/media/phase2/aa-0084.jpg",
+      "Status": 200,
+      "ContentType": "image/jpeg",
+      "RightsStatus": "UNKNOWN",
+      "Result": "PASS"
+    },
+    {
+      "AssetId": "AA-0092",
+      "Path": "/media/phase2/aa-0092.jpg",
+      "Status": 200,
+      "ContentType": "image/jpeg",
+      "RightsStatus": "UNKNOWN",
+      "Result": "PASS"
+    },
+    {
+      "AssetId": "AA-0098",
+      "Path": "/media/phase2/aa-0098.mp4",
+      "Status": 200,
+      "ContentType": "video/mp4",
+      "RightsStatus": "UNKNOWN",
+      "Result": "PASS"
+    },
+    {
+      "AssetId": "AA-0099",
+      "Path": "/media/phase2/aa-0001-mobile.jpg",
+      "Status": 200,
+      "ContentType": "image/jpeg",
+      "RightsStatus": "UNKNOWN",
+      "Result": "PASS"
+    },
+    {
+      "AssetId": "AA-0100",
+      "Path": "/media/phase2/posters/aa-0098-poster.jpg",
+      "Status": 200,
+      "ContentType": "image/jpeg",
+      "RightsStatus": "UNKNOWN",
+      "Result": "PASS"
+    },
+    {
+      "AssetId": "AA-0101",
+      "Path": "/media/phase2/posters/aa-0003-poster.jpg",
+      "Status": 200,
+      "ContentType": "image/jpeg",
+      "RightsStatus": "UNKNOWN",
+      "Result": "PASS"
+    }
+  ],
+  "mediaAssetCount": 30,
+  "videoRangeResults": [
+    {
+      "AssetId": "AA-0065",
+      "Path": "/media/phase1/model-wearing-diamond-necklace-editorial.mp4",
+      "Status": 206,
+      "ContentType": "video/mp4",
+      "Result": "PASS"
+    },
+    {
+      "AssetId": "AA-0098",
+      "Path": "/media/phase2/aa-0098.mp4",
+      "Status": 206,
+      "ContentType": "video/mp4",
+      "Result": "PASS"
+    },
+    {
+      "AssetId": "AA-0003",
+      "Path": "/media/phase2/aa-0003.mp4",
+      "Status": 206,
+      "ContentType": "video/mp4",
+      "Result": "PASS"
+    }
+  ],
+  "duplicatePageTitles": {},
+  "externalMediaUrlsInHomepageMarkup": [],
+  "verifiedProductCount": 0,
+  "additionalRoutePass": 28,
+  "additionalRouteFail": 0
+}

@@ -1,0 +1,7 @@
+# Phase 9 User Action List
+
+1. **Independent backup:** Connect or specify an independently administered storage destination. For physical media, make a separate disk available so it can be distinguished from disk 0/NVMe containing C:. Approve the specific destination before any copy. No backup has been made; restore remains untested.
+2. **Media rights:** Provide the documentary records requested per asset in docs/phase9/media/media-rights-final-review.csv: creator/generation history, current rights holder, commercial web/marketing licence scope, territory, duration, derivatives, brand/artwork/packaging review, applicable model/property releases and source terms. All 30 statuses remain UNKNOWN.
+3. **Accessibility:** Explicitly authorize Edge/browser control for a fresh local review. The Phase 9 request requires separate browser authorization; no browser was controlled. After authorization, capture fresh Axe output and manual results for the eight listed routes. The previous session was stopped by physical Escape and will not be resumed without authorization.
+4. **Field performance:** Configure and authorize a real HTTPS staging origin before field data collection. If no such origin exists, field performance remains unavailable and must be handled as a documented prelaunch limitation.
+5. **Launch:** Keep Phase 3A open and do not commercially publish until rights, independent backup/restore, and required browser/accessibility evidence are resolved.

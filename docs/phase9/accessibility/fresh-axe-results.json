@@ -1,0 +1,10 @@
+{
+  "phase": 9,
+  "status": "NOT_RUN",
+  "axe_scan_performed": false,
+  "reason": "Phase 9 requires separate authorization before browser control. No such authorization was provided; the Phase 8 Computer Use session had also been stopped by physical Escape.",
+  "violations": null,
+  "passes": null,
+  "incomplete": null,
+  "note": "Null values indicate that there is no Phase 9 Axe result. This status record is not a scan result."
+}

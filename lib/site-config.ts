@@ -4,33 +4,39 @@ export const navLinks = [
   { label: "Kids", href: "/collections/kids" },
   { label: "Gifting", href: "/collections/gifts" },
   { label: "High Jewellery", href: "/collections/high-jewellery" },
-  { label: "The Maison", href: "/collections/maison" },
-  { label: "Private Salon", href: "/#private-salon" },
+  { label: "Heritage", href: "/collections/maison" },
+  { label: "Fine Jewellery", href: "/#private-salon" },
   { label: "Search", href: "/search" },
 ] as const;
 
 export const mobileNavGroups = [
-  { label: "By wearer", links: navLinks.slice(0, 3) },
-  { label: "By gemstone", links: [
-    { label: "Diamond", href: "/collections/diamond" },
-    { label: "Emerald", href: "/collections/emerald" },
-    { label: "Ruby", href: "/collections/ruby" },
-    { label: "Sapphire", href: "/collections/sapphire" },
-    { label: "Pearls", href: "/collections/pearls" },
+  { label: "By wearer", links: [
+    { label: "Women", href: "/discover/wearer/women" },
+    { label: "Men", href: "/discover/wearer/men" },
+    { label: "Kids", href: "/discover/wearer/kids" },
+    { label: "Unisex & Shared Signatures", href: "/discover/wearer/unisex-shared" },
   ] },
-  { label: "By material", links: [
-    { label: "Gold", href: "/collections/precious-metals?metal=yellow-gold" },
-    { label: "Rose Gold", href: "/collections/precious-metals?metal=rose-gold" },
-    { label: "White Gold", href: "/collections/precious-metals?metal=white-gold" },
-    { label: "Silver", href: "/collections/silver" },
-    { label: "Platinum", href: "/collections/platinum" },
-    { label: "Precious Metals", href: "/collections/precious-metals" },
+  { label: "By occasion", links: [
+    { label: "Everyday", href: "/discover/occasion/everyday" },
+    { label: "Wedding", href: "/discover/occasion/wedding" },
+    { label: "Engagement", href: "/discover/occasion/engagement" },
+    { label: "Anniversary", href: "/discover/occasion/anniversary" },
+    { label: "Evening", href: "/discover/occasion/evening-black-tie" },
+    { label: "Gifting", href: "/discover/occasion/gifting" },
   ] },
-  { label: "By experience", links: [
-    { label: "Gifting", href: "/collections/gifts" },
-    { label: "High Jewellery", href: "/collections/high-jewellery" },
-    { label: "The Maison", href: "/collections/maison" },
-    { label: "Private Salon", href: "/#private-salon" },
+  { label: "By expression", links: [
+    { label: "Contemporary / Gen Z", href: "/discover/expression/contemporary-gen-z" },
+    { label: "Minimal & Understated", href: "/discover/expression/minimal-understated" },
+    { label: "Bold & Expressive", href: "/discover/expression/bold-expressive" },
+    { label: "Timeless & Heirloom", href: "/discover/expression/timeless-heirloom" },
+    { label: "Sculptural & Architectural", href: "/discover/expression/sculptural-architectural" },
+  ] },
+  { label: "The Current Edit", links: [
+    { label: "Sculptural Forms", href: "/discover/current-edit/sculptural-forms" },
+    { label: "Mixed Metals", href: "/discover/current-edit/mixed-metals" },
+    { label: "Colour & Character", href: "/discover/current-edit/colour-character" },
+    { label: "Modern Heirlooms", href: "/discover/current-edit/modern-heirlooms" },
+    { label: "All collections", href: "/collections" },
   ] },
 ] as const;
 

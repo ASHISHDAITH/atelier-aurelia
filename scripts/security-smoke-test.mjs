@@ -31,6 +31,12 @@ for (const path of pagePaths) {
   await response.body?.cancel();
 }
 
+const giftingAlias = await request("/collections/gifting");
+assert.equal(giftingAlias.status, 308, "the gifting alias should redirect permanently to the canonical collection");
+assert.equal(giftingAlias.headers.get("location"), "/collections/gifts");
+verifyHeaders(giftingAlias, "/collections/gifting");
+await giftingAlias.body?.cancel();
+
 for (const path of ["/collections/not-a-real-collection", "/collections/%2e%2e%2fREADME.md"]) {
   const response = await request(path);
   assert.equal(response.status, 404, `${path} should return a genuine 404`);

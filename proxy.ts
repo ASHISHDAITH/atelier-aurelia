@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { collectionRouteSlugs, publishedProductSlugs, securityHeaders } from "./lib/security-config";
+import { collectionRouteAliases, collectionRouteSlugs, publishedProductSlugs, securityHeaders } from "./lib/security-config";
 
-const allowedCollections = new Set<string>(collectionRouteSlugs);
+const allowedCollections = new Set<string>([...collectionRouteSlugs, ...collectionRouteAliases]);
 const allowedProducts = new Set<string>(publishedProductSlugs);
 
 function notFoundResponse(message: string) {

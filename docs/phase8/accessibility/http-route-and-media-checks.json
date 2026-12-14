@@ -1,0 +1,218 @@
+{
+  "url": "http://127.0.0.1:3100",
+  "home_status": 200,
+  "valid_routes": [
+    {
+      "path": "/",
+      "status": 200
+    },
+    {
+      "path": "/collections",
+      "status": 200
+    },
+    {
+      "path": "/search",
+      "status": 200
+    },
+    {
+      "path": "/selection",
+      "status": 200
+    },
+    {
+      "path": "/selection/compare",
+      "status": 200
+    },
+    {
+      "path": "/collections/women",
+      "status": 200
+    },
+    {
+      "path": "/collections/men",
+      "status": 200
+    },
+    {
+      "path": "/collections/kids",
+      "status": 200
+    },
+    {
+      "path": "/collections/gifts",
+      "status": 200
+    },
+    {
+      "path": "/collections/diamond",
+      "status": 200
+    },
+    {
+      "path": "/collections/emerald",
+      "status": 200
+    },
+    {
+      "path": "/collections/ruby",
+      "status": 200
+    },
+    {
+      "path": "/collections/sapphire",
+      "status": 200
+    },
+    {
+      "path": "/collections/pearls",
+      "status": 200
+    },
+    {
+      "path": "/collections/precious-metals",
+      "status": 200
+    },
+    {
+      "path": "/collections/high-jewellery",
+      "status": 200
+    },
+    {
+      "path": "/collections/maison",
+      "status": 200
+    },
+    {
+      "path": "/collections/jewellery",
+      "status": 200
+    },
+    {
+      "path": "/collections/silver",
+      "status": 200
+    },
+    {
+      "path": "/collections/platinum",
+      "status": 200
+    }
+  ],
+  "invalid_routes": [
+    {
+      "path": "/collections/not-a-real-collection",
+      "status": 404
+    },
+    {
+      "path": "/products/phase8-unknown-product",
+      "status": 404
+    }
+  ],
+  "media": [
+    {
+      "path": "/media/phase1/expression-one.jpg",
+      "status": 200
+    },
+    {
+      "path": "/media/phase1/expression-three.jpg",
+      "status": 200
+    },
+    {
+      "path": "/media/phase1/expression-two.jpg",
+      "status": 200
+    },
+    {
+      "path": "/media/phase1/hero-editorial-portrait.jpg",
+      "status": 200
+    },
+    {
+      "path": "/media/phase1/maison-interior.jpg",
+      "status": 200
+    },
+    {
+      "path": "/media/phase1/model-wearing-diamond-necklace-editorial.mp4",
+      "status": 200
+    },
+    {
+      "path": "/media/phase2/aa-0001-mobile.jpg",
+      "status": 200
+    },
+    {
+      "path": "/media/phase2/aa-0001.jpg",
+      "status": 200
+    },
+    {
+      "path": "/media/phase2/aa-0002.mp4",
+      "status": 200
+    },
+    {
+      "path": "/media/phase2/aa-0003.mp4",
+      "status": 200
+    },
+    {
+      "path": "/media/phase2/aa-0018.mp4",
+      "status": 200
+    },
+    {
+      "path": "/media/phase2/aa-0019.jpg",
+      "status": 200
+    },
+    {
+      "path": "/media/phase2/aa-0025.jpg",
+      "status": 200
+    },
+    {
+      "path": "/media/phase2/aa-0029.jpg",
+      "status": 200
+    },
+    {
+      "path": "/media/phase2/aa-0037.jpg",
+      "status": 200
+    },
+    {
+      "path": "/media/phase2/aa-0039.mp4",
+      "status": 200
+    },
+    {
+      "path": "/media/phase2/aa-0041.jpg",
+      "status": 200
+    },
+    {
+      "path": "/media/phase2/aa-0043.jpg",
+      "status": 200
+    },
+    {
+      "path": "/media/phase2/aa-0054.png",
+      "status": 200
+    },
+    {
+      "path": "/media/phase2/aa-0055.mp4",
+      "status": 200
+    },
+    {
+      "path": "/media/phase2/aa-0063.mp4",
+      "status": 200
+    },
+    {
+      "path": "/media/phase2/aa-0064.jpg",
+      "status": 200
+    },
+    {
+      "path": "/media/phase2/aa-0069.mp4",
+      "status": 200
+    },
+    {
+      "path": "/media/phase2/aa-0072.jpg",
+      "status": 200
+    },
+    {
+      "path": "/media/phase2/aa-0076.mp4",
+      "status": 200
+    },
+    {
+      "path": "/media/phase2/aa-0084.jpg",
+      "status": 200
+    },
+    {
+      "path": "/media/phase2/aa-0092.jpg",
+      "status": 200
+    },
+    {
+      "path": "/media/phase2/aa-0098.mp4",
+      "status": 200
+    },
+    {
+      "path": "/media/phase2/posters/aa-0003-poster.jpg",
+      "status": 200
+    },
+    {
+      "path": "/media/phase2/posters/aa-0098-poster.jpg",
+      "status": 200
+    }
+  ]
+}

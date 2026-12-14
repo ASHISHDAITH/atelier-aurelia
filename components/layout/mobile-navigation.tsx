@@ -55,7 +55,18 @@ export function MobileNavigation() {
               {link.label}<span aria-hidden="true">→</span>
             </Link>
           ))}
-          <button aria-label={`Open saved selection, ${selection.count} of 6 pieces`} className="mobile-selection-action" onClick={() => { selection.openDrawer(document.querySelector(".mobile-menu-toggle")); setIsOpen(false); }} type="button">Selection <span aria-hidden="true">· {selection.count}/6</span></button>
+          <button
+            aria-label={`Open saved selection, ${selection.count} of 6 pieces`}
+            className="mobile-selection-action"
+            onClick={() => {
+              const trigger = document.querySelector<HTMLElement>(".mobile-menu-toggle");
+              setIsOpen(false);
+              window.requestAnimationFrame(() => selection.openDrawer(trigger));
+            }}
+            type="button"
+          >
+            Selection <span aria-hidden="true">· {selection.count}/6</span>
+          </button>
         </div>
         <nav aria-label="Mobile navigation" className="mobile-dialog-nav">
           {mobileNavGroups.map((group, groupIndex) => (

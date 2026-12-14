@@ -1,0 +1,1537 @@
+{
+  "generatedAt": "2026-12-14T01:18:06.631Z",
+  "branch": "feat/phase-4c-private-selection",
+  "masterLibrary": {
+    "path": "C:\\jwellery\\photo",
+    "readOnlyVerified": true,
+    "fileCount": 98,
+    "totalBytes": 123835703,
+    "independentOffMachineBackupExists": false,
+    "files": [
+      {
+        "filename": "Black_velvet_gift_box_packaging_202608080106.jpeg_5a4690d3-unmarked.jpg",
+        "bytes": 287023,
+        "sha256": "27BC42031830B47E45BC326E4A893DBA468CE5FA5610B7B926B804D873002C0B"
+      },
+      {
+        "filename": "Camera_entering_luxury_boutique_1c0ad364_1080p-unmarked.mp4",
+        "bytes": 2620528,
+        "sha256": "6C752E77F44017D0218610DC46480AA42AB1B741C2D724FE55D860C066D9152A"
+      },
+      {
+        "filename": "Camera_tracking_luxury_packaging…_cb95e772_1080p-unmarked.mp4",
+        "bytes": 2536109,
+        "sha256": "B7E7C08D10DDA339D3F04938AC74F2F723467F207B0644C9E2CF23526F72E83B"
+      },
+      {
+        "filename": "ChatGPT Image Nov 22, 2026, 09_31_16 PM.png",
+        "bytes": 2469300,
+        "sha256": "1FD2A32C7971E044D7038ED85C540CC77D4AF5C19B53E60B062254D5AF1A1FBB"
+      },
+      {
+        "filename": "ChatGPT Image Nov 22, 2026, 09_31_38 PM.png",
+        "bytes": 1985306,
+        "sha256": "2E58B912A466F63B1B6DAA5244AB752FEB03288B77D8EA1BFD42F93893BAB592"
+      },
+      {
+        "filename": "ChatGPT Image Nov 22, 2026, 09_31_49 PM.png",
+        "bytes": 2057076,
+        "sha256": "1229B1F4C1BB80CA3AED4AA92F6683B3E1A435B0156166C5AD5B4CA567365EFD"
+      },
+      {
+        "filename": "ChatGPT Image Nov 22, 2026, 09_31_59 PM.png",
+        "bytes": 2176809,
+        "sha256": "AF811B30206066113F3E6E9D0DBADB0ABC4533B0968124887FCF7EF6FB6BF253"
+      },
+      {
+        "filename": "ChatGPT Image Nov 22, 2026, 09_32_13 PM.png",
+        "bytes": 2039381,
+        "sha256": "834CD015590EE5D5FDAC1D99E31F27FC2A8B94575494BA7FBC574A833229FFFD"
+      },
+      {
+        "filename": "ChatGPT Image Nov 22, 2026, 09_32_38 PM.png",
+        "bytes": 2102426,
+        "sha256": "E6A526A9CCEC34D9E39806F8F84FA5682CB7FC4DF2013C6BE06838BDAFC02E9F"
+      },
+      {
+        "filename": "ChatGPT Image Nov 22, 2026, 09_32_46 PM.png",
+        "bytes": 2356926,
+        "sha256": "DF72793AD9154F3A693C617AAFF37E40D472349109BDF94A6642D75FF7472FA5"
+      },
+      {
+        "filename": "ChatGPT Image Nov 22, 2026, 09_32_55 PM.png",
+        "bytes": 2631085,
+        "sha256": "0BD70A21F8E107D0940C193A1A28D28B40D80707F6B59C7229B8EFD1707EA41C"
+      },
+      {
+        "filename": "ChatGPT Image Nov 22, 2026, 09_33_27 PM.png",
+        "bytes": 2477476,
+        "sha256": "AE14C72EE99788FEC24DAAF8A2C492BF72FC8CD5EE999B73C0E241CFE46B42EB"
+      },
+      {
+        "filename": "ChatGPT Image Nov 22, 2026, 09_33_35 PM.png",
+        "bytes": 2459392,
+        "sha256": "E5331E88FC092D7BE8D1867EDC0DADEF34485D36D5DEC8DB0C3E4D36CCBD5B29"
+      },
+      {
+        "filename": "ChatGPT Image Nov 22, 2026, 09_33_48 PM.png",
+        "bytes": 2406587,
+        "sha256": "68215CBA39E4E8BB67975027AFE751D7F4EAAD477BEFD504229320B664F78A23"
+      },
+      {
+        "filename": "ChatGPT Image Nov 22, 2026, 09_34_34 PM-1.png",
+        "bytes": 2065705,
+        "sha256": "72AA7ABCCE48D55D2816F1F32243EB288F135C2D0BFB65CEAF254B7063C03046"
+      },
+      {
+        "filename": "Diamond Elegance in Black Satin.png",
+        "bytes": 1921294,
+        "sha256": "A9FED8737A5E92CDDCCA511BD75D69855C144803AB5D27BCF0BFB0CBD7C324D1"
+      },
+      {
+        "filename": "Diamond Stud Earring Collection Grid.png",
+        "bytes": 2299605,
+        "sha256": "CA69C86A53148C11787C52B00C2714129837D08F2ABC075CA4C47E5AEA2552AE"
+      },
+      {
+        "filename": "Diamond_collection_introduction_…_57840043_1080p-unmarked.mp4",
+        "bytes": 2334238,
+        "sha256": "9B8CF15A3357F9C0212239262A212852DC35E6AF8F7738633A4037D7492F3280"
+      },
+      {
+        "filename": "Diamond_dog_tag_pendant_necklace_805404f5_2K-unmarked.jpg",
+        "bytes": 510219,
+        "sha256": "1F3FAC8C423A9B2E47BA6B6A7C20119F588D8E6C1876F7B39600CE8372EBC4AB"
+      },
+      {
+        "filename": "Diamond_engagement_and_wedding_r…_e327dd04_2K-unmarked.jpg",
+        "bytes": 430250,
+        "sha256": "D512BAF6585C8F399A8BC236798ED2ED58306BD1869EDCE9B85FA9B2C23EF418"
+      },
+      {
+        "filename": "Diamond_necklace_and_bracelet_st…_68a3198e_2K-unmarked.jpg",
+        "bytes": 423336,
+        "sha256": "A0A0DF33E1D11FEEEFB136D877F049E32FEC23D29236A3C2A25A3D61F963330D"
+      },
+      {
+        "filename": "Diamond_necklace_and_earrings_di…_4bf46c4e_2K-unmarked.jpg",
+        "bytes": 505063,
+        "sha256": "E5FC490C6640D51CB062434C699EAA5C4575A6EDE64EB950B5F8558AC5A9321F"
+      },
+      {
+        "filename": "Diamond_necklace_and_earrings_di…_7e895faa_2K-unmarked.jpg",
+        "bytes": 470138,
+        "sha256": "5C01DBD4F03A6D377A9106CDFF0E7BC6EA595726BC1E754631F64E3E4BA54CEA"
+      },
+      {
+        "filename": "Diamond_necklace_on_black_pedestal_2e7be3c8_2K-unmarked.jpg",
+        "bytes": 424282,
+        "sha256": "D3730CC083A0BAC386BED69C03880B388CFEE0ADDF923C81AB087CA1AE682789"
+      },
+      {
+        "filename": "Diamond_necklace_on_marble_block_fa4ea85b_2K-unmarked.jpg",
+        "bytes": 523557,
+        "sha256": "F308467E36676E12B321B370D95674D316C4130E94205F1400C3615721828E86"
+      },
+      {
+        "filename": "Diamond_necklace_suspended_on_ma…_c0ee8e9e_2K-unmarked.jpg",
+        "bytes": 691477,
+        "sha256": "A80E458B46381BD16E3D0CB9533C3EF4380AE4D395E58B023ADAB2845C16A45B"
+      },
+      {
+        "filename": "Diamond_pendant_on_marble_block_c0e62678_2K-unmarked.jpg",
+        "bytes": 311884,
+        "sha256": "F1A497D2AB6AA21474D9C2541FAA1F045C29639A226AD30D24AF5D387A664B85"
+      },
+      {
+        "filename": "Diamond_signet_ring_on_stone_189a1d19_2K-unmarked.jpg",
+        "bytes": 463158,
+        "sha256": "6CF4C4753E5E36BEEADE5F127885058E48AB21F4EC977D5ABD2525CD844B1F36"
+      },
+      {
+        "filename": "Diamond_signet_ring_on_stone_73e3b108_2K-unmarked.jpg",
+        "bytes": 441695,
+        "sha256": "6FFB85A5CAD823DC61392B85EE73809F7540E68E42D66B2DD3B265E430F55913"
+      },
+      {
+        "filename": "Diamond_watch_on_obsidian_glass_bcbd5448_2K-unmarked.jpg",
+        "bytes": 393244,
+        "sha256": "BF593BCCEC9031F5F5DF607BC5EC2C622859525B80A4B7D2E6C04A1344067A24"
+      },
+      {
+        "filename": "Editorial_diamond_necklace_portrait_8ab4922b_2K-unmarked.jpg",
+        "bytes": 414529,
+        "sha256": "6CD8AB494DF3E8FBEA685A1DDFBFB51917033F7193C84F0F2AF197D52E514711"
+      },
+      {
+        "filename": "Elegant Pearl and Diamond Jewelry Set.png",
+        "bytes": 2075224,
+        "sha256": "7D42804D714B386CA2C414A556F69C44D3C065320BBFB3A04C4BBB2D04A8509F"
+      },
+      {
+        "filename": "Emerald and Diamond Jewelry Collection (1).png",
+        "bytes": 2327683,
+        "sha256": "CB63D7AA7B0CB6B7F6AAB687A0B9C9EEE80C816B78500835E060FCDC2F501DCE"
+      },
+      {
+        "filename": "Emerald and Diamond Jewelry Collection (2).png",
+        "bytes": 2179984,
+        "sha256": "4AAFA0F0B55E955B8A58F3F03ABD31C10A4C7246D5A8C157B9107714A7A45429"
+      },
+      {
+        "filename": "Emerald and Diamond Jewelry Collection.png",
+        "bytes": 2671067,
+        "sha256": "0EFC50B3125F1F48A7E0580853752C74A762358A6B3E6FB3B90834CB0741B502"
+      },
+      {
+        "filename": "Emerald and Diamond Jewelry Showcase.png",
+        "bytes": 2427610,
+        "sha256": "F33009D4F73B14F561555537E90488FFD3FFF690B8C9FFAFCAE8A01447BCFD41"
+      },
+      {
+        "filename": "Emerald_and_diamond_pendant_neck…_58a312c6_2K-unmarked.jpg",
+        "bytes": 783417,
+        "sha256": "E7505F16091F4090242DD4E192BC880AE663D4CDFCD6B54E196B92ABB5638FCF"
+      },
+      {
+        "filename": "Emerald_necklace_resting_on_slate_52f93827_2K-unmarked.jpg",
+        "bytes": 420427,
+        "sha256": "3602ECE1CEF88227347E53F8563592361BD9AD3061129DE344ABD36A71BE324B"
+      },
+      {
+        "filename": "Filming_kids_heirloom_jewelry_co…_c59a5e7a_1080p-unmarked.mp4",
+        "bytes": 1551996,
+        "sha256": "101B785429FBB180F3DD3A9D145191CE496984BAA34610416D4301F657F0C15A"
+      },
+      {
+        "filename": "Gold Diamond Studs on Textured Black Background.png",
+        "bytes": 2408707,
+        "sha256": "3FAE9B2514D2B4B510BDE8AAFECD06CE8D56B78182D206D2E87DC10D248FBA7D"
+      },
+      {
+        "filename": "Gold_and_diamond_bracelets_displ…_6269aedf_2K-unmarked.jpg",
+        "bytes": 533872,
+        "sha256": "F97FF1CE4A17F84D745DD094CF96DE9B6A7853F4FE7E13FF10B60FC722368D9D"
+      },
+      {
+        "filename": "Gold_and_diamond_chain_necklace_a882311e_2K-unmarked.jpg",
+        "bytes": 594789,
+        "sha256": "76FEBDAF571ED012F57B23FB1F17A341FC9CACE8A65DF02D1B95EC2B743BAAB4"
+      },
+      {
+        "filename": "Gold_baby_bangle_on_marble_7dd128e7_2K-unmarked.jpg",
+        "bytes": 300765,
+        "sha256": "9648B64265B151D5EE39FE979FD3CD977630BF267C8FF3DBD11A8B94BE8CCBA4"
+      },
+      {
+        "filename": "Gold_chains_resting_on_bronze_52af1a04_2K-unmarked.jpg",
+        "bytes": 323079,
+        "sha256": "FB996BC4A47511AE5161AD67A94226E1DE8860C27FEC30BB9E31EF5D40AFCEBC"
+      },
+      {
+        "filename": "Gold_jewelry_on_marble_block_61d3dd3c_2K-unmarked.jpg",
+        "bytes": 348755,
+        "sha256": "BA0A1A017185E2714A6B63FB968E35797B7835B1D5FB8C5E9F79626BE1B04E08"
+      },
+      {
+        "filename": "Gold_locket_pendant_on_marble_0899b966_2K-unmarked.jpg",
+        "bytes": 320738,
+        "sha256": "A63D27029F4940A5FECF1AC752B0B621B88DB2097E476E8B3A81BEB75F67F871"
+      },
+      {
+        "filename": "Gold_necklace_and_bangles_displayed_f4384d3c_2K-unmarked.jpg",
+        "bytes": 449312,
+        "sha256": "1C5F45D493E29E5A5D17A4AE9352B86B08E1FBD5FC907D10C7F1FB329B085184"
+      },
+      {
+        "filename": "Grandmother_fastening_necklace_o…_620731f2_2K-unmarked.jpg",
+        "bytes": 624964,
+        "sha256": "E449EDD345C984A4D5694F604C9142D04DFD6D58484B61F25D35B0054BB54048"
+      },
+      {
+        "filename": "Jeweler_crafting_luxury_diamond_…_4d232156_2K-unmarked.jpg",
+        "bytes": 594530,
+        "sha256": "73D039803125E874CE42A58BD8160335EBBF34272A547B42F355255F362D18D0"
+      },
+      {
+        "filename": "Jewelry_arrangement_on_marble_pe…_7d7e93cf_2K-unmarked.jpg",
+        "bytes": 266272,
+        "sha256": "DC48200EA55CFF04F5C6EF63713B5F55F47B582F51BF4C257205CA49161DCAF8"
+      },
+      {
+        "filename": "Jewelry_collection_campaign_phot…_6dce4caa_2K-unmarked.jpg",
+        "bytes": 508013,
+        "sha256": "D92D13146FBC13521BC37090687617AD313F4E471B486B627887F27ABCE910AE"
+      },
+      {
+        "filename": "Jewelry_lifestyle_campaign_photo…_84f5c907_2K-unmarked.jpg",
+        "bytes": 473273,
+        "sha256": "A5DB51530A67AB6BD71B654B2CDE2037BE52EF9C1029154F862625752D693DA6"
+      },
+      {
+        "filename": "Luxurious Gold Jewelry on Black Marble.png",
+        "bytes": 2218531,
+        "sha256": "BD6E633C3BB6CC498A363274331C20A9DD810ABFC8CFC253AF52197C633D6B14"
+      },
+      {
+        "filename": "Luxury Bridal Jewelry Portrait.png",
+        "bytes": 1845881,
+        "sha256": "C043DE073F11E982AE3CF16AB582161780F10BEF8FCACAB98D4D10EF600AD085"
+      },
+      {
+        "filename": "Luxury_diamond_necklace_film_gen…_e4990ff5_1080p-unmarked.mp4",
+        "bytes": 1699050,
+        "sha256": "E1816A9523B4DCF5E6C2F6E348E97BDBB54E5C8A80964CFCFF11A771921FBBD0"
+      },
+      {
+        "filename": "Luxury_gift_collection_on_display_f691ba84_2K-unmarked.jpg",
+        "bytes": 462603,
+        "sha256": "1217B6061755D76C82C6A12002527D086BECBA35789EC7439FB496595F0218CE"
+      },
+      {
+        "filename": "Luxury_jewelry_boutique_interior…_2K_202608080000.jpeg_361a7efa-unmarked.jpg",
+        "bytes": 412721,
+        "sha256": "5CFAEA0302A62C69EC39C097CF8954A0C63554F5B8A7CCF634B7A8395EFF94DE"
+      },
+      {
+        "filename": "Luxury_jewelry_collection_master…_6c76abf5_2K-unmarked.jpg",
+        "bytes": 440734,
+        "sha256": "9396191D9ECF00F56AE97B972787176165C21EC33E7F96C66F01AB026349B70F"
+      },
+      {
+        "filename": "Luxury_jewelry_packaging_unboxin…_2K_202608072357.jpeg_b6b4c06c (1)-unmarked.jpg",
+        "bytes": 498508,
+        "sha256": "CE9186F46FCA4201D05906A129DD81C819A828EB9116C44B3536E785D92DE74D"
+      },
+      {
+        "filename": "Luxury_jewelry_product_photograp…_e258c1ce_2K-unmarked.jpg",
+        "bytes": 640267,
+        "sha256": "AA81B3109CB025E8394AFC1D1EC35BBE7A3F69342869CA546A9E93CC7AE4DF52"
+      },
+      {
+        "filename": "Macro_photography_of_luxury_jewelry_aad9f960_2K-unmarked.jpg",
+        "bytes": 769026,
+        "sha256": "77A9DC459688FDFB84581ACD409BD3D698C6AEA73C6EF1A258FF5E541CAD4588"
+      },
+      {
+        "filename": "Men's_high_jewelry_still_life_b37f787f_2K-unmarked.jpg",
+        "bytes": 499853,
+        "sha256": "B042CE351F445D732AD45F76AB7A5DB3037AC22E7C0CAE7027567A85186F9C72"
+      },
+      {
+        "filename": "Men's_jewelry_collection_film_df9da407_1080p-unmarked.mp4",
+        "bytes": 1597137,
+        "sha256": "02491D5F32F82473113E104F2C2B290D46F06C49EF689FC206B22F8879EAA200"
+      },
+      {
+        "filename": "Men's_wedding_rings_displayed_4e3d4942_2K-unmarked.jpg",
+        "bytes": 346470,
+        "sha256": "D8CF8C2A9D77DB4D40DAB28C88E8C166B73D277682EB023B2992F456CC5AAAD6"
+      },
+      {
+        "filename": "Model_wearing_diamond_necklace_b2df0350_1080p-unmarked.mp4",
+        "bytes": 2806201,
+        "sha256": "525F6F020E71F1065E6EE2AC7A76D78D767796A6CB1112868211E25778A5704D"
+      },
+      {
+        "filename": "Model_wearing_diamond_necklace_c…_03cab6d2_2K-unmarked.jpg",
+        "bytes": 751629,
+        "sha256": "A3B389C09FD635105AD9D9593A66ADB214816F3D2F2E07D9668F9A4EEDA6DFE1"
+      },
+      {
+        "filename": "Model_wearing_diamond_necklace_da865ed5_2K-unmarked (1).jpg",
+        "bytes": 323688,
+        "sha256": "3A46EBB984D750AAE2DA3A07071ABD093375BD0F956ECA43FEF71FCC3D937F43"
+      },
+      {
+        "filename": "Model_wearing_diamond_necklace_da865ed5_2K-unmarked.jpg",
+        "bytes": 323688,
+        "sha256": "3A46EBB984D750AAE2DA3A07071ABD093375BD0F956ECA43FEF71FCC3D937F43"
+      },
+      {
+        "filename": "Model_wearing_diamond_necklace_p…_3bd5fb9e_1080p-unmarked.mp4",
+        "bytes": 2255032,
+        "sha256": "AEEA8486F072E15663A5B4E22B90EB26804AF25D6385F791C8C96E82A97F7E75"
+      },
+      {
+        "filename": "Model_wearing_luxury_jewelry_ban…_554bca7c_2K-unmarked.jpg",
+        "bytes": 393644,
+        "sha256": "A41EFF76061CCF51F89EF1E00A3DF1D8566879205623A6866761327CABD7050E"
+      },
+      {
+        "filename": "Modern Black and Silver Link Bracelet.png",
+        "bytes": 1985561,
+        "sha256": "C6D6E42C9526CA0A541677E7D2BABAB7E0EE096FAFE720DFE8B9AEB9E468EC24"
+      },
+      {
+        "filename": "Pearl_bracelet_on_glass_block_639f3b97_2K-unmarked.jpg",
+        "bytes": 341488,
+        "sha256": "136BD212BE89296468438AC808DE1A2B24D12E53E50D387DA805C5D961475319"
+      },
+      {
+        "filename": "Pearl_earrings_on_marble_block_2ce3ca78_2K-unmarked.jpg",
+        "bytes": 272362,
+        "sha256": "6CA2DBEC4A574CC24588A2CB07437E3D29EE1E9597A15FBB9B3CA5875261E392"
+      },
+      {
+        "filename": "Pearl_necklace_and_earrings_disp…_2309dc6c_2K-unmarked.jpg",
+        "bytes": 291593,
+        "sha256": "254C4040310556060A3F040C4CBF6A260966728CED8B6CB94B4C71DC10DC2B75"
+      },
+      {
+        "filename": "Pendant_necklace_on_marble_block_aaf16e3a_2K-unmarked.jpg",
+        "bytes": 292543,
+        "sha256": "A62E1196D2309EC3D0449D514CB91F80E751B4DDA5368324AC2930A9314D0D0A"
+      },
+      {
+        "filename": "Precious_metals_collection_film_bb05643f_1080p-unmarked.mp4",
+        "bytes": 2147861,
+        "sha256": "18DF1FE2B04536F8B85DC8E76A0F0558388754871CA1DAC2A63D095DE3D168C3"
+      },
+      {
+        "filename": "Rose Gold Elegance on Black Satin.png",
+        "bytes": 2265924,
+        "sha256": "513BD09EEAC984278918FD32C25F8D338922C7E272DC7EA7D59F85BD51F7299C"
+      },
+      {
+        "filename": "Rose_gold_and_diamond_locket_2d183d84_2K-unmarked.jpg",
+        "bytes": 521510,
+        "sha256": "DD7F8358E6CBBE99FB6E5431D56A9F96533DC69DE38516792C60FB5ECEEBD4A1"
+      },
+      {
+        "filename": "Rose_gold_bracelets_on_block_2d326dea_2K-unmarked.jpg",
+        "bytes": 524322,
+        "sha256": "FC2561C0581FDB9C0284E6447E7B0A9AC69B8A0357122D4718C4734B806B3A57"
+      },
+      {
+        "filename": "Rose_gold_pearl_diamond_bracelet_84417a84_2K-unmarked.jpg",
+        "bytes": 287813,
+        "sha256": "3FCC5E5C1F2901A93DD035530AAB4DCC4A73C5BCADE770D28F1EEB82A9C7DB0A"
+      },
+      {
+        "filename": "Ruby and Diamond Jewelry Collection (1).png",
+        "bytes": 2174641,
+        "sha256": "8D3DC4B2841619DB9585B7762AE84F1791629D81F8FC9125C0FF48D4AFB784A8"
+      },
+      {
+        "filename": "Ruby and Diamond Jewelry Collection-2.png",
+        "bytes": 2152677,
+        "sha256": "60719317B43F294893915D0617C3006998D454FD194894E39A57B03CB2551BF6"
+      },
+      {
+        "filename": "Ruby and Diamond Jewelry Collection.png",
+        "bytes": 2250459,
+        "sha256": "5461FF745A47EFD39DB341EF689B64B5040C3338172E293D5186E74E17DCF482"
+      },
+      {
+        "filename": "Ruby_and_diamond_pendant_necklace_4d701161_2K-unmarked.jpg",
+        "bytes": 436040,
+        "sha256": "B3A901DF1BD95B0F1A71244EA39B0E41988F22FB85EE9E9F3DB1376A54D10644"
+      },
+      {
+        "filename": "Sapphire and Diamond Bangle Elegance.png",
+        "bytes": 2164356,
+        "sha256": "94814C15BCD4B1E8CA54BB68D752B09D87F9B01A4B50996675A8A9A5BE5D3FC1"
+      },
+      {
+        "filename": "Sapphire and Diamond Bracelet on Velvet.png",
+        "bytes": 2146735,
+        "sha256": "BEE97FD5BD9765186480816D2EE2E5B9256619F01C960709D87E25E893C545CC"
+      },
+      {
+        "filename": "Sapphire and Diamond Collection on Velvet.png",
+        "bytes": 2534276,
+        "sha256": "5832E09DE9338732E9506ABC82BCF5D3853988FF38B1C129CCB9862E63D07CB6"
+      },
+      {
+        "filename": "Sapphire and Diamond Jewelry Collection (1).png",
+        "bytes": 2366777,
+        "sha256": "E80550961AE44F38EA3E1724DE4E6DF96EBEE9B339429BC7902311354AD307AF"
+      },
+      {
+        "filename": "Sapphire and Diamond Jewelry Collection.png",
+        "bytes": 2556689,
+        "sha256": "862A32ABB6FC671898FFAE666F18B72A3739EAF907D4FFCB7491A1FA64669523"
+      },
+      {
+        "filename": "Sapphire and Diamond Jewelry Display.png",
+        "bytes": 2053481,
+        "sha256": "ADEC2FD8D28D59B2B848D84C45647E25B1F4E74DF46C246D3970125F01B0A2CE"
+      },
+      {
+        "filename": "Sapphire_and_diamond_necklace_on…_981386cd_2K-unmarked.jpg",
+        "bytes": 472554,
+        "sha256": "15CD9C233AC6BA59B0F410811EE2F1BAC9533313F33FC0A26FAE465B74E10040"
+      },
+      {
+        "filename": "Sapphire_pendant_necklace_on_slate_3c843f3c_2K-unmarked.jpg",
+        "bytes": 430627,
+        "sha256": "40A1EE51BF313D4BE0A036BBCACFC0FCCB105BFC95F4AEBEE8FF656D99E72DD4"
+      },
+      {
+        "filename": "Sapphire_pendant_necklace_on_slate_761c3c1e_2K-unmarked.jpg",
+        "bytes": 363672,
+        "sha256": "132B880EBE45A4FA413783CB9FF5F2E3DA9C50B0477EBD0DB4EBAEAAADCBE9D5"
+      },
+      {
+        "filename": "Silver_diamond_necklace_on_slate_3a4b45dc_2K-unmarked.jpg",
+        "bytes": 648922,
+        "sha256": "3880A87EE269AAF1E61FF2375E62DF829465F4B349B881A41F0E6E0A601D20BB"
+      },
+      {
+        "filename": "Silver_diamond_star_earrings_on_cb2ade41_2K-unmarked.jpg",
+        "bytes": 355726,
+        "sha256": "A49FD1641F1DEC204596913776A8DDEB09A9532DDB343334F47FB3E41530FF21"
+      },
+      {
+        "filename": "South_Sea_pearl_necklace_displayed_8f96a123_2K-unmarked.jpg",
+        "bytes": 273662,
+        "sha256": "E250101131C140DE23284BE83106D6140064734C5D3686563F2AB80BF25F461B"
+      },
+      {
+        "filename": "Storyboard_grid_of_luxury_campaign_cff48a66_2K-unmarked.jpg",
+        "bytes": 620325,
+        "sha256": "F6BEEC8445A86FCA2747F7E5F9562FF8DB98D2403567F53C1263D873E4A14906"
+      },
+      {
+        "filename": "Woman_placing_necklace_in_box_3602a130_1080p-clean.mp4",
+        "bytes": 5204869,
+        "sha256": "C761A13AC7E65FF6B09C0F4B969BCF2AF522C20417AFF6D38FBC7488E26420DF"
+      }
+    ]
+  },
+  "repositoryMediaAndEvidence": {
+    "fileCount": 198,
+    "totalBytes": 140385983,
+    "files": [
+      {
+        "path": "public/media/free-editorial/originals/pexels-10330851-original.jpeg",
+        "bytes": 1456988,
+        "sha256": "FA685E76A2220F1064A8D57781522F2F6C8FD5EC465EF3BD28E958C9E05791AB"
+      },
+      {
+        "path": "public/media/free-editorial/originals/pexels-10526289-original.jpeg",
+        "bytes": 1470816,
+        "sha256": "4192F688D6EF1E49D439A52DAF1116A6B1C2E2DA22872C04914AFAA409CC995A"
+      },
+      {
+        "path": "public/media/free-editorial/originals/pexels-10556221-original.jpeg",
+        "bytes": 1137917,
+        "sha256": "5EF678DEFEED5D2085ABE2FE88EC2C47E5951435DDCB86172093B60D716DBDD8"
+      },
+      {
+        "path": "public/media/free-editorial/originals/pexels-12194336-original.jpeg",
+        "bytes": 290275,
+        "sha256": "C4D944DA84EB7020EEECC62209EBF4364641EAD8C916B893F2B5F02B86061966"
+      },
+      {
+        "path": "public/media/free-editorial/originals/pexels-12320899-original.jpeg",
+        "bytes": 4826880,
+        "sha256": "0F015F8CED9F2C5A92A1F225999545F8871BFC9CED95E5E5B18F3E189A6F08D8"
+      },
+      {
+        "path": "public/media/free-editorial/originals/pexels-12585699-original.jpeg",
+        "bytes": 1600666,
+        "sha256": "99CAF36E9E07CA52CA493C4DBC61960905FC2939E9748F6857FB13CB937E5DFF"
+      },
+      {
+        "path": "public/media/free-editorial/originals/pexels-16031574-original.jpeg",
+        "bytes": 2555165,
+        "sha256": "DDEE0A0C2EBB4FFFE56CFF7F50DC5BEEAB8251412E3E24D3760FC970CCDB10C7"
+      },
+      {
+        "path": "public/media/free-editorial/originals/pexels-16794265-original.jpeg",
+        "bytes": 995309,
+        "sha256": "EB089044572B86483A515E23FA0D1F26EBB5B719DC2F78E3585718E0FCDDA733"
+      },
+      {
+        "path": "public/media/free-editorial/originals/pexels-17261921-original.jpeg",
+        "bytes": 3416975,
+        "sha256": "36F91F9DBE827C1B5394DEA782FB63391DB632CFE99600288FE6FDE4DA90795E"
+      },
+      {
+        "path": "public/media/free-editorial/originals/pexels-19376180-original.jpeg",
+        "bytes": 408713,
+        "sha256": "718FA6F5E53BED3F126F9EBDD7B6670417B1D8EBBC3D100B6FDB6775BAB0D427"
+      },
+      {
+        "path": "public/media/free-editorial/originals/pexels-19525059-original.jpeg",
+        "bytes": 621940,
+        "sha256": "523D3828FDFD991FBDFA4A6042F2D3D5706762162AFA0E43BB079D948510B3A6"
+      },
+      {
+        "path": "public/media/free-editorial/originals/pexels-19525067-original.jpeg",
+        "bytes": 939158,
+        "sha256": "F14A4DFD1D04558ABF5C80916402E2749C55E0F9DF062097229C6378AB4DFAA4"
+      },
+      {
+        "path": "public/media/free-editorial/originals/pexels-20518707-original.jpeg",
+        "bytes": 1875722,
+        "sha256": "C210277B7EB14A4FE84663620C6AA16D8AAEAB13E5E8E53A446F214709189363"
+      },
+      {
+        "path": "public/media/free-editorial/originals/pexels-23440790-original.jpeg",
+        "bytes": 852402,
+        "sha256": "AC3C01A47FECBA9AE6EF451E97971A7BEABA0468A9C8B308648A5D3BEA29B31A"
+      },
+      {
+        "path": "public/media/free-editorial/originals/pexels-2732096-original.jpeg",
+        "bytes": 495923,
+        "sha256": "B1FFDEE4EA6910C25D98FE0E4BA0690B8715A3B2C3B59DF037C6FCCDEA10344C"
+      },
+      {
+        "path": "public/media/free-editorial/originals/pexels-2849742-original.jpeg",
+        "bytes": 2920367,
+        "sha256": "9FA7EEC0091539804FFCDAA4BBB77933DC8502669628A37A2BEEFD6658272056"
+      },
+      {
+        "path": "public/media/free-editorial/originals/pexels-29502924-original.jpeg",
+        "bytes": 1795779,
+        "sha256": "9AF9DEAC76D8684FFE9D5EF3C041D62A262FF3DEE5AC118B8212776F947355A5"
+      },
+      {
+        "path": "public/media/free-editorial/originals/pexels-30541174-original.jpeg",
+        "bytes": 505895,
+        "sha256": "62950FC033A97BA8FA6244C4FB5A6CFD4B7DDD7BA3817F98E7BB15C7A7823934"
+      },
+      {
+        "path": "public/media/free-editorial/originals/pexels-30541177-original.jpeg",
+        "bytes": 773371,
+        "sha256": "73A78110873942D4AAC5C4C315EE653A85BB911FC65B7BF3F22592DAB7D963A3"
+      },
+      {
+        "path": "public/media/free-editorial/originals/pexels-30541178-original.jpeg",
+        "bytes": 388931,
+        "sha256": "E6097EEE2CD83D970A98C9B426C5C42F5E5632098217D348114A03A89523576F"
+      },
+      {
+        "path": "public/media/free-editorial/originals/pexels-30541187-original.jpeg",
+        "bytes": 524418,
+        "sha256": "CCF5319C14C8894841CE4C24E4FB90763A8979B6E762F2A3E24FB25788F4390E"
+      },
+      {
+        "path": "public/media/free-editorial/originals/pexels-32841967-original.jpeg",
+        "bytes": 767642,
+        "sha256": "31719CF5F648CBDCBBA2D018AAF0172C567FC1401E5716698102355EF6E6C73C"
+      },
+      {
+        "path": "public/media/free-editorial/originals/pexels-34010218-original.jpeg",
+        "bytes": 1327718,
+        "sha256": "02DD4371B49A95753D0918602F0BC45CA83F23B88266BE83E4FA6549DF73D8B9"
+      },
+      {
+        "path": "public/media/free-editorial/originals/pexels-34123030-original.jpeg",
+        "bytes": 645373,
+        "sha256": "3F20C29DBCA7A7887182947CCF5A7ABE2D1D573E26FBF9663AD0276A4FDB1E42"
+      },
+      {
+        "path": "public/media/free-editorial/originals/pexels-35528703-original.jpeg",
+        "bytes": 1225322,
+        "sha256": "9019D93418638D570B31CD44738EFEE7C96A58F4D04918F2293F88275D951280"
+      },
+      {
+        "path": "public/media/free-editorial/originals/pexels-35662335-original.jpeg",
+        "bytes": 599328,
+        "sha256": "4AC0563B2C899E73C4883CE09077480E5901DDFEF75C15BF400DFB477E4292DE"
+      },
+      {
+        "path": "public/media/free-editorial/originals/pexels-35933228-original.jpeg",
+        "bytes": 1631388,
+        "sha256": "756A779A819B3D8AADF1CB8EA548E30E7134735BFE93F54CF1D606E869774C56"
+      },
+      {
+        "path": "public/media/free-editorial/originals/pexels-36597044-original.jpeg",
+        "bytes": 1662556,
+        "sha256": "853DA3C4C44682A1B868BD536ADB509D013F7261CB08E714E2A0674F4EB81F35"
+      },
+      {
+        "path": "public/media/free-editorial/originals/pexels-37131330-original.jpeg",
+        "bytes": 446973,
+        "sha256": "02035AE63E589FDD4B4E8DB9137DF4F9D146E1093E33B3D8C0E7B75CF3F295F8"
+      },
+      {
+        "path": "public/media/free-editorial/originals/pexels-37801576-original.jpeg",
+        "bytes": 493844,
+        "sha256": "7FB47A4C32B41A726C5B5C5D79344662D557A6249499F079DCC5EA29D114DDF7"
+      },
+      {
+        "path": "public/media/free-editorial/originals/pexels-38893414-original.jpeg",
+        "bytes": 2174765,
+        "sha256": "8AEEF64235BF68D90B9FD521B215E0F0F0DC8F9444036EDF66EBEBB8FB4A42EC"
+      },
+      {
+        "path": "public/media/free-editorial/originals/pexels-4405172-original.jpeg",
+        "bytes": 790841,
+        "sha256": "19420D401C5C11F50EC51CBA3F469F0605ABBA8BA280F463778BBDDCCD2E747C"
+      },
+      {
+        "path": "public/media/free-editorial/originals/pexels-5009521-original.jpeg",
+        "bytes": 4064951,
+        "sha256": "F452044EDDE8794ADC22DE241EF0E78BB3399E24672502D1AB536F4C53D07647"
+      },
+      {
+        "path": "public/media/free-editorial/originals/pexels-6012226-original.jpeg",
+        "bytes": 334165,
+        "sha256": "C35E3DD9CA8A9F68E9CCAC7D7421248D6141F81B2750B0952F438178CDE00355"
+      },
+      {
+        "path": "public/media/free-editorial/originals/pexels-6716444-original.jpeg",
+        "bytes": 2686999,
+        "sha256": "6B11B36182DFC791CC032E1F3883F7BB5F716830803EEBE9694F53586076EA0F"
+      },
+      {
+        "path": "public/media/free-editorial/originals/pexels-7258926-original.png",
+        "bytes": 1260295,
+        "sha256": "E52805A5E6FD07430938655DF4ACE4C4D1C32E22D015B90AD7F480FA21B2C59C"
+      },
+      {
+        "path": "public/media/free-editorial/originals/pexels-7436111-original.jpeg",
+        "bytes": 1125290,
+        "sha256": "ED45E583E32A1FF15A0D86E6B0962FF20EE37ACFD1287D7C14A2CBFA3156A645"
+      },
+      {
+        "path": "public/media/free-editorial/originals/pexels-7743086-original.jpeg",
+        "bytes": 2467820,
+        "sha256": "BE75C6E26E4A146A7FDC33B74EFA8B09E500942DFD7D3897DB4958F23C35C1FE"
+      },
+      {
+        "path": "public/media/free-editorial/originals/pexels-7743156-original.jpeg",
+        "bytes": 1605090,
+        "sha256": "4BB2AB933D17FD9C9968EB71FC221B339C377D30DF2064B209CEA3E366CED51D"
+      },
+      {
+        "path": "public/media/free-editorial/originals/pexels-8100401-original.jpeg",
+        "bytes": 2719993,
+        "sha256": "0E3A192A375078B8B2271CA67DFC142C1854669A3D34B039B76A6D28453109BF"
+      },
+      {
+        "path": "public/media/free-editorial/originals/pexels-8100402-original.jpeg",
+        "bytes": 2961802,
+        "sha256": "333E3758DE24517C04DA023B233DA069C0CC4A56C96ECEE66E2D0955D86C355C"
+      },
+      {
+        "path": "public/media/free-editorial/originals/pexels-8105129-original.jpeg",
+        "bytes": 2620418,
+        "sha256": "3CCC539B48A3E7273C9F4957E650362158C925481B54F841BC3CE3C7CB00CC24"
+      },
+      {
+        "path": "public/media/free-editorial/originals/pexels-8145861-original.jpeg",
+        "bytes": 1135969,
+        "sha256": "1230AF6EC0581B2756AF54A64F12D759407A7F663EC6C215BE20DAC7825F4A65"
+      },
+      {
+        "path": "public/media/free-editorial/originals/pexels-8281514-original.jpeg",
+        "bytes": 1289034,
+        "sha256": "6851CB644B58B0F8D6DA2FE9ADD49020DDBB533756F3007AE3B7923BF94DB886"
+      },
+      {
+        "path": "public/media/free-editorial/originals/pexels-9073784-original.jpeg",
+        "bytes": 827612,
+        "sha256": "2D74E3A59AC688390EBC98EACF4D78F7815A491271A331FA157C54DA0E8BB252"
+      },
+      {
+        "path": "public/media/free-editorial/originals/pexels-9429458-original.jpeg",
+        "bytes": 1306810,
+        "sha256": "7E5D35EC98412BA4D4F117E35496A5D56DF4B0B3D472A61506C55F6A61758BB1"
+      },
+      {
+        "path": "public/media/free-editorial/originals/pexels-9430429-original.jpeg",
+        "bytes": 2796963,
+        "sha256": "9475D462914AAA1EDB3B18617AC0604D8CFD2059EB966DB317E95B02B5166211"
+      },
+      {
+        "path": "public/media/free-editorial/originals/pexels-9430468-original.jpeg",
+        "bytes": 5491896,
+        "sha256": "A91E4D31655B9821A673C9D88F799D52623535EA357D9478B2D516A5092448AD"
+      },
+      {
+        "path": "public/media/free-editorial/originals/pexels-9430977-original.jpeg",
+        "bytes": 5118110,
+        "sha256": "B91E87CDD94FBA59528BF4C6B313295A77C062F8D0ADC614BABF924ECCC09963"
+      },
+      {
+        "path": "public/media/free-editorial/optimized/fei-0001.webp",
+        "bytes": 133790,
+        "sha256": "7B4D561280073988AC9C453F76EA46AB3B0F16324AAC89EFEEAF57FD9582738E"
+      },
+      {
+        "path": "public/media/free-editorial/optimized/fei-0010.webp",
+        "bytes": 268982,
+        "sha256": "BDBC52395517FB731A1A7F37D8789CDFDC62B20D8506E61DBD8CC3DFADFAF5F4"
+      },
+      {
+        "path": "public/media/free-editorial/optimized/fei-0011.webp",
+        "bytes": 252512,
+        "sha256": "A4663B43604A36CC2E5A55C20EF0CE3351841F187C86228F69F1371B712A671F"
+      },
+      {
+        "path": "public/media/free-editorial/optimized/fei-0012.webp",
+        "bytes": 107802,
+        "sha256": "4F45E9D312567F0014E9E46EB121F02008E0F33A769C77DD4E1779C8748CA086"
+      },
+      {
+        "path": "public/media/free-editorial/optimized/fei-0013.webp",
+        "bytes": 222316,
+        "sha256": "545C86D699F5557D61F884C8CBF90FF462E96869E2DF64A35DD7BDEDDDD5BA93"
+      },
+      {
+        "path": "public/media/free-editorial/optimized/fei-0014.webp",
+        "bytes": 82658,
+        "sha256": "C3897563BE0C2BA203BD21D0182FABE1330627F8AFD1A57DF784998766A92EA1"
+      },
+      {
+        "path": "public/media/free-editorial/optimized/fei-0015.webp",
+        "bytes": 76262,
+        "sha256": "D76578E2E8512839A2AF442940D6AC03FE4C545377C5FEAC081B8351F00B70AB"
+      },
+      {
+        "path": "public/media/free-editorial/optimized/fei-0018.webp",
+        "bytes": 90358,
+        "sha256": "961CCC812BA0D4A028DF30E4FDD5B84149EF5EC405523477CD24FEF8CAC50414"
+      },
+      {
+        "path": "public/media/free-editorial/optimized/fei-0022.webp",
+        "bytes": 308116,
+        "sha256": "98A2DBDC0D04A5885177AE0BEBA9419E6FBAFD6A887F197F4B1C056B9F9D79EF"
+      },
+      {
+        "path": "public/media/free-editorial/optimized/fei-0023.webp",
+        "bytes": 104266,
+        "sha256": "D7829AB0E2D769D6DAF4C18CE8736B25034E2F7C89585DC4F01E63367598E21D"
+      },
+      {
+        "path": "public/media/free-editorial/optimized/fei-0026.webp",
+        "bytes": 111326,
+        "sha256": "368AAA2BE71763B7937594E0ACFB4DA86C2444D78995183134EF9CCD11BAEA89"
+      },
+      {
+        "path": "public/media/free-editorial/optimized/fei-0031.webp",
+        "bytes": 555840,
+        "sha256": "FD12D19692F2CB8DE6AB190D53B377C4F5C8F288026360CDAB5D1CEF1486FC55"
+      },
+      {
+        "path": "public/media/free-editorial/optimized/fei-0033.webp",
+        "bytes": 990358,
+        "sha256": "17EE25CB1125BA40DFA44FABD07F6FD63FF42AAB560B98798294FB1C5788BB55"
+      },
+      {
+        "path": "public/media/free-editorial/optimized/fei-0035.webp",
+        "bytes": 371168,
+        "sha256": "D36F08A2936DEECB1754FF1BD7A639B00CDE87E0687904BE91DE05E1C3A49015"
+      },
+      {
+        "path": "public/media/free-editorial/optimized/fei-0038.webp",
+        "bytes": 892630,
+        "sha256": "29E175CBA1F41A1ED027541CF2CFBE341F6AAF4E75B7DA9D45D2212F5F361CF7"
+      },
+      {
+        "path": "public/media/free-editorial/optimized/fei-0039.webp",
+        "bytes": 235718,
+        "sha256": "BBC088E17461BE13DB3B27B2C65641DF6F31CF6A39D54EE43AD538C7CA246C37"
+      },
+      {
+        "path": "public/media/free-editorial/optimized/fei-0040.webp",
+        "bytes": 584016,
+        "sha256": "265744A8A57A879FBE92FF62017EDBB37FDEFC919AE830B112FA66D1432FAAE7"
+      },
+      {
+        "path": "public/media/free-editorial/optimized/fei-0041.webp",
+        "bytes": 94632,
+        "sha256": "72220C7154D2978988F718E48D7428DC8DFF0FC8EF4C9FA0C18B4C5255C5D348"
+      },
+      {
+        "path": "public/media/open-access/met/originals/met-104851.jpg",
+        "bytes": 582177,
+        "sha256": "286506B36E748C700AF65D09D56F4C7FC82955CA9486F356FCFA8A35571C47C2"
+      },
+      {
+        "path": "public/media/open-access/met/originals/met-105456.jpg",
+        "bytes": 36308,
+        "sha256": "05D537FA5B558288BC62338F1433AED34CF2A881609BEF143A6BBAD573F03ACE"
+      },
+      {
+        "path": "public/media/open-access/met/originals/met-117824.jpg",
+        "bytes": 41774,
+        "sha256": "AB1DE4E7EE95160348C7D2573B3ABE1782B26C02598EC7D60501C3B1B097DF57"
+      },
+      {
+        "path": "public/media/open-access/met/originals/met-124880.jpg",
+        "bytes": 7360,
+        "sha256": "6582EEDFFE30E2900A35B201931156EC807405FCC50C3DA2F47BEE13AB368D64"
+      },
+      {
+        "path": "public/media/open-access/met/originals/met-124881.jpg",
+        "bytes": 7222,
+        "sha256": "17C299095520BD15CC2828D6659005005B29560E02D2E8FFBFBEC44C2249B932"
+      },
+      {
+        "path": "public/media/open-access/met/originals/met-124882.jpg",
+        "bytes": 8632,
+        "sha256": "8D0631EF5F0C8273AB6EC59D7F14C1D921AE6E2351FDDE56E94B46AA4DC4A01E"
+      },
+      {
+        "path": "public/media/open-access/met/originals/met-141766.jpg",
+        "bytes": 43978,
+        "sha256": "5299C0D0B5CE8A240D078C1E36E900B29F8A2C69E55DF5067C8025518649C58E"
+      },
+      {
+        "path": "public/media/open-access/met/originals/met-16818.jpg",
+        "bytes": 1623600,
+        "sha256": "BBA51B3D999B1F9EDC9C78B38A9F6E01A0D79E8506E202B08E0C6DC35986E8B5"
+      },
+      {
+        "path": "public/media/open-access/met/originals/met-169829.jpg",
+        "bytes": 1921241,
+        "sha256": "F52C6162D00213FCD9E08011B9D87892F7764114DBF4ED204FBDC7946D29E373"
+      },
+      {
+        "path": "public/media/open-access/met/originals/met-256975.jpg",
+        "bytes": 1782345,
+        "sha256": "7BA1B41CE8219745C0B99BCF168F8C36EBEAC6935972EB6EF7E75DCEE1347DE2"
+      },
+      {
+        "path": "public/media/open-access/met/originals/met-323060.jpg",
+        "bytes": 269813,
+        "sha256": "7B91AE5807C5183631C6D85750A8849D50A68453E6BE03E2234A01C45784E9AC"
+      },
+      {
+        "path": "public/media/open-access/met/originals/met-326899.jpg",
+        "bytes": 64239,
+        "sha256": "FDA5531983E57388947206B885DC97DBE71F57E7A88A3CE6CFD75C7DD408A957"
+      },
+      {
+        "path": "public/media/open-access/met/originals/met-44026.jpg",
+        "bytes": 5298693,
+        "sha256": "17F2812D020CF1696142AE69B0DDF72A452661BE7338665EB8375C6A73C729C2"
+      },
+      {
+        "path": "public/media/open-access/met/originals/met-450083.jpg",
+        "bytes": 43477,
+        "sha256": "96A0935F27766D618A161E4BBFBAB9C14975B451148FF2C444D042B8A900683E"
+      },
+      {
+        "path": "public/media/open-access/met/originals/met-450084.jpg",
+        "bytes": 64172,
+        "sha256": "3F81241AAB4BB5BA2F1974249611AE238C9774F3EDC172E20D623EF123DB189E"
+      },
+      {
+        "path": "public/media/open-access/met/originals/met-450085.jpg",
+        "bytes": 107766,
+        "sha256": "443FD8F8D7E82176E83729CC9DB6D89D9C7996897C37F5D1724329D8E8EB29C5"
+      },
+      {
+        "path": "public/media/open-access/met/originals/met-453312.jpg",
+        "bytes": 898922,
+        "sha256": "0C4FF2DCBCD17ABBF1BF7276A6A4D556007A09D46F4D718712FCBCB63533FA44"
+      },
+      {
+        "path": "public/media/open-access/met/originals/met-454408.jpg",
+        "bytes": 229694,
+        "sha256": "DC43F81980C57F3B038FE807A0963C678D90367F95B538778DB8D7036FDE533B"
+      },
+      {
+        "path": "public/media/open-access/met/originals/met-545728.jpg",
+        "bytes": 2279765,
+        "sha256": "601AE777AA49DCD55676AFC15C2870EF4F75DA7DB6BE4B86F1E85D1D7BBF0D58"
+      },
+      {
+        "path": "public/media/open-access/met/originals/met-90320.jpg",
+        "bytes": 22692,
+        "sha256": "A89D624CF2D32EB02F8C8C42994159E5328D4A625A5258683CB4EBA97C4D3050"
+      },
+      {
+        "path": "public/media/open-access/met/originals/met-98598.jpg",
+        "bytes": 89267,
+        "sha256": "831ADE3C53B71BC0A60FCBFF858FB96ACAFFED522877422EB66C9B3F1EFCB9E9"
+      },
+      {
+        "path": "public/media/open-access/met/originals/met-98599.jpg",
+        "bytes": 163548,
+        "sha256": "965C2AB6C3C5140FDE699CC39A30B1512EEBBD42507255282C5A6BB6FCFD1BD0"
+      },
+      {
+        "path": "public/media/open-access/met/optimized/met-016818.webp",
+        "bytes": 175756,
+        "sha256": "4332B6A023A07B9CED812DB667F5B89ED3E6B9AFB1E1CE0FEB849CED833175C6"
+      },
+      {
+        "path": "public/media/open-access/met/optimized/met-044026.webp",
+        "bytes": 663676,
+        "sha256": "E0991F5E31FE5F0A07830A6B115BCF8DA21B051DEE104517634BC9B16B325E12"
+      },
+      {
+        "path": "public/media/open-access/met/optimized/met-090320.webp",
+        "bytes": 16686,
+        "sha256": "CCA8F6A2345C9F68CD04AE620A19BDAC6EF41161BBB2B41F043E0B4731F3457C"
+      },
+      {
+        "path": "public/media/open-access/met/optimized/met-098598.webp",
+        "bytes": 72610,
+        "sha256": "DDBB47344C13B0F7998A5D72D64361943AD2709ED79B2E1FE56110715ED82CE7"
+      },
+      {
+        "path": "public/media/open-access/met/optimized/met-098599.webp",
+        "bytes": 138724,
+        "sha256": "95DA7749484FAEE3A9BC6760CCD30724D9C9D390D8240BF1A167DFDFAB36C2F3"
+      },
+      {
+        "path": "public/media/open-access/met/optimized/met-104851.webp",
+        "bytes": 178276,
+        "sha256": "99AA166813AD49878F131A7A0CB6646E26F6649D8195A8F5D535E5567B18586D"
+      },
+      {
+        "path": "public/media/open-access/met/optimized/met-105456.webp",
+        "bytes": 27936,
+        "sha256": "13CCA7471F4E1B98B72F02123EFB6024BBAA6CC02F8A69F250D52FD727E140D9"
+      },
+      {
+        "path": "public/media/open-access/met/optimized/met-124880.webp",
+        "bytes": 3328,
+        "sha256": "F9B2983A0784D8F7F973C116CD997E58490F117D1B6E7F8B17C4A4869514BC9D"
+      },
+      {
+        "path": "public/media/open-access/met/optimized/met-124881.webp",
+        "bytes": 2984,
+        "sha256": "75C2CE668453F48575AC30F817310B123B7AD50E658B7A1FD4E5806C99E3F699"
+      },
+      {
+        "path": "public/media/open-access/met/optimized/met-124882.webp",
+        "bytes": 4542,
+        "sha256": "68C3968B44A3794FBB9B0DD66040DEA80961AF8BDFD2FAA0DE6B3241C3B34729"
+      },
+      {
+        "path": "public/media/open-access/met/optimized/met-169829.webp",
+        "bytes": 217714,
+        "sha256": "E49F3765F9BDBA8E9B8C2702264124000A5A664F3283F644C4510C2C6A369F2C"
+      },
+      {
+        "path": "public/media/open-access/met/optimized/met-256975.webp",
+        "bytes": 140980,
+        "sha256": "FF62A08E6382E79B3E6C8FB7B9FCA861438AFA031883D27EF38EFA7882FE5400"
+      },
+      {
+        "path": "public/media/open-access/met/optimized/met-323060.webp",
+        "bytes": 29326,
+        "sha256": "C5BB6C1C6F2933ED22B40864025CC21A9F9836368C4B1DBB61F7D5E02EE57D56"
+      },
+      {
+        "path": "public/media/open-access/met/optimized/met-326899.webp",
+        "bytes": 32684,
+        "sha256": "F3EF7437D98BBA00C5B9C36AB688AE779ABF65A153114898D11C11A00D8EA587"
+      },
+      {
+        "path": "public/media/open-access/met/optimized/met-453312.webp",
+        "bytes": 94490,
+        "sha256": "8540B2310061C7E78BBC59692AB9D9B2810E154035CA5FF5EB7F6D7DFE1C8B48"
+      },
+      {
+        "path": "public/media/open-access/met/optimized/met-454408.webp",
+        "bytes": 60648,
+        "sha256": "B23EB24F613B17BA2AE9DDEADA735E3498421CBE556FC3AE5A9CBBB3B41A9892"
+      },
+      {
+        "path": "public/media/open-access/met/optimized/met-545728.webp",
+        "bytes": 125022,
+        "sha256": "5777157E4ECE0AF9E87E2C445200670540D54FDBC4C17CD7B5788CB9CDA6A84F"
+      },
+      {
+        "path": "public/media/phase1/expression-one.jpg",
+        "bytes": 424282,
+        "sha256": "D3730CC083A0BAC386BED69C03880B388CFEE0ADDF923C81AB087CA1AE682789"
+      },
+      {
+        "path": "public/media/phase1/expression-three.jpg",
+        "bytes": 420427,
+        "sha256": "3602ECE1CEF88227347E53F8563592361BD9AD3061129DE344ABD36A71BE324B"
+      },
+      {
+        "path": "public/media/phase1/expression-two.jpg",
+        "bytes": 323079,
+        "sha256": "FB996BC4A47511AE5161AD67A94226E1DE8860C27FEC30BB9E31EF5D40AFCEBC"
+      },
+      {
+        "path": "public/media/phase1/hero-editorial-portrait.jpg",
+        "bytes": 414529,
+        "sha256": "6CD8AB494DF3E8FBEA685A1DDFBFB51917033F7193C84F0F2AF197D52E514711"
+      },
+      {
+        "path": "public/media/phase1/maison-interior.jpg",
+        "bytes": 412721,
+        "sha256": "5CFAEA0302A62C69EC39C097CF8954A0C63554F5B8A7CCF634B7A8395EFF94DE"
+      },
+      {
+        "path": "public/media/phase1/model-wearing-diamond-necklace-editorial.mp4",
+        "bytes": 2806201,
+        "sha256": "525F6F020E71F1065E6EE2AC7A76D78D767796A6CB1112868211E25778A5704D"
+      },
+      {
+        "path": "public/media/phase2/aa-0001-mobile.jpg",
+        "bytes": 109906,
+        "sha256": "3FE821EFAE20260ACA562AEAD146BF92428F9D161F61E9D78177D8D7953E51B1"
+      },
+      {
+        "path": "public/media/phase2/aa-0001.jpg",
+        "bytes": 287023,
+        "sha256": "27BC42031830B47E45BC326E4A893DBA468CE5FA5610B7B926B804D873002C0B"
+      },
+      {
+        "path": "public/media/phase2/aa-0002.mp4",
+        "bytes": 2620528,
+        "sha256": "6C752E77F44017D0218610DC46480AA42AB1B741C2D724FE55D860C066D9152A"
+      },
+      {
+        "path": "public/media/phase2/aa-0003.mp4",
+        "bytes": 2536109,
+        "sha256": "B7E7C08D10DDA339D3F04938AC74F2F723467F207B0644C9E2CF23526F72E83B"
+      },
+      {
+        "path": "public/media/phase2/aa-0018.mp4",
+        "bytes": 2334238,
+        "sha256": "9B8CF15A3357F9C0212239262A212852DC35E6AF8F7738633A4037D7492F3280"
+      },
+      {
+        "path": "public/media/phase2/aa-0019.jpg",
+        "bytes": 510219,
+        "sha256": "1F3FAC8C423A9B2E47BA6B6A7C20119F588D8E6C1876F7B39600CE8372EBC4AB"
+      },
+      {
+        "path": "public/media/phase2/aa-0025.jpg",
+        "bytes": 523557,
+        "sha256": "F308467E36676E12B321B370D95674D316C4130E94205F1400C3615721828E86"
+      },
+      {
+        "path": "public/media/phase2/aa-0029.jpg",
+        "bytes": 441695,
+        "sha256": "6FFB85A5CAD823DC61392B85EE73809F7540E68E42D66B2DD3B265E430F55913"
+      },
+      {
+        "path": "public/media/phase2/aa-0037.jpg",
+        "bytes": 783417,
+        "sha256": "E7505F16091F4090242DD4E192BC880AE663D4CDFCD6B54E196B92ABB5638FCF"
+      },
+      {
+        "path": "public/media/phase2/aa-0039.mp4",
+        "bytes": 1551996,
+        "sha256": "101B785429FBB180F3DD3A9D145191CE496984BAA34610416D4301F657F0C15A"
+      },
+      {
+        "path": "public/media/phase2/aa-0041.jpg",
+        "bytes": 533872,
+        "sha256": "F97FF1CE4A17F84D745DD094CF96DE9B6A7853F4FE7E13FF10B60FC722368D9D"
+      },
+      {
+        "path": "public/media/phase2/aa-0043.jpg",
+        "bytes": 300765,
+        "sha256": "9648B64265B151D5EE39FE979FD3CD977630BF267C8FF3DBD11A8B94BE8CCBA4"
+      },
+      {
+        "path": "public/media/phase2/aa-0054.png",
+        "bytes": 1845881,
+        "sha256": "C043DE073F11E982AE3CF16AB582161780F10BEF8FCACAB98D4D10EF600AD085"
+      },
+      {
+        "path": "public/media/phase2/aa-0055.mp4",
+        "bytes": 1699050,
+        "sha256": "E1816A9523B4DCF5E6C2F6E348E97BDBB54E5C8A80964CFCFF11A771921FBBD0"
+      },
+      {
+        "path": "public/media/phase2/aa-0063.mp4",
+        "bytes": 1597137,
+        "sha256": "02491D5F32F82473113E104F2C2B290D46F06C49EF689FC206B22F8879EAA200"
+      },
+      {
+        "path": "public/media/phase2/aa-0064.jpg",
+        "bytes": 346470,
+        "sha256": "D8CF8C2A9D77DB4D40DAB28C88E8C166B73D277682EB023B2992F456CC5AAAD6"
+      },
+      {
+        "path": "public/media/phase2/aa-0069.mp4",
+        "bytes": 2255032,
+        "sha256": "AEEA8486F072E15663A5B4E22B90EB26804AF25D6385F791C8C96E82A97F7E75"
+      },
+      {
+        "path": "public/media/phase2/aa-0072.jpg",
+        "bytes": 341488,
+        "sha256": "136BD212BE89296468438AC808DE1A2B24D12E53E50D387DA805C5D961475319"
+      },
+      {
+        "path": "public/media/phase2/aa-0076.mp4",
+        "bytes": 2147861,
+        "sha256": "18DF1FE2B04536F8B85DC8E76A0F0558388754871CA1DAC2A63D095DE3D168C3"
+      },
+      {
+        "path": "public/media/phase2/aa-0084.jpg",
+        "bytes": 436040,
+        "sha256": "B3A901DF1BD95B0F1A71244EA39B0E41988F22FB85EE9E9F3DB1376A54D10644"
+      },
+      {
+        "path": "public/media/phase2/aa-0092.jpg",
+        "bytes": 430627,
+        "sha256": "40A1EE51BF313D4BE0A036BBCACFC0FCCB105BFC95F4AEBEE8FF656D99E72DD4"
+      },
+      {
+        "path": "public/media/phase2/aa-0098.mp4",
+        "bytes": 5204869,
+        "sha256": "C761A13AC7E65FF6B09C0F4B969BCF2AF522C20417AFF6D38FBC7488E26420DF"
+      },
+      {
+        "path": "public/media/phase2/posters/aa-0003-poster.jpg",
+        "bytes": 72317,
+        "sha256": "8ADF3FDF6E9463FBCE11E7D77501589E4797AC5D4E4EAD42314825A2B8D5C9B5"
+      },
+      {
+        "path": "public/media/phase2/posters/aa-0098-poster.jpg",
+        "bytes": 87481,
+        "sha256": "3A4D92C32CB88C79AE864D8B88519DE3B2FCD8CC2A35B302639A1ACE04915DE0"
+      },
+      {
+        "path": "docs/media-handoff/README.md",
+        "bytes": 3329,
+        "sha256": "DB2ED0EE2233E06D14FCE1BAAC53A11636C4DC59F904DE144158E467AE441705"
+      },
+      {
+        "path": "docs/media-handoff/adobe-stock-billing-reconciliation.md",
+        "bytes": 4228,
+        "sha256": "274C3B659333F93BCEC1D3F8C30B32680A2DE7E8F30991137B960CF17E59D7C3"
+      },
+      {
+        "path": "docs/media-handoff/adobe-stock-reconciliation.csv",
+        "bytes": 3216,
+        "sha256": "5878E3B02C2CF7858ECF923C57C76F49BE66DC991202D72DD5C9DE9E3F55BE88"
+      },
+      {
+        "path": "docs/media-handoff/cma-open-access-candidates.json",
+        "bytes": 285379,
+        "sha256": "0B5AAEA362D9A1AD5CE060223407A59ED8AE6451D6374CF0657E8B9DE4A58DEB"
+      },
+      {
+        "path": "docs/media-handoff/codex-media-handoff.md",
+        "bytes": 6256,
+        "sha256": "68B94B91785C28F896B63F46A7BD5909DD67984ED49B16279D58EB1B56A2D8DD"
+      },
+      {
+        "path": "docs/media-handoff/free-editorial-image-placement-matrix.csv",
+        "bytes": 32132,
+        "sha256": "596981ADCE43C5EA73E658AA77DC0F037C69BFCCD75D367FED0DEC1E177F9C2A"
+      },
+      {
+        "path": "docs/media-handoff/free-editorial-image-register.csv",
+        "bytes": 54936,
+        "sha256": "48A7F347C47AB8D3AAEA4DF1BACC3EBD3E2EF47FE4C569F33EA204DB9597B75D"
+      },
+      {
+        "path": "docs/media-handoff/luxury-website-reference-audit.md",
+        "bytes": 2422,
+        "sha256": "C7E80D2414251502BF6B99C70AF799749B45316A1A6A05604AEFAE04C276C502"
+      },
+      {
+        "path": "docs/media-handoff/met-open-access-candidates.json",
+        "bytes": 59029,
+        "sha256": "88FAAB6CD570C7EC40824CDDFBC1B90B5F487E1E8E91F4C59BAF56D777E7FF1A"
+      },
+      {
+        "path": "docs/media-handoff/met-review-contact-sheet.jpg",
+        "bytes": 245276,
+        "sha256": "1C879593B4D18809AFD504AE656C3231375477C45D3AB61E317F37601E06EF94"
+      },
+      {
+        "path": "docs/media-handoff/open-access-heritage-contact-sheet.jpg",
+        "bytes": 510887,
+        "sha256": "D1D7931AB1B35484607FE9EC392C1108109E998E8C95AE84E5EA698B730E2CB0"
+      },
+      {
+        "path": "docs/media-handoff/open-access-heritage-image-register.csv",
+        "bytes": 15031,
+        "sha256": "B0D43EF2D0651F5BF7A991B84333675F4B41F1D59512E8E98CB4E7E01191310C"
+      },
+      {
+        "path": "docs/media-handoff/open-access-heritage-placement-matrix.csv",
+        "bytes": 7597,
+        "sha256": "653F75D44B4D8DAC4BC41D22EF4EB2DB3CC0AC8BC039DD7FFF8618A585F96431"
+      },
+      {
+        "path": "docs/media-handoff/phase18f8-image-quantity-report.csv",
+        "bytes": 4446,
+        "sha256": "79B09BCB3C00BCB67DCA873A2B78832FC2C57A85A990805678CE3801E5128D63"
+      },
+      {
+        "path": "docs/media-handoff/phase18f8-multi-source-image-strategy.md",
+        "bytes": 5279,
+        "sha256": "0D4013CAA5199092F7D7DB838DED6C764249E3CBEA43A00F3C52E1545AEB70CF"
+      },
+      {
+        "path": "docs/media-handoff/phase18f9-contemporary-approved-contact-sheet.jpg",
+        "bytes": 514124,
+        "sha256": "F130086AC1515AE14032CA4BE846A39D815113CAE0F4D1670709FC02E24137C6"
+      },
+      {
+        "path": "docs/media-handoff/phase18f9-image-quantity-report.csv",
+        "bytes": 10187,
+        "sha256": "EB9228FC17CF3FE4044B82A45E380EA786CB55F9A1CC7368F174740E97E3C613"
+      },
+      {
+        "path": "docs/media-handoff/phase18f9-route-image-coverage.csv",
+        "bytes": 11719,
+        "sha256": "98F2D582D2C2512832DBDA515199609DD631CF7B0D9E922FA7F0586A7DB3CD0D"
+      },
+      {
+        "path": "docs/media-handoff/reference-skills-and-repositories-audit.md",
+        "bytes": 2207,
+        "sha256": "50CC7DE8E25AA723EED2A7203BC633FECE7A077A6E7C073F6ABBE3A1655CB8B9"
+      },
+      {
+        "path": "docs/phase12/asset-clearance-reports/AA-0001.md",
+        "bytes": 2513,
+        "sha256": "4EB987EEFDA8BB61D7642AAA9DA631B1637BAE0704657324CA4045992A4372CD"
+      },
+      {
+        "path": "docs/phase12/asset-clearance-reports/AA-0002.md",
+        "bytes": 2635,
+        "sha256": "64325238A147B19D36AEB17C6694C195B210F402B19F25E9E25A1E893391198D"
+      },
+      {
+        "path": "docs/phase12/asset-clearance-reports/AA-0003.md",
+        "bytes": 2661,
+        "sha256": "BBC9106CBE93E2407ED9BFB4F7B9929A95B048C27363230219FA25D2CD356F03"
+      },
+      {
+        "path": "docs/phase12/asset-clearance-reports/AA-0018.md",
+        "bytes": 2659,
+        "sha256": "71D2F3AF724D2D60877429148B03BC2416ED7DBF572CB7F56C56C3E6707A6E51"
+      },
+      {
+        "path": "docs/phase12/asset-clearance-reports/AA-0019.md",
+        "bytes": 2567,
+        "sha256": "0E0DE544A888F0285B101845FC60A7AF0FB148ADBF812D78DD3486C5B2E5D4DF"
+      },
+      {
+        "path": "docs/phase12/asset-clearance-reports/AA-0024.md",
+        "bytes": 2500,
+        "sha256": "A5FEB53BCDBAA48521B2B4EAC0631A3F94F51CE462710D05D77BE22B86D3C7A4"
+      },
+      {
+        "path": "docs/phase12/asset-clearance-reports/AA-0025.md",
+        "bytes": 2771,
+        "sha256": "E80A985CF5C9DE80EBBA6AE056C80FC1FB9A720561B07106BABA1EEF82DE1C95"
+      },
+      {
+        "path": "docs/phase12/asset-clearance-reports/AA-0029.md",
+        "bytes": 2612,
+        "sha256": "B68EFC1DB33B677F132F4885CC1D647AFAEE4E4D42133AED153AC1C272D299AC"
+      },
+      {
+        "path": "docs/phase12/asset-clearance-reports/AA-0031.md",
+        "bytes": 2807,
+        "sha256": "650FF0921A80792C0F34C915784FCF3A128A905C592483BE40621893E44408AF"
+      },
+      {
+        "path": "docs/phase12/asset-clearance-reports/AA-0037.md",
+        "bytes": 2660,
+        "sha256": "5AD1CC269E5FDFBA15CA44A9A569ED2FB5B6CF494CB74F6B3697BFD80CB60F4E"
+      },
+      {
+        "path": "docs/phase12/asset-clearance-reports/AA-0038.md",
+        "bytes": 2503,
+        "sha256": "6B2362C3C9B85FE43527F1541E02C7A3CD92BEF7558E9FC9E5BB72BABA1FC10D"
+      },
+      {
+        "path": "docs/phase12/asset-clearance-reports/AA-0039.md",
+        "bytes": 2659,
+        "sha256": "51A20C220A611BCBE41B18F1E4C048F7C1151A77460F6FD3D573FF19D9E06ED5"
+      },
+      {
+        "path": "docs/phase12/asset-clearance-reports/AA-0041.md",
+        "bytes": 2648,
+        "sha256": "8A76BDEFC348A6AA353AD726265FECC1C4B1000996659F5C36C5CFB03F3B32FF"
+      },
+      {
+        "path": "docs/phase12/asset-clearance-reports/AA-0043.md",
+        "bytes": 2618,
+        "sha256": "1D1AF75090D1BB36B8C3E6CBB2BD702FF202D100A499D27C69E2611D8A6FC5A0"
+      },
+      {
+        "path": "docs/phase12/asset-clearance-reports/AA-0044.md",
+        "bytes": 2495,
+        "sha256": "D5B2E3783CE5BC23F727E1C0953E5E8DBA7618B47DEA322F458B8B373AFBB6A9"
+      },
+      {
+        "path": "docs/phase12/asset-clearance-reports/AA-0054.md",
+        "bytes": 2634,
+        "sha256": "0FED41B63E33050741DAB8EEDEED90F24F062072C60E78581C2079354077A5E3"
+      },
+      {
+        "path": "docs/phase12/asset-clearance-reports/AA-0055.md",
+        "bytes": 2655,
+        "sha256": "CDE40C3DE17EE34721388A59448E1E7C15CCE2E86EF155DCED2C5AE365A722C5"
+      },
+      {
+        "path": "docs/phase12/asset-clearance-reports/AA-0057.md",
+        "bytes": 2887,
+        "sha256": "82D1EBB84D5A2C68B0113ADBAC82E3E597E1D29B7C51076B48EFD96BEFBCE230"
+      },
+      {
+        "path": "docs/phase12/asset-clearance-reports/AA-0063.md",
+        "bytes": 2643,
+        "sha256": "7FD76D1AA040FE093B9FC5800834D73B074AEE8FB79676C002F9EF9124C31D48"
+      },
+      {
+        "path": "docs/phase12/asset-clearance-reports/AA-0064.md",
+        "bytes": 2492,
+        "sha256": "BBA87CABAD04A2A4CA1B0AC564E2CEE3469964F784913E1AB522FB5706A1E806"
+      },
+      {
+        "path": "docs/phase12/asset-clearance-reports/AA-0065.md",
+        "bytes": 2773,
+        "sha256": "00D5E1F2FADDDFA3E446ADFABA3433A7823C1276E02BBEADF84C7B6BC57B7F10"
+      },
+      {
+        "path": "docs/phase12/asset-clearance-reports/AA-0069.md",
+        "bytes": 2660,
+        "sha256": "2F3A926BE7163BA71FBCEA00E7FA208CDC454F8FEEDDA979A62C9C0E018B0239"
+      },
+      {
+        "path": "docs/phase12/asset-clearance-reports/AA-0072.md",
+        "bytes": 2634,
+        "sha256": "DE3B4554ADCD96010FB7EAF445C2D9E7C04C9389F50A9AECAA8AD7428936AC80"
+      },
+      {
+        "path": "docs/phase12/asset-clearance-reports/AA-0076.md",
+        "bytes": 2654,
+        "sha256": "8501BEC91DDB0531A6E128375DB44BA4FC6F2BA2D6C7DCC9EDEE6703361D58F3"
+      },
+      {
+        "path": "docs/phase12/asset-clearance-reports/AA-0084.md",
+        "bytes": 2652,
+        "sha256": "A1962AD35244691973CDF616A6990F1C44691FF962E478B41D7DCF59869BB9C8"
+      },
+      {
+        "path": "docs/phase12/asset-clearance-reports/AA-0092.md",
+        "bytes": 2661,
+        "sha256": "2E77BD8BDDC91D50022E996EB937BACAA41A1804A5CFC53EB2F978955609A5D4"
+      },
+      {
+        "path": "docs/phase12/asset-clearance-reports/AA-0098.md",
+        "bytes": 2645,
+        "sha256": "682DB806E7444DA8CFE35A20B9DCA67D86EFB749694FF29E048866799DBF7C74"
+      },
+      {
+        "path": "docs/phase12/asset-clearance-reports/AA-0099.md",
+        "bytes": 2708,
+        "sha256": "5709C9CBF51CADB8F26D6323DADD0908AA3C8627FF33E2BA0E4A7E35B4510181"
+      },
+      {
+        "path": "docs/phase12/asset-clearance-reports/AA-0100.md",
+        "bytes": 2753,
+        "sha256": "6E35F1BC102797CDEE661F0D9D3DAD4723AEDFA3CCCEEDC0B97022B4E0D38192"
+      },
+      {
+        "path": "docs/phase12/asset-clearance-reports/AA-0101.md",
+        "bytes": 2776,
+        "sha256": "C41B4AC6CF6C6AFA6C0487BBB1A9E4980506A42B7F57C913DD749D2D8ECF7617"
+      },
+      {
+        "path": "docs/phase12/clearance-summary.md",
+        "bytes": 2011,
+        "sha256": "DD4D7105BE9F42FE49131DE59996F9245AC4B79C0FCB7646286F675768FA64B0"
+      },
+      {
+        "path": "docs/phase12/commercial-usage-requirements.md",
+        "bytes": 3261,
+        "sha256": "D7D7BD5D89E84F47C127795CDCA1BA346DB07F6F0EF87E8B4AAAD87F91BD3F5B"
+      },
+      {
+        "path": "docs/phase12/media-rights-master-register.csv",
+        "bytes": 61569,
+        "sha256": "52EEC3A809CD651561438F29709E23B1B6317BE86C30047C3758157944DB11C9"
+      },
+      {
+        "path": "docs/phase12/phase12-rights-clearance-report.md",
+        "bytes": 5725,
+        "sha256": "302A06BF75EF92A4C0A3C5EB2E32E7A8FED3DA8E57CA68665C573866591C09E7"
+      },
+      {
+        "path": "docs/phase12/rights-holder-evidence-request.csv",
+        "bytes": 36854,
+        "sha256": "0E6E71D7D04027F032C2E7C55B398439CC68710C257C185743401E697B166B20"
+      },
+      {
+        "path": "docs/phase20/unregistered-originals-audit.csv",
+        "bytes": 4722,
+        "sha256": "4DA16C016A653DB4F71062C49A05B3B6ED39F44FB31A29005FCD22D82A78C1B6"
+      },
+      {
+        "path": "docs/media-rights-register.csv",
+        "bytes": 21846,
+        "sha256": "148AB1F182C8A1FADF8F92F6EF8827C9270E74E46304116646FC8497862FD47A"
+      },
+      {
+        "path": "docs/media-provenance.md",
+        "bytes": 14471,
+        "sha256": "B9D860F6D8E0CE6D16C31EFEA744BE308EF8095EFB2459404DADC132C8F6BADD"
+      },
+      {
+        "path": "docs/media-library.md",
+        "bytes": 40733,
+        "sha256": "0C41D8B472C004441E40B35D896A80D0989F2F222453FB973598DC1771386CC6"
+      },
+      {
+        "path": "lib/free-editorial-media.ts",
+        "bytes": 13459,
+        "sha256": "F4EF9DA98F847A1218E37BF32AFECA2891982BE39F85C0E2ABFD9E796A7CA075"
+      },
+      {
+        "path": "lib/met-heritage-data.json",
+        "bytes": 8020,
+        "sha256": "6D07FC31ABB55A41D4E275AA7E294DF59A1DA599AFB0AC00ECAEC00997F62F48"
+      },
+      {
+        "path": "lib/media-manifest.ts",
+        "bytes": 4571,
+        "sha256": "9E920EE45EDCAFB85489EFB1B70CDC89CDE82450F0CFB5EB055C19A65ACAF0EC"
+      },
+      {
+        "path": "lib/catalogue.ts",
+        "bytes": 25315,
+        "sha256": "9C7E5164D8D1F7A6EFFD91F0A95E7D8C875F68418CFE6870A95CF1B3AF652A2B"
+      }
+    ]
+  },
+  "localStagedArchive": {
+    "path": ".cache/phase20-backup/atelier-aurelia-phase20-media-and-evidence.tar",
+    "note": "Gitignored same-drive TAR archive created solely as a local recovery staging artifact; NOT an off-machine or separate physical backup.",
+    "bytes": 140548608,
+    "sha256": "1ABC001379FDFA15A2683E804CC0FE92DED73EB59FCFAF484A7F50A9A3B712A5",
+    "representativeRestoreVerified": [
+      {
+        "path": "public/media/free-editorial/originals/pexels-30541174-original.jpeg",
+        "sha256": "62950FC033A97BA8FA6244C4FB5A6CFD4B7DDD7BA3817F98E7BB15C7A7823934",
+        "match": true
+      },
+      {
+        "path": "public/media/free-editorial/optimized/fei-0015.webp",
+        "sha256": "D76578E2E8512839A2AF442940D6AC03FE4C545377C5FEAC081B8351F00B70AB",
+        "match": true
+      },
+      {
+        "path": "public/media/open-access/met/originals/met-104851.jpg",
+        "sha256": "286506B36E748C700AF65D09D56F4C7FC82955CA9486F356FCFA8A35571C47C2",
+        "match": true
+      },
+      {
+        "path": "public/media/phase1/model-wearing-diamond-necklace-editorial.mp4",
+        "sha256": "525F6F020E71F1065E6EE2AC7A76D78D767796A6CB1112868211E25778A5704D",
+        "match": true
+      },
+      {
+        "path": "docs/media-handoff/free-editorial-image-register.csv",
+        "sha256": "48A7F347C47AB8D3AAEA4DF1BACC3EBD3E2EF47FE4C569F33EA204DB9597B75D",
+        "match": true
+      },
+      {
+        "path": "docs/media-rights-register.csv",
+        "sha256": "148AB1F182C8A1FADF8F92F6EF8827C9270E74E46304116646FC8497862FD47A",
+        "match": true
+      }
+    ]
+  }
+}

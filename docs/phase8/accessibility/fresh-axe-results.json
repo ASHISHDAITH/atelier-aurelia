@@ -1,0 +1,12 @@
+{
+  "phase": 8,
+  "status": "NOT_RUN",
+  "axe_scan_performed": false,
+  "reason": "The user stopped Computer Use with the physical Escape key before keyboard review or Axe execution.",
+  "verified_local_url": "http://127.0.0.1:3100/",
+  "axe_version_available_locally": "4.14.1",
+  "violations": null,
+  "incomplete": null,
+  "passes": null,
+  "note": "Null values mean no scan result exists. This file is an explicit status record, not Axe output."
+}

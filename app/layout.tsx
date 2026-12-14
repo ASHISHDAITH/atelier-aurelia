@@ -4,6 +4,9 @@ import { SelectionProvider } from "@/components/selection/selection-provider";
 import { editorialAssets, verifiedProducts } from "@/lib/catalogue";
 import { getApprovedProductImages, getPublishedProducts } from "@/lib/discovery";
 import "./globals.css";
+import "./phase18a.css";
+import "./phase18d.css";
+import "./phase18f-homepage.css";
 
 const editorialFont = localFont({
   src: "./fonts/cormorant-garamond-latin-variable.woff2",

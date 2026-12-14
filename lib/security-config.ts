@@ -28,5 +28,8 @@ export const collectionRouteSlugs = [
   "platinum",
 ] as const;
 
+// Explicit static aliases are allowed separately from canonical catalogue slugs.
+export const collectionRouteAliases = ["gifting"] as const;
+
 // No product is publishable until its record and media evidence are verified.
 export const publishedProductSlugs = [] as const;

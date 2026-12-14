@@ -1,0 +1,8 @@
+﻿"Test","Query","Status","ExpectedAssetIds","Result","EmptyState"
+"Women + Wedding","wearer=women&occasion=wedding","200","AA-0025 | AA-0054","PASS","False"
+"Men + Everyday","wearer=men&occasion=everyday","200","AA-0019 | AA-0029","PASS","False"
+"Kids + Birthday","wearer=kids&occasion=birthday","200","","PASS","True"
+"Contemporary + Gifting","occasion=gifting&expression=contemporary-gen-z","200","","PASS","True"
+"Timeless + Anniversary","occasion=anniversary&expression=timeless-heirloom","200","","PASS","True"
+"Sculptural + Evening","occasion=evening-black-tie&expression=sculptural-architectural","200","AA-0041 | AA-0084","PASS","False"
+"Mixed Metals + Everyday","occasion=everyday&currentEdit=mixed-metals","200","","PASS","True"

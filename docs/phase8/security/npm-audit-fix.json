@@ -1,0 +1,57 @@
+{
+  "add": [],
+  "added": 0,
+  "audited": 367,
+  "change": [
+    {
+      "from": {
+        "name": "minimatch",
+        "version": "11.0.9",
+        "path": "C:\\jwellery\\phase4a-baseline\\node_modules\\eslint-config-next\\node_modules\\typescript-eslint\\node_modules\\minimatch"
+      },
+      "to": {
+        "name": "minimatch",
+        "version": "11.0.12",
+        "path": "C:\\jwellery\\phase4a-baseline\\node_modules\\eslint-config-next\\node_modules\\typescript-eslint\\node_modules\\minimatch"
+      }
+    },
+    {
+      "from": {
+        "name": "cross-spawn",
+        "version": "7.0.6",
+        "path": "C:\\jwellery\\phase4a-baseline\\node_modules\\cross-spawn"
+      },
+      "to": {
+        "name": "cross-spawn",
+        "version": "7.1.2",
+        "path": "C:\\jwellery\\phase4a-baseline\\node_modules\\cross-spawn"
+      }
+    }
+  ],
+  "changed": 2,
+  "funding": 146,
+  "remove": [],
+  "removed": 0,
+  "audit": {
+    "auditReportVersion": 2,
+    "vulnerabilities": {},
+    "metadata": {
+      "vulnerabilities": {
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "high": 0,
+        "critical": 0,
+        "total": 0
+      },
+      "dependencies": {
+        "prod": 17,
+        "dev": 345,
+        "optional": 15,
+        "peer": 0,
+        "peerOptional": 0,
+        "total": 366
+      }
+    }
+  }
+}

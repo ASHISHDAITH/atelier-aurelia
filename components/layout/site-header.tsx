@@ -14,15 +14,16 @@ function BrandLockup() {
   );
 }
 
-export function SiteHeader() {
+export function SiteHeader({ variant = "default" }: { variant?: "default" | "homepage" }) {
+  const homepage = variant === "homepage";
   return (
     <>
-      <div className="announcement">
+      <div className={`announcement${homepage ? " announcement--homepage" : ""}`}>
         A considered expression of light, form, and fine jewellery
       </div>
-      <header className="site-header" id="top">
+      <header className={`site-header${homepage ? " site-header--homepage" : ""}`} id="top">
         <div className="header-inner">
-          <DesktopNavigation />
+          <DesktopNavigation variant={variant} />
           <MobileNavigation />
           <BrandLockup />
           <span aria-hidden="true" className="header-spacer" />
