@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-14 — Phase 28 Final Commercial Launch Certification
+- Completed full 23-gate evidence-backed launch certification (`docs/phase28/commercial-launch-certification.csv`, `docs/phase28/phase28-completion-report.md`) issuing **`NO-GO — COMMERCIAL LAUNCH BLOCKED`** (`3 PASS`, `5 PASS WITH LIMITATION`, `15 BLOCKED — OWNER ACTION REQUIRED`, `0 FAIL`).
+- Reconciled all `107` tracked media assets into `docs/phase28/media-asset-disposition-register.csv` (`33` `APPROVED`, `21` `HOLD`, `30` `UNKNOWN`, `23` `REJECT`; zero rendered `REJECT`) while keeping `80` `validate-image-coverage.mjs` findings, `verifiedProducts = []`, `publishedProductSlugs = []`, `/robots.txt` `Disallow: /`, and `98` master photos intact.
+- Documented missing business/legal policies, commercial transaction status (`NOT IMPLEMENTED`), Windows storage/BitLocker status, hosting/DNS/TLS/HSTS blockers, and ordered owner remediation steps across all `17` Phase 28 deliverables and added regression tests in `lib/phase28-certification.test.mjs`.
+
 ## 2026-12-14 — Phase 27 Complete Website QA, Performance Engineering & Accessibility Certification
 - Fixed `/search` duplicate `<h1>` and streaming `CLS = 0.4395 -> 0` by moving primary heading outside `<Suspense>` and reserving fallback height (`app/search/page.tsx`).
 - Remediated WCAG 2.5.3 `label-content-name-mismatch` (`BrandLockup`, `.hero-video-toggle`, `GenerationEdit`, `.current-edit-feature-image`), added `role="region"` to `.announcement` (`components/layout/site-header.tsx`), achieving `0` `axe-core` violations across `16` scans.

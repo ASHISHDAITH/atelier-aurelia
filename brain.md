@@ -1,5 +1,10 @@
 # Atelier Aurelia — Project Brain
 
+## Phase 28 — Final Commercial Launch Certification (2026-12-14)
+- **FINAL RELEASE DECISION:** **`NO-GO — COMMERCIAL LAUNCH BLOCKED`** (`3` `PASS`, `5` `PASS WITH LIMITATION`, `15` `BLOCKED — OWNER ACTION REQUIRED`, `0` `FAIL` across `23` certification gates in `docs/phase28/commercial-launch-certification.csv`).
+- **Audited Gate Outcomes:** Reconciled all `107` media records (`33` `APPROVED`, `21` `HOLD`, `30` `UNKNOWN`, `23` `REJECT`; `validate-image-coverage.mjs` strictly `80` findings exit `1`), verified `verifiedProducts = []` & `publishedProductSlugs = []` (`0` owner records), verified `NOT IMPLEMENTED — COMMERCIAL TRANSACTIONS NOT ENABLED`, verified only local `C:\` (`Disk 0`) mounted with BitLocker access denied & Phase 25 `CLASS D` `871/871` intact, verified zero hosting/`.vercel/`/domain/DNS/TLS/HSTS/monitoring, verified zero business identity/legal policy pages, and revalidated Phase 26/27 security + `WCAG 2.2 AA` + lab performance (`CLS = 0`; field CrUX unavailable).
+- **Certification Deliverables & Guardrails:** Authored all 17 certification files under `docs/phase28/` and added `lib/phase28-certification.test.mjs` enforcing empty-catalogue, closed indexing, `107`-row media register (`0` rendered `REJECT`), and `23`-gate matrix invariants; owner actions consolidated in `docs/phase28/phase28-owner-actions.md`.
+
 ## Phase 27 — Complete Website QA, Performance Engineering & Accessibility Certification (2026-12-14)
 - **Engineering QA Status:** **PASS** (`77` routes inventoried, `0` defects, `71/71` internal links, `60/60` 12-viewport responsive checks with `0` overflow and `0` broken images, `16/16` `axe-core` WCAG 2.2 AA scans with `0` violations, `0` console/network errors).
 - **Lab Perf & Fixes:** Fixed `/search` duplicate `<h1>` + `CLS = 0.4395` streaming shift -> **`CLS = 0`**, fixed `320px` header crest overlap (`app/globals.css`), fixed `7` WCAG 2.5.3 `label-content-name-mismatch` items + `.announcement` `role="region"`, added `preload` on hero `<Image>` (`LCP 1248 ms -> 264 ms` desktop `/`).

@@ -1,5 +1,12 @@
 # Atelier Aurelia — Milestones
 
+## Phase 28 — Final Commercial Launch Certification (2026-12-14)
+- [x] Audited source & CI integrity, brand identity, legal policy readiness, and customer trust content (`docs/phase28/{source-release-integrity,business-identity-audit,legal-and-policy-readiness,customer-trust-review}.md`)
+- [x] Reconciled all `107` media records (`docs/phase28/media-asset-disposition-register.csv`, `media-rights-certification.md`), preserved `validate-image-coverage.mjs` (`80` findings), `98` untouched master photos, and empty catalogue (`catalogue-commercial-readiness.md`, `catalogue-evidence-disposition.csv`)
+- [x] Audited Windows storage (`C:\` only, BitLocker access denied), hosting/domain/DNS/TLS/HSTS (`BLOCKED`), security/privacy (`PASS WITH LIMITATION`), transaction readiness (`NOT IMPLEMENTED`), SEO indexing lock (`Disallow: /`), and revalidated Phase 27 QA (`0` axe violations, `CLS = 0`)
+- [x] Issued final certification matrix (`docs/phase28/commercial-launch-certification.csv`, `23` gates: `3 PASS`, `5 PASS WITH LIMITATION`, `15 BLOCKED`, `0 FAIL`), completion report (`NO-GO — COMMERCIAL LAUNCH BLOCKED`), and `lib/phase28-certification.test.mjs`
+- [ ] Execute Owner Action Checklist (`docs/phase28/phase28-owner-actions.md`): `CLASS A`/`B` encrypted backups & BitLocker check, legal identity & policy pages, media rights & `80`-finding coverage closure, owner SKU dossier, and production hosting/DNS/TLS/HSTS/monitoring
+
 ## Phase 27 — Complete Website QA, Performance Engineering & Accessibility Certification (2026-12-14)
 - [x] Inventoried and probed all `77` routes + `71` internal links (`docs/phase27/route-inventory.csv`, `0` defects)
 - [x] Measured and optimized lab performance (`LCP 264 ms` desktop `/`, `/search` `CLS 0.4395 -> 0.000`) -> `docs/phase27/performance-baseline.md`, `performance-optimization-report.md`

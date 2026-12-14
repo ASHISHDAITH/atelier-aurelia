@@ -1,5 +1,10 @@
 # Quality Gates
 
+## Phase 28 Final Commercial Launch Certification (2026-12-14)
+1. **Master Release Verdict:** **`NO-GO — COMMERCIAL LAUNCH BLOCKED`** (`docs/phase28/commercial-launch-certification.csv`, `23` gates: `3` `PASS`, `5` `PASS WITH LIMITATION`, `15` `BLOCKED — OWNER ACTION REQUIRED`, `0` `FAIL`).
+2. **Enforced Certification Invariants (`lib/phase28-certification.test.mjs`):** `verifiedProducts` and `publishedProductSlugs` stay empty, `evaluateIndexingGate().indexable` stays `false`, `107`-row `media-asset-disposition-register.csv` allows `0` rendered `REJECT` assets while retaining `FEI-0041` on `HOLD`, and commercial blockers remain explicit in CSV evidence.
+3. **Required Before Re-Certification (`docs/phase28/phase28-owner-actions.md`):** Independent encrypted `CLASS A`/`B` backups + BitLocker verification, verified legal entity & policy routes, complete media clearances & `80` coverage findings closed, verified owner SKU dossier, and production hosting/domain/DNS/TLS/HSTS/monitoring.
+
 ## Phase 27 QA, performance & accessibility gates (2026-12-14)
 1. **WCAG 2.2 AA & Semantic Parity:** `axe-core` across primary categories (`1440x900`, `390x844`) maintains `0` violations; `BrandLockup`, hero toggles, and editorial cards preserve visible-label-in-name parity (`lib/phase27-qa.test.mjs`).
 2. **Lab Performance & Stability:** Desktop/mobile primary lab targets stay within `LCP <= 2500 ms` (`<= 264 ms` local) and `CLS <= 0.1` (`0` across all routes), with single `<h1>` and mobile reduced-motion video suppression intact. Field CrUX data stays marked unavailable until live domain deployment.
