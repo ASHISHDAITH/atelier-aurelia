@@ -1,5 +1,9 @@
 # Quality Gates
 
+## Phase 30 Evidence Closure & Commercial Readiness Gates (2026-12-16)
+1. **Per-Route Coverage Accounting (`docs/phase30/media-coverage-by-route.csv`):** Reconciles all `80` `validate-image-coverage.mjs` findings individually while keeping `OEI-0001`–`0004` (`CC0 1.0`) and `17` `MET-*` (`CC0`) strictly separate from Pexels counts (`lib/phase30-closure.test.mjs`).
+2. **Readiness Level Separation (`docs/phase30/commercial-readiness-closure-matrix.csv`):** Separately tracks implementation completion, evidence receipt, verification, owner approval, public use eligibility, and commercial launch status (`NO-GO — COMMERCIAL LAUNCH BLOCKED`).
+
 ## Phase 29 Unified Commercial Readiness Closure (2026-12-16)
 1. **100% Approved Public Visual Policy (`lib/phase29-closure.test.mjs`):** Public routes and components under `app/` and `components/` render `0` `UNKNOWN`, `0` `HOLD`, and `0` `REJECT` assets (`33/33 APPROVED` only), verified automatically alongside `scripts/phase29/verify-phase29-intake.mjs`.
 2. **Unified Commercial Blocker Dashboard (`docs/phase29/commercial-release-closure-matrix.csv`):** Separately tracks `EngineeringComplete`, `EvidenceReceived`, `EvidenceIndependentlyVerified`, `OwnerApprovalReceived`, `PubliclyPublishable`, and `CommerciallyLaunchReady` across all 4 workstreams (`NO-GO — COMMERCIAL LAUNCH BLOCKED`).

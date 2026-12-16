@@ -1,5 +1,10 @@
 # Atelier Aurelia — Project Brain
 
+## Phase 30 — Evidence Closure, Commercial Readiness & Final Remediation (2026-12-16)
+- **FINAL RELEASE DECISION:** **`NO-GO — COMMERCIAL LAUNCH BLOCKED`** (`0` newly submitted owner files in `.cache/phase29-owner-intake/`, `.cache/phase24-owner-intake/`, `.cache/phase21-intake/`, or `C:\jwellery\recovery`).
+- **Workstream Audits Re-Verified:** Confirmed `33/33 APPROVED` rendered public assets (`0` `UNKNOWN`, `0` `HOLD`, `0` `REJECT`), mapped all `80` `validate-image-coverage.mjs` deficits row-by-row into `docs/phase30/media-coverage-by-route.csv`, confirmed `0` verified/published SKUs (`verifiedProducts = []`, `publishedProductSlugs = []`), confirmed single fixed `C:\` (`CLASS D` staging `871/871` + `98/98` masters intact; `0` `CLASS A`/`B` drives; `manage-bde` access denied), and verified `0` business legal identity/support/policy approvals cleanly without jurisdictional inference.
+- **Phase 30 Artifacts & Tests:** Created all `12` deliverables under `docs/phase30/` (`commercial-readiness-closure-matrix.csv`, `phase30-completion-report.md`, etc.) and `lib/phase30-closure.test.mjs`.
+
 ## Phase 29 — Unified Commercial Readiness & Owner Evidence Closure (2026-12-16)
 - **FINAL RELEASE DECISION:** **`NO-GO — COMMERCIAL LAUNCH BLOCKED`** (all 4 workstreams audited against owner evidence; zero fabricated claims).
 - **Public Media Remediation (`33/33 APPROVED` Rendered):** Removed every `AA-*` (`UNKNOWN`) image/video (`29` assets + `AA-0031`/`AA-0065` hero/mega-menu/collections/films) and prototype `HOLD` image (`FEI-0001`, `FEI-0010`–`FEI-0013`) from public `app/` and `components/` rendering (`docs/phase29/media-disposition-register.csv`), replacing them with `APPROVED` (`12` `FEI-*`, `4` `OEI-*`, `17` `MET-*` `/collections/maison`) or built-in Obsidian `.collection-artwork-placeholder` frames while keeping originals intact and preserving `validate-image-coverage.mjs` (`80` findings exit `1`, Pexels `403`).

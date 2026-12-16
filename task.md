@@ -1,5 +1,11 @@
 # Atelier Aurelia — Milestones
 
+## Phase 30 — Evidence Closure, Commercial Readiness & Final Remediation (2026-12-16)
+- [x] Re-inspected `.cache/phase29-owner-intake/`, `.cache/phase24-owner-intake/`, `.cache/phase21-intake/`, `C:\jwellery\recovery`, connected storage (`discover-backup-targets.ps1`), BitLocker status, and Wikimedia/Pexels sources (`0` newly available owner proofs or Pexels downloads under HTTP `403`)
+- [x] Generated exact `80`-row per-group/per-route deficit table (`docs/phase30/media-coverage-by-route.csv`) + reconciled `107`-row `media-asset-disposition-register.csv` (`33` `APPROVED`, `21` `HOLD`, `30` `UNKNOWN`, `23` `REJECT`; `0` non-APPROVED in UI)
+- [x] Completed all `12` Phase 30 closure reports/matrices under `docs/phase30/` separating implementation, evidence receipt, verification, owner approval, and commercial release, plus `lib/phase30-closure.test.mjs`
+- [ ] Final Owner Action Closure (`NO-GO` resolution): supply official category Pexels originals (`80` findings) & media licences, authentic SKU/assay/certificate dossiers, encrypted `CLASS A`/`B` drives & BitLocker verification, verified legal entity/address/jurisdiction/contact/launch model, counsel-approved policy routes, and production host/DNS/TLS
+
 ## Phase 29 — Unified Commercial Readiness & Owner Evidence Closure (2026-12-16)
 - [x] Inspected `C:\jwellery\recovery`, `.cache/phase21-intake/`, `.cache/phase24-owner-intake/`, connected Windows storage (`discover-backup-targets.ps1`), BitLocker status, and source media registers (`0` new owner licences/SKUs/legal identity files found)
 - [x] Removed all `29` `AA-*` (`UNKNOWN`) and `5` prototype `HOLD` (`FEI-0001`, `FEI-0010`–`0013`) references from public UI (`app/` & `components/`), wiring `33/33 APPROVED` imagery and Obsidian placeholders (`docs/phase29/media-disposition-register.csv`, `media-rights-closure-report.md`)
