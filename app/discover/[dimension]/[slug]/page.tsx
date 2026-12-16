@@ -5,6 +5,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import { isClearedEditorialAsset } from "@/lib/catalogue";
 import { allCollectionJourneys, getCollectionJourney, getJourneyAssets, getJourneyCollections, getJourneyHref, getJourneyPath } from "@/lib/collection-discovery";
 import { getFreeEditorialAssetsForOccasion } from "@/lib/free-editorial-media";
 
@@ -31,7 +32,7 @@ export default async function DiscoveryJourneyPage({ params }: PageProps) {
   const journey = getCollectionJourney(dimension, slug);
   if (!journey) notFound();
 
-  const assets = getJourneyAssets(journey);
+  const assets = getJourneyAssets(journey).filter(isClearedEditorialAsset);
   const featureAsset = assets[0];
   const supportingAssets = assets.slice(1);
   const editorialReferences = journey.dimension === "occasion" ? getFreeEditorialAssetsForOccasion(journey.slug) : [];

@@ -96,14 +96,14 @@ export function DesktopNavigation({ variant = "default" }: { variant?: "default"
           <summary className="nav-link">Jewellery <span aria-hidden="true">⌄</span></summary>
           <div className="mega-panel mega-panel--jewellery">
             <div><p className="eyebrow">Find your form</p><h2>Jewellery, <em>considered.</em></h2><div className="mega-link-grid">{jewelleryLinks.map((item) => <Link href={item.href} key={item.href}>{item.label}<span aria-hidden="true">→</span></Link>)}</div></div>
-            <div className="mega-image"><Image alt="" fill sizes="22rem" src="/media/phase1/expression-one.jpg" /><p>Editorial image · visual reference only</p></div>
+            <div className="mega-image"><Image alt="" fill sizes="22rem" src="/media/free-editorial/optimized/fei-0038.webp" style={{ objectPosition: "50% 48%" }} /><p>Editorial image · visual reference only</p></div>
           </div>
         </details>
         <details className="desktop-menu" onMouseEnter={(event) => { event.currentTarget.open = true; }} onMouseLeave={(event) => { if (!event.currentTarget.contains(document.activeElement)) event.currentTarget.open = false; }} ref={(element) => { menus.current[1] = element; }}>
           <summary className="nav-link">Collections <span aria-hidden="true">⌄</span></summary>
           <div className="mega-panel mega-panel--collections">
             <div><p className="eyebrow">An invitation to explore</p><h2>Collections of <em>light.</em></h2><div className="mega-link-grid">{collectionLinks.map((item) => <Link href={item.href} key={item.href}>{item.label}<span aria-hidden="true">→</span></Link>)}</div></div>
-            <div className="mega-image"><Image alt="" fill sizes="22rem" src="/media/phase2/aa-0037.jpg" /><p>Editorial image · gemstone identity unverified</p></div>
+            <div className="mega-image"><Image alt="" fill sizes="22rem" src="/media/free-editorial/optimized/fei-0040.webp" style={{ objectPosition: "50% 50%" }} /><p>Editorial image · gemstone identity unverified</p></div>
           </div>
         </details>
       </div>

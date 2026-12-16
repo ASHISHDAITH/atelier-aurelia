@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-16 — Phase 29 Unified Commercial Readiness & Owner Evidence Closure
+- Replaced all publicly rendered `UNKNOWN` (`AA-*`) and prototype `HOLD` (`FEI-0001`, `FEI-0010`–`0013`) images/videos across `app/` and `components/` with `APPROVED` editorial assets (`FEI-*`/`OEI-*`/`MET-*`) or architectural `.collection-artwork-placeholder` frames without modifying `public/media/` originals, `98` masters, or `validate-image-coverage.mjs` (`80` findings).
+- Added unified gitignored `.cache/phase29-owner-intake/` evidence intake tree (`README.md`, templates, 9 unpublished `DRAFT — OWNER AND LEGAL REVIEW REQUIRED` policy drafts, manifest runner `scripts/phase29/verify-phase29-intake.mjs`), `lib/phase29-closure.test.mjs`, and 11 closure deliverables under `docs/phase29/` issuing **`NO-GO — COMMERCIAL LAUNCH BLOCKED`**.
+
 ## 2026-12-14 — Phase 28 Final Commercial Launch Certification
 - Completed full 23-gate evidence-backed launch certification (`docs/phase28/commercial-launch-certification.csv`, `docs/phase28/phase28-completion-report.md`) issuing **`NO-GO — COMMERCIAL LAUNCH BLOCKED`** (`3 PASS`, `5 PASS WITH LIMITATION`, `15 BLOCKED — OWNER ACTION REQUIRED`, `0 FAIL`).
 - Reconciled all `107` tracked media assets into `docs/phase28/media-asset-disposition-register.csv` (`33` `APPROVED`, `21` `HOLD`, `30` `UNKNOWN`, `23` `REJECT`; zero rendered `REJECT`) while keeping `80` `validate-image-coverage.mjs` findings, `verifiedProducts = []`, `publishedProductSlugs = []`, `/robots.txt` `Disallow: /`, and `98` master photos intact.

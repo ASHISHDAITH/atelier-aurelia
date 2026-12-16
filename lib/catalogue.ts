@@ -189,3 +189,10 @@ export const editorialAssets: EditorialAsset[] = [
 ];
 
 export const labelFor = (value: string) => value.replace(/-appearance$/, "").replace(/-editorial$/, "").replaceAll("-", " ");
+
+const CLEARED_LEGACY_EDITORIAL_IDS = new Set<string>([]);
+
+/** Allow legacy Phase 1/2 assets to render publicly only once documentary rights are explicitly cleared. */
+export function isClearedEditorialAsset(asset: EditorialAsset): boolean {
+  return CLEARED_LEGACY_EDITORIAL_IDS.has(asset.id);
+}

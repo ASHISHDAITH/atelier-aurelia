@@ -43,10 +43,10 @@ export const metadata: Metadata = {
       "An editorial expression of light, form, and the quiet presence of fine jewellery.",
     images: [
       {
-        url: "/media/phase1/hero-editorial-portrait.jpg",
-        width: 2752,
-        height: 1536,
-        alt: "Editorial portrait for Atelier Aurelia",
+        url: "/media/open-editorial/optimized/oei-0004.webp",
+        width: 2200,
+        height: 1463,
+        alt: "Wrapped iridescent stone pendant still life for Atelier Aurelia",
       },
     ],
   },

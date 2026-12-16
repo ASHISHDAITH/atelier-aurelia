@@ -1,5 +1,12 @@
 # Atelier Aurelia — Milestones
 
+## Phase 29 — Unified Commercial Readiness & Owner Evidence Closure (2026-12-16)
+- [x] Inspected `C:\jwellery\recovery`, `.cache/phase21-intake/`, `.cache/phase24-owner-intake/`, connected Windows storage (`discover-backup-targets.ps1`), BitLocker status, and source media registers (`0` new owner licences/SKUs/legal identity files found)
+- [x] Removed all `29` `AA-*` (`UNKNOWN`) and `5` prototype `HOLD` (`FEI-0001`, `FEI-0010`–`0013`) references from public UI (`app/` & `components/`), wiring `33/33 APPROVED` imagery and Obsidian placeholders (`docs/phase29/media-disposition-register.csv`, `media-rights-closure-report.md`)
+- [x] Built gitignored unified intake `.cache/phase29-owner-intake/` (`README.md`, blank media/catalogue/backup/business templates, `9` legal policy drafts, `05-evidence-manifests/`) + `scripts/phase29/verify-phase29-intake.mjs` + `lib/phase29-closure.test.mjs`
+- [x] Issued unified closure dashboard and reports under `docs/phase29/` (`commercial-release-closure-matrix.csv`, `phase29-completion-report.md`) confirming **`NO-GO — COMMERCIAL LAUNCH BLOCKED`**
+- [ ] Owner Action Intake Closure (`.cache/phase29-owner-intake/README.md`): upload media licences & Pexels category originals (`80` findings), verified SKU dossiers (`catalogue-template.json`), attach encrypted `CLASS A`/`B` backup & BitLocker proof (`backup-approval.json`), complete legal identity/support/launch model & approve `9` policy drafts
+
 ## Phase 28 — Final Commercial Launch Certification (2026-12-14)
 - [x] Audited source & CI integrity, brand identity, legal policy readiness, and customer trust content (`docs/phase28/{source-release-integrity,business-identity-audit,legal-and-policy-readiness,customer-trust-review}.md`)
 - [x] Reconciled all `107` media records (`docs/phase28/media-asset-disposition-register.csv`, `media-rights-certification.md`), preserved `validate-image-coverage.mjs` (`80` findings), `98` untouched master photos, and empty catalogue (`catalogue-commercial-readiness.md`, `catalogue-evidence-disposition.csv`)

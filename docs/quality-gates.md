@@ -1,5 +1,9 @@
 # Quality Gates
 
+## Phase 29 Unified Commercial Readiness Closure (2026-12-16)
+1. **100% Approved Public Visual Policy (`lib/phase29-closure.test.mjs`):** Public routes and components under `app/` and `components/` render `0` `UNKNOWN`, `0` `HOLD`, and `0` `REJECT` assets (`33/33 APPROVED` only), verified automatically alongside `scripts/phase29/verify-phase29-intake.mjs`.
+2. **Unified Commercial Blocker Dashboard (`docs/phase29/commercial-release-closure-matrix.csv`):** Separately tracks `EngineeringComplete`, `EvidenceReceived`, `EvidenceIndependentlyVerified`, `OwnerApprovalReceived`, `PubliclyPublishable`, and `CommerciallyLaunchReady` across all 4 workstreams (`NO-GO — COMMERCIAL LAUNCH BLOCKED`).
+
 ## Phase 28 Final Commercial Launch Certification (2026-12-14)
 1. **Master Release Verdict:** **`NO-GO — COMMERCIAL LAUNCH BLOCKED`** (`docs/phase28/commercial-launch-certification.csv`, `23` gates: `3` `PASS`, `5` `PASS WITH LIMITATION`, `15` `BLOCKED — OWNER ACTION REQUIRED`, `0` `FAIL`).
 2. **Enforced Certification Invariants (`lib/phase28-certification.test.mjs`):** `verifiedProducts` and `publishedProductSlugs` stay empty, `evaluateIndexingGate().indexable` stays `false`, `107`-row `media-asset-disposition-register.csv` allows `0` rendered `REJECT` assets while retaining `FEI-0041` on `HOLD`, and commercial blockers remain explicit in CSV evidence.

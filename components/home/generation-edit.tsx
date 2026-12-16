@@ -5,28 +5,28 @@ import { getFreeEditorialAsset } from "@/lib/free-editorial-media";
 const paths = [
   {
     audience: "Men",
-    imageId: "FEI-0010",
+    imageId: "OEI-0002",
     route: "/collections/men",
     descriptor: "Form with a point of view",
     treatment: "generation-card--men",
   },
   {
     audience: "Boys",
-    imageId: "FEI-0011",
+    imageId: null,
     route: "/collections/kids",
     descriptor: "A quieter kind of keepsake",
     treatment: "generation-card--boys",
   },
   {
     audience: "Women",
-    imageId: "FEI-0012",
+    imageId: "FEI-0038",
     route: "/collections/women",
     descriptor: "Layer, contrast, make it yours",
     treatment: "generation-card--women",
   },
   {
     audience: "Girls",
-    imageId: "FEI-0013",
+    imageId: null,
     route: "/collections/kids",
     descriptor: "Small details, considered slowly",
     treatment: "generation-card--girls",
@@ -58,23 +58,30 @@ export function GenerationEdit() {
 
         <div className="generation-grid">
           {paths.map((path, index) => {
-            const asset = getFreeEditorialAsset(path.imageId);
-            if (!asset) return null;
+            const asset = path.imageId ? getFreeEditorialAsset(path.imageId) : undefined;
 
             return (
               <Link
                 className={`generation-card ${path.treatment}`}
                 href={path.route}
-                key={path.imageId}
+                key={path.audience}
               >
                 <span className="generation-image">
-                  <Image
-                    alt={asset.alt}
-                    fill
-                    sizes="(max-width: 767px) 44vw, (max-width: 1100px) 45vw, 23vw"
-                    src={asset.image}
-                    style={{ objectPosition: asset.focalPoint.desktop }}
-                  />
+                  {asset ? (
+                    <Image
+                      alt={asset.alt}
+                      fill
+                      sizes="(max-width: 767px) 44vw, (max-width: 1100px) 45vw, 23vw"
+                      src={asset.image}
+                      style={{ objectPosition: asset.focalPoint.desktop }}
+                    />
+                  ) : (
+                    <span aria-hidden="true" className="collection-artwork-placeholder">
+                      <i />
+                      <i />
+                      <small>{path.audience}</small>
+                    </span>
+                  )}
                   <span aria-hidden="true" className="generation-image-index">0{index + 1}</span>
                 </span>
                 <span className="generation-card-copy">

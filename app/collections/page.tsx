@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
-import { collections, editorialAssets } from "@/lib/catalogue";
+import { collections, isClearedEditorialAsset } from "@/lib/catalogue";
 import {
   collectionDiscoveryTaxonomy,
   collectionDiscoveryLabels,
@@ -16,11 +16,10 @@ import {
   parseEditorialDiscoveryFilters,
   wearerJourneys,
   expressionJourneys,
-  getJourneyAssets,
   getJourneyPath,
   type CollectionJourney,
 } from "@/lib/collection-discovery";
-import { getFreeEditorialAssetsForOccasion } from "@/lib/free-editorial-media";
+import { getFreeEditorialAssetsForCollection, getFreeEditorialAssetsForOccasion } from "@/lib/free-editorial-media";
 
 export const metadata: Metadata = {
   title: "Collections & Discovery",
@@ -45,14 +44,11 @@ function JourneyList({ title, note, journeys, id }: { title: string; note: strin
 }
 
 function JourneyFeatureCard({ journey }: { journey: CollectionJourney }) {
-  const asset = getJourneyAssets(journey)[0];
-  const freeAsset = !asset && journey.dimension === "occasion" ? getFreeEditorialAssetsForOccasion(journey.slug)[0] : undefined;
-  const displaySrc = asset?.image ?? freeAsset?.image;
-  const noteText = asset
-    ? "Editorial reference · rights review pending"
-    : freeAsset
-      ? `${freeAsset.id} · Editorial reference · illustrative only`
-      : "No mapped editorial image";
+  const freeAsset = journey.dimension === "occasion" ? getFreeEditorialAssetsForOccasion(journey.slug)[0] : undefined;
+  const displaySrc = freeAsset?.image;
+  const noteText = freeAsset
+    ? `${freeAsset.id} · ${freeAsset.id.startsWith("OEI-") ? "CC0 editorial study" : "Editorial reference · illustrative only"}`
+    : "Editorial artwork · clearance pending";
 
   return (
     <Link className={`discovery-feature-card${displaySrc ? "" : " discovery-feature-card--unmapped"}`} href={getJourneyPath(journey)}>
@@ -77,7 +73,7 @@ function JourneyFeatureCard({ journey }: { journey: CollectionJourney }) {
 
 async function EditorialCrossFilter({ searchParams }: PageProps) {
   const filters = parseEditorialDiscoveryFilters(await searchParams);
-  const filteredAssets = filterEditorialAssets(filters);
+  const filteredAssets = filterEditorialAssets(filters).filter(isClearedEditorialAsset);
   const filterActive = hasEditorialDiscoveryFilters(filters);
   return (
     <section aria-labelledby="editorial-filters-title" className="editorial-cross-filter section-wrap" id="editorial-cross-filter">
@@ -100,8 +96,7 @@ function EditorialCrossFilterFallback() {
 
 export default function CollectionsIndexPage({ searchParams }: PageProps) {
   const feature = currentEditJourneys.find((journey) => journey.slug === "sculptural-forms");
-  const featuredAsset = feature?.editorialAssetIds?.[0];
-  const featureAsset = featuredAsset ? editorialAssets.find((asset) => asset.id === featuredAsset) : undefined;
+  const featureAsset = getFreeEditorialAssetsForCollection("high-jewellery")[0];
 
   return (
     <>
@@ -122,7 +117,7 @@ export default function CollectionsIndexPage({ searchParams }: PageProps) {
             <div className="occasion-index-group" key={group}>
               <h3>{group}</h3>
               {(() => {
-                const featured = occasionJourneys.filter((journey) => journey.group === group).find((journey) => getJourneyAssets(journey).length > 0);
+                const featured = occasionJourneys.filter((journey) => journey.group === group).find((journey) => getFreeEditorialAssetsForOccasion(journey.slug).length > 0);
                 return featured ? <div className="occasion-feature"><JourneyFeatureCard journey={featured} /></div> : null;
               })()}
               <nav aria-label={group} className="discovery-index-list discovery-index-list--compact">
@@ -140,7 +135,7 @@ export default function CollectionsIndexPage({ searchParams }: PageProps) {
 
         <section aria-labelledby="current-edit-title" className="current-edit-feature section-wrap" id="the-current-edit">
           <div className="current-edit-feature-copy"><p className="eyebrow">{currentEditEditionLabel}</p><h2 id="current-edit-title">THE <em>CURRENT</em> EDIT</h2><p>A dated editorial notebook for design directions in the wider jewellery conversation. These themes are curated manually; they are not sales rankings or claims about Atelier Aurelia customers.</p><Link className="text-link" href={feature ? getJourneyPath(feature) : "/discover/current-edit/sculptural-forms"}>Explore this edition <span aria-hidden="true">→</span></Link></div>
-          {featureAsset ? <Link className="current-edit-feature-image" href={feature ? getJourneyPath(feature) : "/discover/current-edit/sculptural-forms"}><span className="sr-only">Explore Sculptural Forms — </span><Image alt="" fill sizes="(max-width: 767px) 100vw, 48vw" src={featureAsset.image} /><span>Visual reference · rights and product identity under review</span></Link> : null}
+          {featureAsset ? <Link className="current-edit-feature-image" href={feature ? getJourneyPath(feature) : "/discover/current-edit/sculptural-forms"}><span className="sr-only">Explore Sculptural Forms — </span><Image alt="" fill sizes="(max-width: 767px) 100vw, 48vw" src={featureAsset.image} style={{ objectPosition: featureAsset.focalPoint.desktop }} /><span>{featureAsset.id} · Licensed editorial reference</span></Link> : null}
           <nav aria-label="Current Edit themes" className="current-edit-theme-list">{currentEditJourneys.map((journey, index) => <Link href={getJourneyPath(journey)} key={journey.slug}><span>{String(index + 1).padStart(2, "0")}</span>{journey.title}<span aria-hidden="true">↗</span></Link>)}</nav>
         </section>
 
@@ -149,10 +144,9 @@ export default function CollectionsIndexPage({ searchParams }: PageProps) {
         <section aria-labelledby="existing-collections-title" className="existing-collections section-wrap">
           <div className="discovery-index-heading"><div><p className="eyebrow">The established catalogue taxonomy</p><h2 id="existing-collections-title">Existing collections</h2></div><p>Explore the collection routes recorded in the editorial archive. Appearance-led gemstone and metal groupings remain unverified visual studies.</p></div>
           <nav aria-label="All existing collections" className="collection-index-grid">{collections.filter((item) => item.slug !== "jewellery").map((item) => {
-            const assetId = item.featuredAssetIds?.[0];
-            const asset = assetId ? editorialAssets.find((candidate) => candidate.id === assetId) : undefined;
+            const asset = item.slug === "maison" ? undefined : getFreeEditorialAssetsForCollection(item.slug)[0];
             return <Link className="collection-index-card" href={`/collections/${item.slug}`} key={item.slug}>
-              <span className="collection-index-card-image">{asset ? <Image alt="" fill sizes="(max-width: 767px) 44vw, (max-width: 1099px) 30vw, 22vw" src={asset.image} /> : <span aria-hidden="true" className="collection-artwork-placeholder"><i /><i /><small>{item.label}</small></span>}<span className="collection-index-card-note">{asset ? "Editorial image · review pending" : "Editorial artwork · no product image assigned"}</span></span>
+              <span className="collection-index-card-image">{asset ? <Image alt="" fill sizes="(max-width: 767px) 44vw, (max-width: 1099px) 30vw, 22vw" src={asset.image} style={{ objectPosition: asset.focalPoint.desktop }} /> : <span aria-hidden="true" className="collection-artwork-placeholder"><i /><i /><small>{item.label}</small></span>}<span className="collection-index-card-note">{asset ? `${asset.id} · Editorial reference` : "Editorial artwork · no product image assigned"}</span></span>
               <span className="collection-index-card-copy"><small>{item.eyebrow}</small><strong>{item.label}</strong></span><span className="collection-index-card-arrow" aria-hidden="true">↗</span>
             </Link>;
           })}</nav>

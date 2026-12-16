@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useMemo, useState } from "react";
-import { editorialAssets, labelFor, type EditorialAsset } from "@/lib/catalogue";
+import { editorialAssets, isClearedEditorialAsset, labelFor, type EditorialAsset } from "@/lib/catalogue";
 
 const facets = [
   ["audiences", "Audience"], ["types", "Form"], ["metals", "Metal appearance"],
@@ -13,7 +13,11 @@ type SelectedFacets = Partial<Record<FacetKey, string>>;
 
 export function EditorialCollection({ slug }: { slug: string }) {
   const [selected, setSelected] = useState<SelectedFacets>({});
-  const assets = useMemo(() => editorialAssets.filter((asset) => asset.collectionSlugs.includes(slug)), [slug]);
+  const assets = useMemo(
+    () => editorialAssets.filter((asset) => isClearedEditorialAsset(asset) && asset.collectionSlugs.includes(slug)),
+    [slug]
+  );
+  if (!assets.length) return null;
   const options = (key: FacetKey) => [...new Set(assets.flatMap((asset) => asset[key]))].filter((value) => value !== "unassigned");
   const visible = assets.filter((asset) => facets.every(([key]) => {
     const value = selected[key];

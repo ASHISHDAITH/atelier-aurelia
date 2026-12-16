@@ -4,24 +4,20 @@ import { CinematicHeroMedia } from "@/components/home/cinematic-hero-media";
 import { EditorialPointer } from "@/components/home/editorial-pointer";
 import { GenerationEdit } from "@/components/home/generation-edit";
 import { SectionHeading } from "@/components/home/section-heading";
-import { collections, editorialAssets } from "@/lib/catalogue";
-import { getFreeEditorialAsset } from "@/lib/free-editorial-media";
+import { collections } from "@/lib/catalogue";
+import { getFreeEditorialAsset, getFreeEditorialAssetsForCollection } from "@/lib/free-editorial-media";
 
-const movementStudyAsset = editorialAssets.find((asset) => asset.id === "AA-0019");
-const featuredFreeStudy = getFreeEditorialAsset("FEI-0001");
+const expressionOne = getFreeEditorialAsset("FEI-0026");
+const expressionTwo = getFreeEditorialAsset("FEI-0033");
+const expressionThree = getFreeEditorialAsset("FEI-0014");
+const maisonStudy = getFreeEditorialAsset("OEI-0003");
 const salonStillLife = getFreeEditorialAsset("FEI-0015");
 
 const expressions = [
-  { image: "/media/phase1/expression-one.jpg", alt: "A luminous necklace arranged against a dark, sculptural backdrop", title: "A quiet kind of brilliance", note: "Light / Form", sizes: "(max-width: 767px) 90vw, (max-width: 1200px) 34vw, 29vw", position: "68% center" },
-  { image: movementStudyAsset?.image ?? "/media/phase1/expression-two.jpg", alt: "A pendant and chain arranged on a dark surface", title: "Line in movement", note: "Gesture / Detail", sizes: "(max-width: 767px) 90vw, (max-width: 1200px) 31vw, 27vw", position: "58% center" },
-  { image: featuredFreeStudy?.image ?? "/media/free-editorial/optimized/fei-0001.webp", alt: featuredFreeStudy?.alt ?? "A gold-tone ring with a large clear faceted stone against a dark surface", title: "A study in light", note: "Form / Reflection", sizes: "(max-width: 767px) 90vw, (max-width: 1200px) 34vw, 29vw", position: featuredFreeStudy?.focalPoint.desktop ?? "50% 48%" },
-];
-
-const destinationImageFallbacks: Record<string, string> = {
-  jewellery: "AA-0025",
-  silver: "AA-0019",
-  platinum: "AA-0029",
-};
+  expressionOne && { image: expressionOne.image, alt: expressionOne.alt, title: "A quiet kind of brilliance", note: "Light / Form", sizes: "(max-width: 767px) 90vw, (max-width: 1200px) 34vw, 29vw", position: expressionOne.focalPoint.desktop },
+  expressionTwo && { image: expressionTwo.image, alt: expressionTwo.alt, title: "Line in movement", note: "Gesture / Detail", sizes: "(max-width: 767px) 90vw, (max-width: 1200px) 31vw, 27vw", position: expressionTwo.focalPoint.desktop },
+  expressionThree && { image: expressionThree.image, alt: expressionThree.alt, title: "A study in light", note: "Form / Reflection", sizes: "(max-width: 767px) 90vw, (max-width: 1200px) 34vw, 29vw", position: expressionThree.focalPoint.desktop },
+].filter((entry): entry is NonNullable<typeof entry> => Boolean(entry));
 
 function ArrowMark() {
   return <svg aria-hidden="true" fill="none" viewBox="0 0 16 16"><path d="M2.5 8h10M8.5 3.5 13 8l-4.5 4.5" stroke="currentColor" /></svg>;
@@ -87,13 +83,12 @@ export function EditorialHome() {
           </div>
           <div className="collection-path-grid">
             {collections.map((collection) => {
-              const assetId = collection.featuredAssetIds?.[0] ?? destinationImageFallbacks[collection.slug];
-              const asset = assetId ? editorialAssets.find((candidate) => candidate.id === assetId) : undefined;
+              const asset = collection.slug === "maison" ? undefined : getFreeEditorialAssetsForCollection(collection.slug)[0];
               return (
               <Link className="collection-path-link" data-editorial-cursor="EXPLORE" href={`/collections/${collection.slug}`} key={collection.slug}>
                 <span className={`collection-path-image collection-path-image--${collection.slug}`}>
-                  {asset ? <Image alt="" fill sizes="(max-width: 767px) 44vw, (max-width: 1100px) 30vw, 22vw" src={asset.image} /> : <span aria-hidden="true" className={`collection-artwork-placeholder collection-artwork-placeholder--${collection.slug}`}><i /><i /><small>{collection.label}</small></span>}
-                  {asset && <span className="collection-path-image-note">Editorial reference · rights review pending</span>}
+                  {asset ? <Image alt="" fill sizes="(max-width: 767px) 44vw, (max-width: 1100px) 30vw, 22vw" src={asset.image} style={{ objectPosition: asset.focalPoint.desktop }} /> : <span aria-hidden="true" className={`collection-artwork-placeholder collection-artwork-placeholder--${collection.slug}`}><i /><i /><small>{collection.label}</small></span>}
+                  {asset && <span className="collection-path-image-note">{asset.id.startsWith("OEI-") ? `${asset.id} · CC0 Editorial study` : `${asset.id} · Editorial reference`}</span>}
                 </span>
                 <span className="collection-path-copy"><strong>{collection.label}</strong><small>{collection.eyebrow}</small></span>
                 <span className="collection-path-arrow" aria-hidden="true">↗</span>
@@ -107,7 +102,13 @@ export function EditorialHome() {
 
       <section aria-labelledby="maison-title" className="maison-section" id="maison">
         <div className="section-wrap maison-grid">
-          <div className="maison-image"><Image alt="A light-filled jewellery boutique interior viewed through glass doors" fill sizes="(max-width: 767px) 100vw, 54vw" src="/media/phase1/maison-interior.jpg" /></div>
+          <div className="maison-image">
+            {maisonStudy ? (
+              <Image alt={maisonStudy.alt} fill sizes="(max-width: 767px) 100vw, 54vw" src={maisonStudy.image} style={{ objectPosition: maisonStudy.focalPoint.desktop }} />
+            ) : (
+              <span aria-hidden="true" className="collection-artwork-placeholder"><i /><i /><small>Craft &amp; Form</small></span>
+            )}
+          </div>
           <div className="maison-copy">
             <p className="eyebrow">Craft &amp; Form</p>
             <h2 id="maison-title">A setting for<br /><em>close looking.</em></h2>

@@ -2,9 +2,10 @@ import Image from "next/image";
 import { getVideo } from "@/lib/media-manifest";
 
 const posterSizes = "(max-width: 767px) 88vw, (max-width: 1199px) 46vw, 40vw";
+const CLEARED_VIDEO_IDS = new Set<string>([]);
 
 export function EditorialFilms({ ids, collectionSlug }: { ids: string[]; collectionSlug: string }) {
-  const films = ids.map(getVideo).filter((film) => film !== undefined);
+  const films = ids.filter((id) => CLEARED_VIDEO_IDS.has(id)).map(getVideo).filter((film) => film !== undefined);
   if (!films.length) return null;
 
   return (

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense, type CSSProperties } from "react";
-import Image, { getImageProps } from "next/image";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { EditorialCollection } from "@/components/catalogue/editorial-collection";
@@ -39,30 +39,35 @@ export default async function CollectionPage({ params, searchParams }: Collectio
   const collection = collections.find((item) => item.slug === slug);
   if (!collection) notFound();
 
-  const cover = editorialAssets.find((asset) => collection.featuredAssetIds.includes(asset.id));
   const freeCoverBySlug = {
     "high-jewellery": getFreeEditorialAsset("FEI-0014"),
     diamond: getFreeEditorialAsset("FEI-0015"),
     pearls: getFreeEditorialAsset("FEI-0018"),
     jewellery: getFreeEditorialAsset("FEI-0022"),
+    gifts: getFreeEditorialAsset("FEI-0035"),
+    silver: getFreeEditorialAsset("FEI-0023"),
+    emerald: getFreeEditorialAsset("FEI-0040"),
+    men: getFreeEditorialAsset("OEI-0002"),
+    platinum: getFreeEditorialAsset("OEI-0002"),
+    sapphire: getFreeEditorialAsset("OEI-0002"),
+    "precious-metals": getFreeEditorialAsset("OEI-0003"),
+    women: getFreeEditorialAsset("FEI-0038"),
   } as const;
-  const freeCover = freeCoverBySlug[slug as keyof typeof freeCoverBySlug];
   const editorialReferences = getFreeEditorialAssetsForCollection(slug);
-  const coverImage = freeCover?.image ?? cover?.image;
+  const freeCover = slug === "maison" ? undefined : (freeCoverBySlug[slug as keyof typeof freeCoverBySlug] ?? editorialReferences[0]);
+  const coverImage = freeCover?.image;
   const freeCoverImageStyle = freeCover ? {
     "--collection-image-position-desktop": freeCover.focalPoint.desktop,
     "--collection-image-position-mobile": freeCover.focalPoint.mobile,
   } as CSSProperties : undefined;
   const isGiftCollection = slug === "gifts";
   const isHighJewelleryCollection = slug === "high-jewellery";
-  const giftDesktopImage = cover && isGiftCollection ? getImageProps({ alt: "", fill: true, fetchPriority: "high", sizes: "100vw", src: cover.image }).props : null;
-  const giftMobileImage = isGiftCollection ? getImageProps({ alt: "", fill: true, fetchPriority: "high", sizes: "100vw", src: "/media/phase2/aa-0001-mobile.jpg" }).props : null;
   return (
     <>
       <SiteHeader />
       <main id="main-content" tabIndex={-1}>
         <section className={`collection-hero${coverImage ? "" : " collection-hero--no-image"}${isGiftCollection ? " collection-hero--gifts" : ""}${isHighJewelleryCollection ? " collection-hero--high-jewellery" : ""}`} aria-labelledby="collection-title">
-          {coverImage ? <div className="collection-hero-image">{isGiftCollection && giftDesktopImage && giftMobileImage ? <picture><source media="(max-width: 767px)" srcSet={giftMobileImage.srcSet} sizes={giftMobileImage.sizes} /><img {...giftDesktopImage} alt="" /></picture> : <Image alt="" fill preload fetchPriority="high" sizes="100vw" src={coverImage} style={freeCoverImageStyle} />}</div> : null}
+          {coverImage ? <div className="collection-hero-image"><Image alt="" fill preload fetchPriority="high" sizes="100vw" src={coverImage} style={freeCoverImageStyle} /></div> : null}
           <div className="collection-hero-shade" />
           <div className="collection-hero-copy">
             <p className="eyebrow">{collection.eyebrow}</p>
