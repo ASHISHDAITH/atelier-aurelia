@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-16 — Phase 31 Unified Evidence Intake & Final Commercial Readiness Verification
+- Added consolidated release-readiness gate runner (`scripts/phase31/run-release-readiness-gate.mjs`) and automated test (`lib/phase31-readiness.test.mjs`) emitting `docs/phase31/phase31-readiness-summary.json` directly from live repository, intake, storage, and coverage checks (`80` findings, `0` verified products, `C:\` `CLASS D` only, `98` untouched masters, `NO-GO — COMMERCIAL LAUNCH BLOCKED`).
+
 ## 2026-12-16 — Phase 30 Evidence Closure, Commercial Readiness & Final Remediation
 - Audited all `.cache/phase{21,24,29}` intake directories, `C:\jwellery\recovery`, and Windows storage/BitLocker (`C:\` only; `0` new owner files supplied); mapped every strict Pexels coverage deficit row-by-row (`docs/phase30/media-coverage-by-route.csv`, `80` findings).
 - Completed `12` Phase 30 deliverables under `docs/phase30/` (`commercial-readiness-closure-matrix.csv`, `phase30-completion-report.md`) and `lib/phase30-closure.test.mjs` while preserving all security, empty-catalogue (`verifiedProducts = []`), indexing (`Disallow: /`), and media safeguards (`NO-GO — COMMERCIAL LAUNCH BLOCKED`).

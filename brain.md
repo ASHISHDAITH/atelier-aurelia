@@ -1,5 +1,9 @@
 # Atelier Aurelia — Project Brain
 
+## Phase 31 — Unified Evidence Intake & Final Commercial Readiness Verification (2026-12-16)
+- **FINAL RELEASE DECISION:** **`NO-GO — COMMERCIAL LAUNCH BLOCKED`** (`0` newly submitted owner files, `0` attached external `CLASS A`/`B` drives, and `0` `.vercel/`/`.env*` config found post-Phase 30).
+- **Single-Command Gate Runner Implemented (`scripts/phase31/run-release-readiness-gate.mjs` + `lib/phase31-readiness.test.mjs`):** Consolidated media intake/coverage/heritage, catalogue intake, Phase 25 storage & staging checksum validation, business intake isolation, and indexing lock into `docs/phase31/phase31-readiness-summary.json`, `docs/phase31/commercial-readiness-matrix.csv`, and `docs/phase31/phase31-completion-report.md`.
+
 ## Phase 30 — Evidence Closure, Commercial Readiness & Final Remediation (2026-12-16)
 - **FINAL RELEASE DECISION:** **`NO-GO — COMMERCIAL LAUNCH BLOCKED`** (`0` newly submitted owner files in `.cache/phase29-owner-intake/`, `.cache/phase24-owner-intake/`, `.cache/phase21-intake/`, or `C:\jwellery\recovery`).
 - **Workstream Audits Re-Verified:** Confirmed `33/33 APPROVED` rendered public assets (`0` `UNKNOWN`, `0` `HOLD`, `0` `REJECT`), mapped all `80` `validate-image-coverage.mjs` deficits row-by-row into `docs/phase30/media-coverage-by-route.csv`, confirmed `0` verified/published SKUs (`verifiedProducts = []`, `publishedProductSlugs = []`), confirmed single fixed `C:\` (`CLASS D` staging `871/871` + `98/98` masters intact; `0` `CLASS A`/`B` drives; `manage-bde` access denied), and verified `0` business legal identity/support/policy approvals cleanly without jurisdictional inference.

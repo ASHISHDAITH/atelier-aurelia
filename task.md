@@ -1,5 +1,11 @@
 # Atelier Aurelia — Milestones
 
+## Phase 31 — Unified Evidence Intake & Final Commercial Readiness Verification (2026-12-16)
+- [x] Re-verified `.cache/phase{21,24,29}` intakes, `C:\jwellery\recovery`, `C:\jwellery\photo` (`98` untouched), host env/files, Windows storage (`C:\` `CLASS D` only), and BitLocker (`Access denied`)
+- [x] Built single-command readiness gate runner (`scripts/phase31/run-release-readiness-gate.mjs`) + automated regression test (`lib/phase31-readiness.test.mjs`) generating `docs/phase31/phase31-readiness-summary.json`
+- [x] Published `docs/phase31/commercial-readiness-matrix.csv` & `docs/phase31/phase31-completion-report.md` confirming **`NO-GO — COMMERCIAL LAUNCH BLOCKED`** cleanly
+- [ ] Await authentic owner evidence in `.cache/phase29-owner-intake/` + `CLASS A`/`B` external encrypted drive + BitLocker verification + hosting/DNS/TLS provisioning before final GO review
+
 ## Phase 30 — Evidence Closure, Commercial Readiness & Final Remediation (2026-12-16)
 - [x] Re-inspected `.cache/phase29-owner-intake/`, `.cache/phase24-owner-intake/`, `.cache/phase21-intake/`, `C:\jwellery\recovery`, connected storage (`discover-backup-targets.ps1`), BitLocker status, and Wikimedia/Pexels sources (`0` newly available owner proofs or Pexels downloads under HTTP `403`)
 - [x] Generated exact `80`-row per-group/per-route deficit table (`docs/phase30/media-coverage-by-route.csv`) + reconciled `107`-row `media-asset-disposition-register.csv` (`33` `APPROVED`, `21` `HOLD`, `30` `UNKNOWN`, `23` `REJECT`; `0` non-APPROVED in UI)

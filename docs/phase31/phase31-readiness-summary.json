@@ -1,0 +1,53 @@
+{
+  "phase": 31,
+  "executedAt": "2026-12-16T13:25:51.204Z",
+  "media": {
+    "publicUnverifiedMediaRefs": [],
+    "referencedLocalMediaCount": 48,
+    "missingOrZeroByteRefs": 0,
+    "remoteAssetRefs": 0,
+    "heritageExitCode": 0,
+    "coverageValidatorExitCode": 1,
+    "coverageFindingsRemaining": 80,
+    "phase21IntakeExitCode": 0,
+    "newMediaFilesReceived": 0,
+    "masterPhotoCount": 98
+  },
+  "catalogue": {
+    "verifiedProductsCount": 0,
+    "publishedProductSlugsCount": 0,
+    "recordsReceived": 0,
+    "catalogueSupportingFilesReceived": 0,
+    "status": "BLOCKED — OWNER EVIDENCE REQUIRED (catalogue intentionally empty)"
+  },
+  "backup": {
+    "selectionStatus": "BLOCKED — INDEPENDENT DESTINATION REQUIRED",
+    "attachedDrives": [
+      {
+        "driveLetter": "C",
+        "classification": "CLASS D",
+        "freeBytes": 285842804736
+      }
+    ],
+    "estimatedArchiveBytes": 350595300,
+    "requiredWith15PctHeadroomBytes": 403184595,
+    "stagingValidation": {
+      "skipped": false,
+      "ok": true,
+      "checked": 871
+    }
+  },
+  "business": {
+    "legalEntityCompleted": false,
+    "supportContactCompleted": false,
+    "launchModelSelected": "UNDECIDED — OWNER SELECTION REQUIRED",
+    "exposedPrivateDirsInPublic": 0
+  },
+  "infrastructure": {
+    "vercelConfigPresent": false,
+    "envFilesPresent": false,
+    "indexingAllowed": false,
+    "robotsDisallowAll": true
+  },
+  "finalDecision": "NO-GO — COMMERCIAL LAUNCH BLOCKED"
+}

@@ -1,5 +1,8 @@
 # Quality Gates
 
+## Phase 31 Consolidated Readiness Gate Runner (2026-12-16)
+1. **Single-Command Evidence Revalidation (`scripts/phase31/run-release-readiness-gate.mjs` + `lib/phase31-readiness.test.mjs`):** Executes all Phase 21/24/25/27/29/18F checks plus live Windows storage discovery cleanly into `docs/phase31/phase31-readiness-summary.json` (`finalDecision: NO-GO — COMMERCIAL LAUNCH BLOCKED`).
+
 ## Phase 30 Evidence Closure & Commercial Readiness Gates (2026-12-16)
 1. **Per-Route Coverage Accounting (`docs/phase30/media-coverage-by-route.csv`):** Reconciles all `80` `validate-image-coverage.mjs` findings individually while keeping `OEI-0001`–`0004` (`CC0 1.0`) and `17` `MET-*` (`CC0`) strictly separate from Pexels counts (`lib/phase30-closure.test.mjs`).
 2. **Readiness Level Separation (`docs/phase30/commercial-readiness-closure-matrix.csv`):** Separately tracks implementation completion, evidence receipt, verification, owner approval, public use eligibility, and commercial launch status (`NO-GO — COMMERCIAL LAUNCH BLOCKED`).
