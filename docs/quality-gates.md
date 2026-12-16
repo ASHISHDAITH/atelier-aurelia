@@ -1,5 +1,8 @@
 # Quality Gates
 
+## Phase 31.1 Cross-Platform Backup Path Validation Gate (2026-12-16)
+1. **Platform-Independent Destination Validation (`scripts/phase25/validate-backup-manifest.mjs`):** `isUnsafeDestinationPath` classifies Windows (`path.win32`) vs POSIX (`path.posix`) paths deterministically by string syntax, blocks UNC shares, pre-normalized `..` segments, POSIX backslashes, and separator-aware protected-root collisions across Windows and Linux (`lib/backup-manifest.test.mjs`).
+
 ## Phase 31 Consolidated Readiness Gate Runner (2026-12-16)
 1. **Single-Command Evidence Revalidation (`scripts/phase31/run-release-readiness-gate.mjs` + `lib/phase31-readiness.test.mjs`):** Executes all Phase 21/24/25/27/29/18F checks plus live Windows storage discovery cleanly into `docs/phase31/phase31-readiness-summary.json` (`finalDecision: NO-GO — COMMERCIAL LAUNCH BLOCKED`).
 

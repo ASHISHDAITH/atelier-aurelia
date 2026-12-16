@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync, statSync } from "node:fs";
-import { isAbsolute, normalize, resolve } from "node:path";
+import path from "node:path";
 
 export const BACKUP_MANIFEST_SCHEMA_VERSION = "2026-12-14.phase25.v1";
 
@@ -34,16 +34,53 @@ export function isTraversalOrUnsafeRelativePath(relPath) {
   return parts.some((p) => p === ".." || p === "");
 }
 
+function classifyAbsolutePath(rawPath) {
+  if (typeof rawPath !== "string" || !rawPath.trim()) return null;
+  if (rawPath.includes("\0") || /[\u0001-\u001F]/.test(rawPath)) return null;
+  if (rawPath.startsWith("\\\\") || rawPath.startsWith("//")) return null;
+
+  const rawSegments = rawPath.split(/[\\/]+/);
+  if (rawSegments.some((segment) => segment === "..")) return null;
+
+  if (/^[A-Za-z]:[\\/]/.test(rawPath)) {
+    const winInput = rawPath.replaceAll("/", "\\");
+    const norm = path.win32.normalize(winInput);
+    const parsed = path.win32.parse(norm);
+    if (!parsed.root || !path.win32.isAbsolute(norm)) return null;
+    const trimmed = norm.length > parsed.root.length ? norm.replace(/\\+$/, "") : parsed.root;
+    const comparable = trimmed.toLowerCase();
+    return { flavor: "win32", comparable, sep: "\\" };
+  }
+
+  if (/^[A-Za-z]:/.test(rawPath)) return null;
+
+  if (rawPath.startsWith("/")) {
+    if (rawPath.includes("\\")) return null;
+    const norm = path.posix.normalize(rawPath);
+    if (!path.posix.isAbsolute(norm)) return null;
+    const comparable = norm === "/" ? "/" : norm.replace(/\/+$/, "");
+    return { flavor: "posix", comparable, sep: "/" };
+  }
+
+  return null;
+}
+
+function withTrailingSeparator(info) {
+  return info.comparable.endsWith(info.sep) ? info.comparable : `${info.comparable}${info.sep}`;
+}
+
 export function isUnsafeDestinationPath(destPath, protectedRoots = []) {
-  if (typeof destPath !== "string" || !destPath.trim()) return true;
-  if (destPath.includes("\0") || destPath.includes("..") || destPath.startsWith("\\\\")) return true;
-  if (!isAbsolute(destPath)) return true;
-  const normDest = normalize(resolve(destPath)).replace(/[\\/]+$/, "").toLowerCase();
+  const destInfo = classifyAbsolutePath(destPath);
+  if (!destInfo) return true;
+
   for (const root of protectedRoots) {
-    const normRoot = normalize(resolve(root)).replace(/[\\/]+$/, "").toLowerCase();
-    if (normDest === normRoot || normDest.startsWith(`${normRoot}\\`) || normRoot.startsWith(`${normDest}\\`)) {
-      return true;
-    }
+    const rootInfo = classifyAbsolutePath(root);
+    if (!rootInfo) return true;
+    if (destInfo.flavor !== rootInfo.flavor) continue;
+
+    if (destInfo.comparable === rootInfo.comparable) return true;
+    if (destInfo.comparable.startsWith(withTrailingSeparator(rootInfo))) return true;
+    if (rootInfo.comparable.startsWith(withTrailingSeparator(destInfo))) return true;
   }
   return false;
 }
@@ -156,14 +193,15 @@ export function verifyRestoredFiles(manifest, targetRootDir) {
     return { ok: false, checked: 0, missing, sizeMismatch, checksumMismatch, pathErrors: manifestCheck.errors };
   }
 
-  const resolvedBase = resolve(targetRootDir);
+  const resolvedBase = path.resolve(targetRootDir);
+  const baseWithSep = resolvedBase.endsWith(path.sep) ? resolvedBase : `${resolvedBase}${path.sep}`;
   for (const entry of manifest.filesIncluded) {
     if (isTraversalOrUnsafeRelativePath(entry.relativePath)) {
       pathErrors.push(entry.relativePath);
       continue;
     }
-    const full = resolve(resolvedBase, entry.relativePath);
-    if (!full.startsWith(resolvedBase)) {
+    const full = path.resolve(resolvedBase, ...entry.relativePath.replaceAll("\\", "/").split("/"));
+    if (full !== resolvedBase && !full.startsWith(baseWithSep)) {
       pathErrors.push(entry.relativePath);
       continue;
     }

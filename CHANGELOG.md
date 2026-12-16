@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-16 — Phase 31.1 Cross-Platform Backup Path Validation & CI Fix
+- Fixed Ubuntu GitHub Actions CI failures in `scripts/phase25/validate-backup-manifest.mjs` by dispatching `path.win32` vs `path.posix` normalization from path-string syntax rather than host OS, preserving UNC/traversal/mixed-separator rejections and separator-aware ancestor/descendant collision checks.
+- Expanded `lib/backup-manifest.test.mjs` with cross-platform Windows, POSIX, sibling, case-insensitivity, dot-segment, root `/`, UNC, relative, and traversal tests (`76/76` passing) and recorded `docs/phase31/phase31-1-ci-correction-report.md`.
+
 ## 2026-12-16 — Phase 31 Unified Evidence Intake & Final Commercial Readiness Verification
 - Added consolidated release-readiness gate runner (`scripts/phase31/run-release-readiness-gate.mjs`) and automated test (`lib/phase31-readiness.test.mjs`) emitting `docs/phase31/phase31-readiness-summary.json` directly from live repository, intake, storage, and coverage checks (`80` findings, `0` verified products, `C:\` `CLASS D` only, `98` untouched masters, `NO-GO — COMMERCIAL LAUNCH BLOCKED`).
 
