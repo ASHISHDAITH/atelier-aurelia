@@ -147,5 +147,5 @@ jobs:
           test ! -e out/media/phase1
           test ! -e out/media/phase2
           test "$(find out/media -type f ! -name '*.woff2' | wc -l)" -eq 33
-          test "$(find out/media -type f -name '*.woff2' | wc -l)" -eq 2
+          test "$(find out/_next/static/media -type f -name '*.woff2' | wc -l)" -eq 2
           echo "Static demo route and approved-media output checks passed."
