@@ -1,13 +1,17 @@
 import type { NextConfig } from "next";
 import { securityHeaders } from "./lib/security-config";
 
+const isStaticDemoExport = process.env.ATELIER_STATIC_EXPORT === "true";
+const isStandalone = process.env.ATELIER_STANDALONE === "true";
+
 const nextConfig: NextConfig = {
-  // Enable standalone output only for the Docker build; keep standard Next.js behaviour for local dev/CI.
-  output: process.env.ATELIER_STANDALONE === "true" ? "standalone" : undefined,
+  // Static demo builds are served from Render's CDN; normal and container builds retain Next.js runtime behaviour.
+  output: isStaticDemoExport ? "export" : isStandalone ? "standalone" : undefined,
   poweredByHeader: false,
-  cacheComponents: true,
-  partialPrefetching: true,
+  cacheComponents: !isStaticDemoExport,
+  partialPrefetching: !isStaticDemoExport,
   images: {
+    unoptimized: isStaticDemoExport,
     localPatterns: [{ pathname: "/media/**", search: "" }],
   },
   turbopack: {
@@ -18,9 +22,13 @@ const nextConfig: NextConfig = {
       },
     },
   },
-  async headers() {
-    return [{ source: "/:path*", headers: securityHeaders.map(({ key, value }) => ({ key, value })) }];
-  },
+  ...(!isStaticDemoExport
+    ? {
+        async headers() {
+          return [{ source: "/:path*", headers: securityHeaders.map(({ key, value }) => ({ key, value })) }];
+        },
+      }
+    : {}),
 };
 
 export default nextConfig;
