@@ -102,8 +102,24 @@ jobs:
           curl -sSf http://127.0.0.1:3006/ >/dev/null
           SECURITY_BASE_URL=http://127.0.0.1:3006 npm run security:smoke
 
-      - name: Validate Fly.io deployment configuration (no deploy)
+      - name: Validate Fly.io TOML and deployment invariants (no login)
         run: |
-          curl -L https://fly.io/install.sh | sh -s 0.5.36
-          "$HOME/.fly/bin/flyctl" version
-          "$HOME/.fly/bin/flyctl" config validate --strict -c fly.toml
+          python3 - <<'PY'
+          import tomllib
+          from pathlib import Path
+
+          config = tomllib.loads(Path("fly.toml").read_text(encoding="utf-8"))
+          assert config["primary_region"] == "bom", "Expected Mumbai primary region"
+          assert config["build"]["dockerfile"] == "Dockerfile", "Expected validated Dockerfile"
+          service = config["http_service"]
+          assert service["internal_port"] == 3000, "Service port must match standalone server"
+          assert service["force_https"] is True, "HTTPS redirects must remain enabled"
+          assert service["auto_stop_machines"] == "off", "Production preview must keep one warm machine"
+          assert service["min_machines_running"] == 1, "At least one machine must remain available"
+          assert config["env"]["ATELIER_ALLOW_SEARCH_INDEXING"] == "false", "Indexing must remain locked"
+          vm = config["vm"] if "vm" in config else config["vm"]
+          assert vm["memory"] == "1gb" and vm["cpus"] == 1, "Unexpected VM sizing"
+          checks = service.get("checks", [])
+          assert any(check.get("path") == "/" and check.get("method") == "GET" for check in checks), "Expected root HTTP health check"
+          print("Fly TOML syntax and deployment invariants passed. Authenticated flyctl validation is owner-side.")
+          PY
