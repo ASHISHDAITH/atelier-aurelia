@@ -37,9 +37,9 @@ export function CinematicHeroMedia() {
   useEffect(() => {
     const frame = frameRef.current;
     if (!frame) return;
-    if (!("IntersectionObserver" in window)) {
-      setIsInView(true);
-      return;
+    if (typeof IntersectionObserver === "undefined") {
+      const raf = requestAnimationFrame(() => setIsInView(true));
+      return () => cancelAnimationFrame(raf);
     }
 
     const observer = new IntersectionObserver(
