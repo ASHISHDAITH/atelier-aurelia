@@ -38,7 +38,7 @@ The concept label appears in the shared site announcement and the fuller disclos
 | Media rights | The 33 approved assets were reviewed against current Pexels commercial-use terms, CC0 1.0 and The Met Open Access CC0 policy. The source terms permit the described public client-demo / agency-portfolio use, subject to the non-endorsement, no-product-claims and other non-copyright-rights limits in [the media rights review](demo-portfolio-media-rights-review.md). Keep every UNKNOWN, HOLD and REJECT asset excluded. | **PASS — APPROVED ASSETS ONLY; RESTRICTIONS DOCUMENTED** |
 | Visual completeness | The 80 full-taxonomy image coverage findings are not a requirement to create 15 images for every category in a curated concept demo. Review the exact routes used in the pitch. Hide, remove from navigation or complete any route that looks unfinished; never fill gaps with unapproved assets. | **CONDITIONALLY ACCEPTABLE — ROUTE QA REQUIRED** |
 | Agency identity and contact | The footer credits AESTHENIXtech. No verified public agency contact URL, email or phone has been supplied in this repository review, so no invented contact link or non-functional contact form is added. Include a verified AESTHENIXtech contact channel in the message that accompanies the demo. Add an on-site CTA only after its destination is confirmed. | **CREDIT PRESENT; WEBSITE CTA PENDING VERIFIED DESTINATION** |
-| Hosting and HTTPS | The standard Next.js 16 Node container passed CI. The provisional Fly.io region is now Singapore (SIN), one of Fly's retained regions; no Fly account, app, public URL, DNS, TLS certificate or deployment has been verified. The connected Vercel team is on Hobby and has no linked Atelier project or registered domains; do not use that plan for the agency-facing commercial pitch asset. | **HOLD — HOST AND PUBLIC URL NOT DEPLOYED** |
+| Hosting and HTTPS | The project now has a Render Static Blueprint and a Next.js static-export build path. Render states static sites are free to deploy and include CDN delivery and managed TLS; workspace usage still counts against monthly outbound-bandwidth and build-pipeline allowances. The build is being validated in CI. No Render account, service, public URL, DNS or live TLS endpoint has been connected or verified. | **HOLD — STATIC BUILD CI AND ACCOUNT DEPLOYMENT REQUIRED** |
 | Search visibility | Keep robots access and indexing disabled for the demo. Do not submit a sitemap or enable search indexing. The site is being distributed directly to prospects, not launched as a public retailer. | **KEEP DISABLED** |
 | Master asset safety | The 98 source photographs remain at C:\jwellery\photo and must not be moved or edited. The 871-file checksum check was performed on the source machine only; it is not an independent backup. | **PRESERVE; BACKUP IS A SEPARATE ASSET-PROTECTION TASK** |
 
@@ -59,28 +59,36 @@ An independent encrypted backup and restore drill are still strongly recommended
 
 ## 5. Hosting and share procedure
 
-The next shareable build must use the existing standard Next.js 16.4.6 application in the validated Node 22 container path. Do not migrate the source to vinext/Cloudflare Workers as part of this demo release; the pinned compatibility scan reported partial support for project-critical cache, Turbopack and image behaviour.
+**Selected hosting path: Render Static Site (Hobby workspace).** The demo contains no server-side data, authentication, order processing, checkout, payment collection or customer-enquiry endpoint. Query-string search and collection filters now run in client components, while collection and discovery pages are generated at build time. This makes a static CDN deployment suitable for the current concept-demo scope.
 
-**Hosting choice:** keep the validated Fly.io Node container path. The Fly region consolidation announcement dated 10 December 2026 retains Singapore (SIN) and closes Mumbai (BOM), so `fly.toml` now targets SIN to avoid creating a new app in a region scheduled to close. Fly says workloads in closing regions begin moving from 1 February 2027; migration is expected to finish by the end of March 2027. Singapore is the nearest retained Fly region to India.
+Render currently lists static sites as always free to deploy, with a global CDN and managed TLS for custom domains. Its Hobby workspace includes 5 GB of monthly outbound bandwidth; static-site traffic and build minutes count against the workspace's included monthly usage. Usage beyond included allowances can incur supplementary charges or service/build restrictions depending on billing setup. Do not add a payment method or accept billable usage without reviewing the live account usage and billing controls. [Render pricing](https://render.com/pricing) · [Free deployments and usage limits](https://render.com/docs/free).
 
-**Indicative cost:** Fly prices a shared-cpu-1x 256MB base at USD 2.19/month in Ashburn and charges USD 6 per additional GB of RAM per month. Singapore applies a 1.269 multiplier to CPU and RAM. For this project's 1 shared CPU / 1GB VM, the indicative always-on compute estimate is about **USD 8.50/month**, before traffic, storage, taxes and any other usage. India egress is published at USD 0.12/GB. Confirm the exact configuration in Fly's calculator before deployment. The Free plan includes USD 5 of monthly usage only after a payment card is added; at USD 5 usage the account moves to Developer and continues running, with no hard spending cap. Do not rely on that credit as a spend limit.
+**Blueprint:** [render.yaml](../render.yaml)  
+**Service name:** `atelier-aurelia-client-demo`  
+**Expected default host after creation:** `https://atelier-aurelia-client-demo.onrender.com`  
+**Publish directory:** `./out`  
+**Runtime compute:** none for static delivery.
 
-A provider subdomain with HTTPS is acceptable for the initial prospect presentation. A custom domain is optional for the first demo share. Before sending the URL:
+The Render Blueprint sets the Next.js canonical origin, keeps search indexing disabled, applies site security headers, and redirects the legacy `/collections/gifting` alias. The generated alias file is deliberately omitted because Render serves an existing file before evaluating a redirect rule. The build-time pruning script allows exactly the 33 public image derivatives marked both `APPROVED` and `RenderedInPublicUI=true` in the rights register; the two locally bundled font assets emitted by Next.js remain under `/_next/static/media`. All other media under `public/media`, including original source folders and videos, is removed from the published output. [Render Blueprint specification](https://render.com/docs/blueprint-spec) · [Redirect and rewrite rules](https://render.com/docs/redirects-rewrites).
 
-1. Choose a provider account and review the actual monthly estimate, egress and storage charges. Do not assume free usage is a hard spending cap.
-2. Deploy the exact feature-branch commit and confirm the URL is stable and served over HTTPS.
-3. Confirm the public disclosure is present on the homepage and representative collection/discovery pages at desktop and mobile widths.
-4. Check navigation, internal links, image/video loading, 404 behaviour, reduced-motion behaviour, selection messaging and response security headers on the live URL.
-5. Verify that no route exposes private files, .cache content, environment variables, source backups, or unapproved media.
-6. Reconfirm that checkout, payment, customer forms, analytics and search indexing remain disabled.
-7. Send the demo with a separate, accurate AESTHENIXtech contact channel and explain that the site is a concept, not a live jewellery shop.
+Before sending the URL:
 
-Do not create a Fly app, add a payment method, deploy infrastructure or incur hosting charges until the owner has reviewed and accepted the provider estimate. The linked Vercel account is Hobby-only, has no Atelier project and has no registered domains. Render's Free web services sleep after 15 idle minutes and take about one minute to wake; that cold-start behaviour is unsuitable for a reliable client presentation. A Render static site is free, but moving this existing Next.js server app to static export would need a separate implementation and route verification.
+1. Connect the Render account and import the repository. Select only the `feat/static-demo-export` branch for the first review deployment.
+2. Review the Blueprint diff before applying it. Create only the static site service. Do not create a Node web service, database, background worker or paid compute.
+3. Confirm the service is on the free static-site offering and review workspace bandwidth/build usage before adding any payment method.
+4. Wait for the build to pass, then confirm the service URL is stable and responds over HTTPS.
+5. Test the homepage, all collection pages, discovery routes, search with query strings, selection pages, the gifting redirect, 404 page, responsive layouts, navigation, local images, fonts, keyboard use and reduced-motion behaviour.
+6. Verify the concept disclosure appears in the header/footer, and that no checkout, enquiry form, payment, analytics, external trackers or personal-data collection is enabled.
+7. Confirm `robots.txt`, HTML metadata and `X-Robots-Tag` continue to block indexing; this is a direct-share demo, not a public retailer launch.
+8. Confirm the deployed static output contains only the 33 approved rendered images plus Next.js's two required font files. No originals, unapproved assets, source backups or videos may be publicly addressable.
+9. Include a verified AESTHENIXtech contact channel in the message sent to prospects. Do not add an on-site CTA or form until a real destination is confirmed.
+
+**Account-side status:** The GitHub branch and Render Blueprint are prepared, but the Render account is not connected. No Render service has been created, no payment method has been added, and no deployment or hosting charge has been initiated. The old `fly.toml` and its CI validation remain as a container fallback only; Fly.io is not the selected path for this free static demo. Vercel Hobby remains unused.
 
 ## 6. Current verified technical baseline
 
 - Working branch: feat/phase-4c-private-selection.
-- Current application path: standard Next.js 16.4.6 with a Node 22 standalone container build.
+- Current application paths: standard Next.js 16.4.6 with Node 22 standalone container validation, plus a separate static export path targeting Render's `./out` directory.
 - Latest CI before this scope change: [run 50118150943](https://github.com/ASHISHDAITH/atelier-aurelia/actions/runs/50118150943), passed on commit 7a000da1f3dfdcbeb8cf16558c9a137a2b9c318c.
 - Latest post-change application verification: [run 50120225590](https://github.com/ASHISHDAITH/atelier-aurelia/actions/runs/50120225590), **passed** on application commit da55695d35d18cd911941c59217229cc51a43515. It includes lint, TypeScript, unit tests, production Next.js build, whitespace, catalogue and Met archive integrity, HTTP/security/robots smoke checks, Docker build/runtime and Fly TOML validation. Subsequent branch commits updated documentation and the demo decision JSON only; no application source changed after the verified application commit.
 - Container build and local container runtime checks passed in CI. This does not prove a public deployment.
@@ -89,7 +97,7 @@ Do not create a Fly app, add a payment method, deploy infrastructure or incur ho
 - 48 local public media references passed integrity checks in the Phase 31 evidence; 33 approved assets have a documented client-demo/portfolio licence-scope review in [demo-portfolio-media-rights-review.md](demo-portfolio-media-rights-review.md).
 - 80 full-taxonomy media coverage findings remain. They are not a demo-wide image quota, but visible route quality must pass a focused review.
 - 98 master photographs remain untouched.
-- No hosting app or public demo URL is currently verified.
+- No Render service or public demo URL is currently verified. The Render Static Blueprint is prepared; service creation and live URL checks are owner-side.
 
 ## 7. Separate production retailer status
 
