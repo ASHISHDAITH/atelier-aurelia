@@ -109,7 +109,7 @@ jobs:
           from pathlib import Path
 
           config = tomllib.loads(Path("fly.toml").read_text(encoding="utf-8"))
-          assert config["primary_region"] == "bom", "Expected Mumbai primary region"
+          assert config["primary_region"] == "sin", "Expected retained Singapore primary region"
           assert config["build"]["dockerfile"] == "Dockerfile", "Expected validated Dockerfile"
           service = config["http_service"]
           assert service["internal_port"] == 3000, "Service port must match standalone server"
