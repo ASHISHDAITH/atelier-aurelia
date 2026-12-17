@@ -9,7 +9,10 @@ services:
     routes:
       - type: redirect
         source: /collections/gifting
-        destination: /collections/gifts
+        destination: /collections/gifts/
+      - type: redirect
+        source: /collections/gifting/*
+        destination: /collections/gifts/
     headers:
       - path: /*
         name: Content-Security-Policy
