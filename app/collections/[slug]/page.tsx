@@ -6,7 +6,7 @@ import { notFound } from "next/navigation";
 import { EditorialCollection } from "@/components/catalogue/editorial-collection";
 import { EditorialFilms } from "@/components/catalogue/editorial-films";
 import { MetHeritageArchive } from "@/components/catalogue/met-heritage-archive";
-import { ProductDiscovery } from "@/components/discovery/product-discovery";
+import { QueryProductDiscoveryClient } from "@/components/discovery/query-product-discovery-client";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { collections, editorialAssets, verifiedProducts } from "@/lib/catalogue";
@@ -16,12 +16,7 @@ export function generateStaticParams() {
   return collections.map(({ slug }) => ({ slug }));
 }
 
-type CollectionPageProps = { params: Promise<{ slug: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> };
-
-async function QueryProductDiscovery({ collection, searchParams }: { collection: (typeof collections)[number]; searchParams: CollectionPageProps["searchParams"] }) {
-  const query = await searchParams;
-  return <ProductDiscovery assets={editorialAssets} collection={collection} products={verifiedProducts} query={query} />;
-}
+type CollectionPageProps = { params: Promise<{ slug: string }> };
 
 function ProductDiscoveryFallback() {
   return <section aria-live="polite" className="product-discovery section-wrap"><p className="eyebrow">The catalogue</p><p>Preparing verified collection details…</p></section>;
@@ -34,7 +29,7 @@ export async function generateMetadata({ params }: CollectionPageProps): Promise
   return { title: collection.seoTitle, description: collection.seoDescription, openGraph: { title: collection.seoTitle, description: collection.seoDescription } };
 }
 
-export default async function CollectionPage({ params, searchParams }: CollectionPageProps) {
+export default async function CollectionPage({ params }: CollectionPageProps) {
   const { slug } = await params;
   const collection = collections.find((item) => item.slug === slug);
   if (!collection) notFound();
@@ -79,7 +74,7 @@ export default async function CollectionPage({ params, searchParams }: Collectio
         </section>
         <p className="catalogue-top-note section-wrap">Editorial imagery only. No verified product listings, stock, prices or specifications are shown.</p>
         <Suspense fallback={<ProductDiscoveryFallback />}>
-          <QueryProductDiscovery collection={collection} searchParams={searchParams} />
+          <QueryProductDiscoveryClient collection={collection} />
         </Suspense>
         {editorialReferences.length ? <section aria-labelledby="collection-editorial-references-title" className="collection-editorial-references section-wrap">
           <div className="catalogue-section-heading">
