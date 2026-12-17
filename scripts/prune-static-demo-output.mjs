@@ -119,7 +119,7 @@ const remainingMediaFiles = await collectFiles(mediaRoot);
 const remainingSet = new Set(remainingMediaFiles.map((file) =>
   path.relative(outputRoot, file).split(path.sep).join("/")
 ));
-assert.equal(remainingMediaFiles.length, 35, "Expected 33 approved public images plus 2 Next.js local fonts after pruning; found " + remainingMediaFiles.length);
+assert.equal(remainingMediaFiles.length, 33, "Expected exactly 33 approved public image files after pruning; found " + remainingMediaFiles.length);
 for (const item of approved) {
   assert.ok(remainingSet.has(item), "Approved file missing after pruning: " + item);
 }
