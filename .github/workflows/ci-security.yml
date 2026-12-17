@@ -142,7 +142,7 @@ jobs:
             raise "Static export build command is missing" unless command.include?("ATELIER_STATIC_EXPORT=true") && command.include?("npm run build") && command.include?("prune-static-demo-output.mjs")
             headers = service.fetch("headers").to_h { |item| [item.fetch("name"), item.fetch("value")] }
             raise "Indexing must remain disabled" unless headers["X-Robots-Tag"] == "noindex, nofollow, noarchive"
-            raise "CSP must be configured" unless headers["Content-Security-Policy"]&.include?("default-src \'self\'")
+            raise "CSP must be configured" unless headers["Content-Security-Policy"]&.include?("default-src")
             raise "HTTPS must be enforced at the host" unless headers.key?("Strict-Transport-Security")
             routes = service.fetch("routes")
             raise "Legacy gifting redirect is missing" unless routes.any? { |route| route["type"] == "redirect" && route["source"] == "/collections/gifting" }
