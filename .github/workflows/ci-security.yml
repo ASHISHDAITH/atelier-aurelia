@@ -131,6 +131,7 @@ jobs:
       - name: Verify static concept demo export
         run: |
           ATELIER_STATIC_EXPORT=true ATELIER_CANONICAL_ORIGIN=https://atelier-aurelia-client-demo.onrender.com ATELIER_ALLOW_SEARCH_INDEXING=false npm run build
+          node scripts/prune-static-demo-output.mjs
           test -f out/index.html
           test -f out/collections/index.html
           test -f out/collections/women/index.html
@@ -138,5 +139,12 @@ jobs:
           test -f out/search/index.html
           test -f out/robots.txt
           test -f out/404.html
+          test -f out/collections/gifting/index.html
           test ! -e out/proxy.ts
-          echo "Static demo route output checks passed."
+          test ! -e out/media/free-editorial/originals
+          test ! -e out/media/open-access/met/originals
+          test ! -e out/media/open-editorial/originals
+          test ! -e out/media/phase1
+          test ! -e out/media/phase2
+          test "$(find out/media -type f | wc -l)" -eq 33
+          echo "Static demo route and approved-media output checks passed."
