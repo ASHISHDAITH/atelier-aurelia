@@ -26,9 +26,6 @@ const nextConfig: NextConfig = {
   },
   ...(!isStaticDemoExport
     ? {
-        async redirects() {
-          return [{ source: "/collections/gifting", destination: "/collections/gifts", permanent: true }];
-        },
         async headers() {
           return [{ source: "/:path*", headers: securityHeaders.map(({ key, value }) => ({ key, value })) }];
         },
