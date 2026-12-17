@@ -127,9 +127,19 @@ Because the vinext probe found partial Cache Components, image and Turbopack sup
 
 **Verification:** [GitHub Actions run 50110653380](https://github.com/ASHISHDAITH/atelier-aurelia/actions/runs/50110653380) completed successfully. The Docker build and container checks passed, including 404s, redirects, escaped search, image allowlists, local media, robots/sitemap gates and enforced response headers.
 
-This validates the container build and local container runtime only. It does not select a hosting provider, upload an image to a registry, configure DNS/TLS, or deploy a public site. A host account, canonical domain, DNS access, TLS, secrets and monitoring still need owner-side configuration.
+This validates the container build and local container runtime only. It does not select a hosting provider, upload an image to a registry, configure DNS/TLS, or deploy a public site.
 
-**Current result:** application container validated; hosting provider, production project, canonical origin, DNS and production TLS remain blocked.
+### Provisional Fly.io configuration
+
+A provisional `fly.toml` is now present in the repository. It targets Mumbai (`bom`), forces HTTPS, keeps one 1 GB shared-CPU VM running, uses the validated Dockerfile, and explicitly keeps search indexing disabled. The configured app name `atelier-aurelia-house-of-light` is only a proposed Fly app slug; it has not been reserved or created.
+
+Fly lists Mumbai (`bom`) as a supported region. Its current pricing includes a Free plan with USD 5 of monthly usage, after which the app continues on usage-based billing, and a Developer plan with no base subscription fee. Compute, storage and egress are charged separately; the published price table lists a 1 GB shared-CPU preset at USD 8.78/month and India egress at USD 0.12/GB. The exact cost for the configured one-CPU/1 GB shape must be checked in Fly's calculator before deployment. The free usage credit is not a hard spending cap. [Fly pricing](https://fly.io/pricing/) and [regions](https://fly.io/blog/the-region-consolidation-project/).
+
+Before deployment, the owner must authenticate a Fly account, confirm the proposed app name is available, review the current calculator estimate and accept usage-based billing. Then run `flyctl config validate --strict -c fly.toml`, create the app, and deploy from the local Docker build with `flyctl deploy --local-only -c fly.toml`. The public `.fly.dev` URL should be treated as a staging preview until the verified custom domain, legal/contact disclosures, enquiry delivery, policy approvals and launch authorization are complete. Add the custom domain and verify its certificate before setting the canonical origin or enabling HSTS/indexing.
+
+No Fly account has been accessed, no app has been created, no payment method has been used and no machine has been started.
+
+**Current result:** application container validated and a provisional host config is prepared; provider account authorization, app creation, custom domain, DNS, TLS verification and production release remain blocked.
 
 ## 8. Release gate summary
 
