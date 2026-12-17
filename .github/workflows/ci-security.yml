@@ -101,3 +101,9 @@ jobs:
           done
           curl -sSf http://127.0.0.1:3006/ >/dev/null
           SECURITY_BASE_URL=http://127.0.0.1:3006 npm run security:smoke
+
+      - name: Validate Fly.io deployment configuration (no deploy)
+        run: |
+          curl -L https://fly.io/install.sh | sh -s 0.5.36
+          "$HOME/.fly/bin/flyctl" version
+          "$HOME/.fly/bin/flyctl" config validate --strict -c fly.toml
