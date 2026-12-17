@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
+import { isClearedEditorialAsset } from "@/lib/catalogue";
 import {
   collectionDiscoveryTaxonomy,
   collectionDiscoveryLabels,
@@ -14,7 +15,7 @@ import {
 export function EditorialCrossFilterClient() {
   const searchParams = useSearchParams();
   const filters = parseEditorialDiscoveryFilters(Object.fromEntries(searchParams.entries()));
-  const filteredAssets = filterEditorialAssets(filters);
+  const filteredAssets = filterEditorialAssets(filters).filter(isClearedEditorialAsset);
   const filterActive = hasEditorialDiscoveryFilters(filters);
 
   return (
