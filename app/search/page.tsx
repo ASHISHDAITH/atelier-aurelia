@@ -8,8 +8,8 @@ import { allCollectionJourneys, getJourneyPath } from "@/lib/collection-discover
 import { collections, editorialAssets, verifiedProducts } from "@/lib/catalogue";
 
 export const metadata: Metadata = {
-  title: "Search the Catalogue",
-  description: "Search verified Atelier Aurelia jewellery catalogue records.",
+  title: "Search the Edit",
+  description: "Search editorial collections and discovery paths in the Atelier Aurelia concept demo.",
   robots: { index: false, follow: true },
 };
 
@@ -53,10 +53,10 @@ async function SearchResults({ searchParams }: SearchPageProps) {
     <>
       <section className="search-hero section-wrap" style={{ paddingTop: 0 }}>
         <form action="/search" className="search-form" method="get" role="search">
-          <label htmlFor="catalogue-search">Search the verified catalogue</label>
-          <div><input autoComplete="off" defaultValue={queryValue} id="catalogue-search" maxLength={80} name="q" placeholder="Try a jewellery form or gemstone" type="search" /><button className="button button--dark" type="submit">Search</button></div>
+          <label htmlFor="catalogue-search">Search the concept edit</label>
+          <div><input autoComplete="off" defaultValue={queryValue} id="catalogue-search" maxLength={80} name="q" placeholder="Try a collection, jewellery form or style" type="search" /><button className="button button--dark" type="submit">Search</button></div>
         </form>
-        {queryValue ? <p className="search-query-note">Showing results for “{queryValue}”. Search terms are matched against approved catalogue details.</p> : null}
+        {queryValue ? <p className="search-query-note">Showing results for “{queryValue}”. Matches are based on editorial collection names and descriptions. No live product catalogue is available.</p> : null}
         {editorialMatches.length ? (
           <div aria-label="Matching editorial collections" className="search-editorial-matches">
             <p className="eyebrow">Editorial collections &amp; discovery paths (not live product listings)</p>
