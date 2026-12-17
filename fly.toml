@@ -9,7 +9,7 @@ primary_region = "bom"
 
 [env]
   NODE_ENV = "production"
-  NODE_TELEMETRY_DISABLED = "1"
+  NEXT_TELEMETRY_DISABLED = "1"
   PORT = "3000"
   HOSTNAME = "0.0.0.0"
   # Keep the prelaunch site non-indexable until the release owner approves it.
