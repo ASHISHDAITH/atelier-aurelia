@@ -20,7 +20,7 @@ export function SiteHeader({ variant = "default" }: { variant?: "default" | "hom
   return (
     <>
       <div aria-label="House announcement" className={`announcement${homepage ? " announcement--homepage" : ""}`} role="region">
-        A considered expression of light, form, and fine jewellery
+        AESTHENIXtech concept demo · No orders or payments accepted
       </div>
       <header className={`site-header${homepage ? " site-header--homepage" : ""}`} id="top">
         <div className="header-inner">
