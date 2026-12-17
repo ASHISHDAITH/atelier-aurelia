@@ -7,6 +7,7 @@ const isStandalone = process.env.ATELIER_STANDALONE === "true";
 const nextConfig: NextConfig = {
   // Static demo builds are served from Render's CDN; normal and container builds retain Next.js runtime behaviour.
   output: isStaticDemoExport ? "export" : isStandalone ? "standalone" : undefined,
+  trailingSlash: isStaticDemoExport ? true : undefined,
   poweredByHeader: false,
   cacheComponents: !isStaticDemoExport,
   partialPrefetching: !isStaticDemoExport,
