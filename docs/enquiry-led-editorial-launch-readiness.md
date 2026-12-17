@@ -57,7 +57,7 @@ Rules for v1:
 - Continue to publish only media with an `APPROVED` disposition and within its recorded scope.
 - Keep all `UNKNOWN`, `HOLD` and `REJECT` assets out of the public UI.
 - Do not use the 80 quota findings as permission to substitute unverified material.
-- Keep the 98 master photographs in `C:\\jwellery\\photo` untouched.
+- Keep the 98 master photographs in `C:\jwellery\photo` untouched.
 - Re-run route-level visual and rights checks on the exact routes selected for launch before enabling indexing.
 
 **Current result:** public cleared-only media guard passes; full-taxonomy coverage is deferred, not passed.
@@ -74,12 +74,12 @@ Required owner action:
 
 1. Attach a separate physical drive with at least 1 GB capacity and enough free space for the script's current estimate plus 15% headroom.
 2. Encrypt the destination with an owner-controlled mechanism before storing the backup. The repository's ZIP archive is **not encrypted**.
-3. From Windows PowerShell 5.1 at `C:\\jwellery\\atelier-aurelia`, run the discovery and dry-run commands in `docs/phase25/backup-operations-runbook.md`. Then create and verify the backup on the separately attached drive.
+3. From Windows PowerShell 5.1 at `C:\jwellery\atelier-aurelia`, run the discovery and dry-run commands in `docs/phase25/backup-operations-runbook.md`. Then create and verify the backup on the separately attached drive.
 4. Run `scripts/phase25/restore-drill.ps1 -BackupDirectory <verified-backup-directory> -RunAppChecks` and retain its report.
 5. Create a second off-machine copy in an independently controlled, encrypted offsite destination. Verify restoration from that copy.
 6. The regular backup script excludes `.cache/`. Export private owner evidence separately and protect it with a separate encrypted backup. Never add secrets or private evidence to Git.
 
-Do not count GitHub, `C:\\jwellery\\recovery`, or the temporary staging folder as the independent backup of the master photography and recovery materials.
+Do not count GitHub, `C:\jwellery\recovery`, or the temporary staging folder as the independent backup of the master photography and recovery materials.
 
 **Current result:** blocked until the independent physical and offsite copies and restore evidence exist.
 
@@ -91,7 +91,7 @@ Cloudflare Workers is a candidate, not a verified deployment target. Cloudflare 
 
 Required before selecting Cloudflare:
 
-1. From `C:\\jwellery\\atelier-aurelia`, run `npx vinext check` in Windows PowerShell 5.1 against the exact committed project and lockfile. Save the complete output and review every unsupported or partially supported feature. This check has not yet been run on this project.
+1. From `C:\jwellery\atelier-aurelia`, run `npx vinext check` in Windows PowerShell 5.1 against the exact committed project and lockfile. Save the complete output and review every unsupported or partially supported feature. This check has not yet been run on this project.
 2. Run the check in an isolated release worktree. Review `proxy.ts`, Cache Components/PPR, image handling, caching, static generation, route handlers and route guards. Do not delete or weaken collection/product allowlists, CSP or security headers to make the probe pass.
 3. Only after the compatibility result is acceptable, use `npx vinext init` to create the non-destructive test configuration. Keep the existing Next.js scripts and lockfile behaviour available until the vinext build and browser checks are accepted.
 4. For Next.js 16+, Cloudflare's automatic `cf init` path selects vinext, while `wrangler setup` / `wrangler deploy` select OpenNext. Do not run either blindly: choose the adapter deliberately and check the Node.js-in-Middleware limitation before accepting an OpenNext build.
