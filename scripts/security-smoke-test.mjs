@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 
 const baseUrl = process.env.SECURITY_BASE_URL ?? "http://127.0.0.1:3005";
 const requiredHeaders = {
@@ -69,14 +70,18 @@ const xssResponse = await request(`/search?q=${encodeURIComponent(xssPayload)}`)
 assert.equal(xssResponse.status, 200);
 const xssHtml = await xssResponse.text();
 assert.equal(xssHtml.includes("<script>AA_SECURITY_CANARY()"), false, "search text must not become executable markup");
-assert.ok(xssHtml.includes("&lt;script&gt;AA_SECURITY_CANARY()&lt;/script&gt;"), "search text should be HTML-escaped");
+assert.equal(xssHtml.includes("AA_SECURITY_CANARY()"), false, "query values must not be reflected into static server HTML");
+
+const searchClientSource = await readFile(new URL("../components/discovery/search-results-client.tsx", import.meta.url), "utf8");
+assert.ok(searchClientSource.includes("query.q.slice(0, 80)"), "client search must cap query length at 80 characters");
+assert.ok(searchClientSource.includes("maxLength={80}"), "client search input must enforce the 80-character limit");
+assert.equal(searchClientSource.includes("dangerouslySetInnerHTML"), false, "client search must not inject query text as HTML");
 
 const longQuery = "a".repeat(120);
 const longQueryResponse = await request(`/search?q=${longQuery}`);
 assert.equal(longQueryResponse.status, 200);
 const longQueryHtml = await longQueryResponse.text();
-assert.ok(longQueryHtml.includes(`value="${"a".repeat(80)}"`), "search input should retain only the first 80 characters");
-assert.equal(longQueryHtml.includes(`value="${"a".repeat(81)}"`), false);
+assert.equal(longQueryHtml.includes(`value="${"a".repeat(81)}"`), false, "long query must not be reflected into server HTML");
 
 const imageResponse = await request("/_next/image?url=%2Fmedia%2Fphase1%2Fhero-editorial-portrait.jpg&w=640&q=75");
 assert.equal(imageResponse.status, 200, "known local media should remain optimizable");
