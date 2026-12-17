@@ -83,6 +83,19 @@ assert.equal(approved.size, 33, "Expected exactly 33 APPROVED and rendered media
 const existingMediaFiles = await collectFiles(mediaRoot).catch(() => []);
 assert.ok(existingMediaFiles.length > 0, "Static export should contain the source media directory before pruning");
 
+// Next.js emits these two locally licensed interface fonts into /media alongside public assets.
+// Preserve only the exact font families imported by app/layout.tsx; all other media still uses the CSV allowlist.
+const generatedFonts = new Set(existingMediaFiles
+  .map((file) => path.relative(outputRoot, file).split(path.sep).join("/"))
+  .filter((relative) =>
+    (relative.startsWith("media/cormorant_garamond_latin_variable-") ||
+      relative.startsWith("media/manrope_latin_variable-")) &&
+    relative.endsWith(".woff2")
+  ));
+assert.equal(generatedFonts.size, 2, "Expected exactly the Cormorant Garamond and Manrope local font assets");
+assert.ok([...generatedFonts].some((file) => file.startsWith("media/cormorant_garamond_latin_variable-")), "Cormorant Garamond font asset is missing");
+assert.ok([...generatedFonts].some((file) => file.startsWith("media/manrope_latin_variable-")), "Manrope font asset is missing");
+
 for (const relativeAllowedPath of approved) {
   const requiredFile = path.join(outputRoot, relativeAllowedPath);
   const requiredStat = await stat(requiredFile).catch(() => null);
@@ -92,7 +105,7 @@ for (const relativeAllowedPath of approved) {
 let removed = 0;
 for (const absolutePath of existingMediaFiles) {
   const relative = path.relative(outputRoot, absolutePath).split(path.sep).join("/");
-  if (!approved.has(relative)) {
+  if (!approved.has(relative) && !generatedFonts.has(relative)) {
     await rm(absolutePath, { force: true });
     removed += 1;
   }
@@ -103,12 +116,12 @@ const remainingMediaFiles = await collectFiles(mediaRoot);
 const remainingSet = new Set(remainingMediaFiles.map((file) =>
   path.relative(outputRoot, file).split(path.sep).join("/")
 ));
-assert.equal(remainingMediaFiles.length, 33, "Expected 33 public demo media files after pruning; found " + remainingMediaFiles.length);
+assert.equal(remainingMediaFiles.length, 35, "Expected 33 approved public images plus 2 Next.js local fonts after pruning; found " + remainingMediaFiles.length);
 for (const item of approved) {
   assert.ok(remainingSet.has(item), "Approved file missing after pruning: " + item);
 }
 for (const item of remainingSet) {
-  assert.ok(approved.has(item), "Unapproved media remains in static export: " + item);
+  assert.ok(approved.has(item) || generatedFonts.has(item), "Unapproved media remains in static export: " + item);
 }
 
 const htmlFiles = (await collectFiles(outputRoot)).filter((file) => file.endsWith(".html"));
@@ -121,7 +134,7 @@ for (const file of htmlFiles) {
   }
 }
 for (const referenced of referencedMedia) {
-  assert.ok(approved.has(referenced), "Rendered HTML references media outside APPROVED public allowlist: " + referenced);
+  assert.ok(approved.has(referenced) || generatedFonts.has(referenced), "Rendered HTML references media outside APPROVED public allowlist or the two bundled local fonts: " + referenced);
   assert.ok(remainingSet.has(referenced), "Rendered HTML references media absent from static export: " + referenced);
 }
 
@@ -131,8 +144,9 @@ assert.ok(!remainingMediaFiles.some((file) => /\.(mp4|mov|webm)$/i.test(file)), 
 console.log(JSON.stringify({
   result: "PASS",
   approvedRenderedMedia: approved.size,
+  bundledLocalFonts: generatedFonts.size,
   removedUnapprovedOrUnusedFiles: removed,
-  remainingPublicMediaFiles: remainingMediaFiles.length,
+  remainingMediaAndFontFiles: remainingMediaFiles.length,
   htmlFilesChecked: htmlFiles.length,
   mediaReferencesChecked: referencedMedia.size
 }, null, 2));
