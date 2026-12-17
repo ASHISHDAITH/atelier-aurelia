@@ -80,7 +80,7 @@
     "tlsVerified": false,
     "hostingProviderSelected": false,
     "runtimeCompatibilityVerified": true,
-    "disposition": "STATIC_EXPORT_AND_MEDIA_PRUNING_CI_PASSED; RENDER_BLUEPRINT_CI_PENDING; RENDER_ACCOUNT_NOT_CONNECTED; NO_SERVICE_OR_COST_CREATED",
+    "disposition": "RENDER_STATIC_BLUEPRINT_AND_STATIC_EXPORT_CI_PASSED; ACCOUNT_NOT_CONNECTED; NO_SERVICE_OR_COST_CREATED",
     "providerCandidate": "RENDER_STATIC",
     "primaryRegion": null,
     "appSlug": null,
@@ -142,9 +142,10 @@
     "staticExportCiPassed": true,
     "staticExportBranch": "feat/static-demo-export",
     "staticExportWorkflow": "GitHub Actions run #95",
-    "staticExportWorkflowRun": 50129318112,
+    "staticExportWorkflowRun": 50129926848,
     "staticExportVerifiedAt": "2026-12-17",
-    "renderBlueprintValidation": "PENDING_CI"
+    "renderBlueprintValidation": "PASS",
+    "renderBlueprintValidationWorkflowRun": 50129926848
   },
   "productionRetailerLaunchDecision": "NO_GO_NOT_AUTHORIZED_SEPARATE_SCOPE",
   "sourceRepository": {
