@@ -107,7 +107,7 @@
     "previousRetailerAssessment": "RETAINED_AS_HISTORICAL_PRODUCTION_READINESS_REFERENCE"
   },
   "demoDistribution": {
-    "status": "HOLD_PENDING_PUBLIC_HTTPS_HOSTING_CONTACT_DESTINATION_AND_LIVE_ROUTE_QA",
+    "status": "HOLD_PENDING_RENDER_DEPLOYMENT_ACCOUNT_LIVE_QA_AND_SOURCE_REPOSITORY_VISIBILITY_DECISION",
     "conceptDisclosureInSource": true,
     "deployedDisclosureVerified": false,
     "agencyCredit": "AESTHENIXtech",
@@ -124,5 +124,18 @@
     "analyticsEnabled": false,
     "mediaRightsReviewRecord": "docs/demo-portfolio-media-rights-review.md"
   },
-  "productionRetailerLaunchDecision": "NO_GO_NOT_AUTHORIZED_SEPARATE_SCOPE"
+  "productionRetailerLaunchDecision": "NO_GO_NOT_AUTHORIZED_SEPARATE_SCOPE",
+  "sourceRepository": {
+    "visibility": "PUBLIC",
+    "publicMediaFileCount": 144,
+    "publicMediaApproximateSizeMiB": 143.44,
+    "approvedRecordsMappedToPublicMedia": 66,
+    "holdUnknownRejectOrUnregisteredFiles": 78,
+    "staticExportPruningBranch": "feat/static-demo-export",
+    "staticExportBuildPassed": false,
+    "sourceMediaRemovalOrHistoryRewriteAuthorized": false,
+    "visibilityChangeAuthorized": false,
+    "ownerDecisionRequired": true,
+    "evidence": "docs/demo-distribution-readiness.md"
+  }
 }
