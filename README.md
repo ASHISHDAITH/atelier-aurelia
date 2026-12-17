@@ -59,6 +59,7 @@ The root `photo/`, `recovery/`, and archive paths are excluded by `.gitignore`. 
 ## Documentation
 
 - [Client demo distribution readiness](docs/demo-distribution-readiness.md)
+- [Client demo media rights review](docs/demo-portfolio-media-rights-review.md)
 - [Architecture](docs/architecture.md)
 - [Design system](docs/design-system.md)
 - [Media provenance](docs/media-provenance.md)
