@@ -1,6 +1,6 @@
 {
   "phase": 31,
-  "executedAt": "2026-12-16T13:25:51.204Z",
+  "executedAt": "2026-12-17T14:26:12.579Z",
   "media": {
     "publicUnverifiedMediaRefs": [],
     "referencedLocalMediaCount": 48,
@@ -26,11 +26,11 @@
       {
         "driveLetter": "C",
         "classification": "CLASS D",
-        "freeBytes": 285842804736
+        "freeBytes": 286379409408
       }
     ],
-    "estimatedArchiveBytes": 350595300,
-    "requiredWith15PctHeadroomBytes": 403184595,
+    "estimatedArchiveBytes": 350605246,
+    "requiredWith15PctHeadroomBytes": 403196033,
     "stagingValidation": {
       "skipped": false,
       "ok": true,
