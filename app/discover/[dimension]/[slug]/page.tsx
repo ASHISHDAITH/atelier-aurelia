@@ -12,6 +12,8 @@ import { getFreeEditorialAssetsForOccasion } from "@/lib/free-editorial-media";
 type RouteParams = { dimension: string; slug: string };
 type PageProps = { params: Promise<RouteParams> };
 
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return allCollectionJourneys.map((journey) => ({
     dimension: journey.dimension === "currentEdit" ? "current-edit" : journey.dimension,
