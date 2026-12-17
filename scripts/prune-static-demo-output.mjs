@@ -131,7 +131,7 @@ const htmlFiles = (await collectFiles(outputRoot)).filter((file) => file.endsWit
 const referencedMedia = new Set();
 for (const file of htmlFiles) {
   const html = await readFile(file, "utf8");
-  for (const match of html.matchAll(/\/media\/[^"'\s)<>]+/g)) {
+  for (const match of html.matchAll(/\/media\/[^"'\\\s)<>]+/g)) {
     const value = match[0].replace(/&amp;/g, "&").split(/[?#]/, 1)[0];
     referencedMedia.add(decodeURIComponent(value).replace(/^\/+/, ""));
   }
