@@ -32,7 +32,17 @@ export const metadata: Metadata = {
     template: "%s | Atelier Aurelia",
   },
   description:
-    "An editorial expression of light, form, and the quiet presence of fine jewellery.",
+    "A concept jewellery brand and premium website demonstration by AESTHENIXtech. Editorial content and product references are illustrative; no orders or payments are accepted.",
+  robots: {
+    index: false,
+    follow: false,
+    googleBot: {
+      index: false,
+      follow: false,
+      noimageindex: true,
+      nosnippet: true,
+    },
+  },
   applicationName: "Atelier Aurelia",
   openGraph: {
     type: "website",
@@ -40,7 +50,7 @@ export const metadata: Metadata = {
     siteName: "Atelier Aurelia",
     title: "Atelier Aurelia — The House of Light",
     description:
-      "An editorial expression of light, form, and the quiet presence of fine jewellery.",
+      "A concept jewellery brand and premium website demonstration by AESTHENIXtech. Editorial content and product references are illustrative; no orders or payments are accepted.",
     images: [
       {
         url: "/media/open-editorial/optimized/oei-0004.webp",
@@ -54,7 +64,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Atelier Aurelia — The House of Light",
     description:
-      "An editorial expression of light, form, and the quiet presence of fine jewellery.",
+      "A concept jewellery brand and premium website demonstration by AESTHENIXtech. Editorial content and product references are illustrative; no orders or payments are accepted.",
   },
 };
 
