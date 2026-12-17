@@ -135,7 +135,20 @@ A provisional `fly.toml` is now present in the repository. It targets Mumbai (`b
 
 Fly lists Mumbai (`bom`) as a supported region. Its current pricing includes a Free plan with USD 5 of monthly usage, after which the app continues on usage-based billing, and a Developer plan with no base subscription fee. Compute, storage and egress are charged separately; the published price table lists a 1 GB shared-CPU preset at USD 8.78/month and India egress at USD 0.12/GB. The exact cost for the configured one-CPU/1 GB shape must be checked in Fly's calculator before deployment. The free usage credit is not a hard spending cap. [Fly pricing](https://fly.io/pricing/) and [regions](https://fly.io/blog/the-region-consolidation-project/).
 
-Before deployment, the owner must authenticate a Fly account, confirm the proposed app name is available, review the current calculator estimate and accept usage-based billing. Then run `flyctl config validate --strict -c fly.toml`, create the app, and deploy from the local Docker build with `flyctl deploy --local-only -c fly.toml`. The public `.fly.dev` URL should be treated as a staging preview until the verified custom domain, legal/contact disclosures, enquiry delivery, policy approvals and launch authorization are complete. Add the custom domain and verify its certificate before setting the canonical origin or enabling HSTS/indexing.
+Before deployment, the owner must authenticate a Fly account, confirm the proposed app name is available, review the current calculator estimate and accept usage-based billing. From Windows PowerShell 5.1 in the repository root, the owner-side sequence is:
+
+```powershell
+flyctl auth login
+flyctl config validate --strict -c fly.toml
+flyctl apps create atelier-aurelia-house-of-light
+flyctl deploy --local-only -c fly.toml
+flyctl status
+flyctl checks list
+```
+
+The app-creation and deploy commands must be run only after the account and cost review are approved. The proposed app name is globally unique and may already be taken; change `app` in `fly.toml` and the create command together if Fly reports a conflict. `fly deploy --local-only` uses the local Docker engine to build the already-validated container and sends the image to Fly for deployment.
+
+The public `.fly.dev` URL should be treated as a staging preview until the verified custom domain, legal/contact disclosures, enquiry delivery, policy approvals and launch authorization are complete. Add the custom domain and verify its certificate before setting the canonical origin or enabling HSTS/indexing.
 
 No Fly account has been accessed, no app has been created, no payment method has been used and no machine has been started.
 
