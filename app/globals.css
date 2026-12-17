@@ -4011,8 +4011,13 @@ img {
     min-height: max(38rem, calc(100svh - 6.6rem));
   }
 
-  .hero-media img {
+  .hero-media img,
+  .hero-video {
     object-position: 68% 43%;
+  }
+
+  .hero-video {
+    transform: none;
   }
 
   .hero-shade {
