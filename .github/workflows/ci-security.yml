@@ -128,6 +128,27 @@ jobs:
           print("Fly TOML syntax and deployment invariants passed. Authenticated flyctl validation is owner-side.")
           PY
 
+      - name: Validate Render Static Blueprint
+        run: |
+          ruby -ryaml -e '
+            config = YAML.safe_load_file("render.yaml")
+            services = config.fetch("services")
+            raise "Expected exactly one Render service" unless services.length == 1
+            service = services.first
+            raise "Expected Render static runtime" unless service["type"] == "web" && service["runtime"] == "static"
+            raise "Unexpected Render service name" unless service["name"] == "atelier-aurelia-client-demo"
+            raise "Static publish path must be ./out" unless service["staticPublishPath"] == "./out"
+            command = service.fetch("buildCommand")
+            raise "Static export build command is missing" unless command.include?("ATELIER_STATIC_EXPORT=true") && command.include?("npm run build") && command.include?("prune-static-demo-output.mjs")
+            headers = service.fetch("headers").to_h { |item| [item.fetch("name"), item.fetch("value")] }
+            raise "Indexing must remain disabled" unless headers["X-Robots-Tag"] == "noindex, nofollow, noarchive"
+            raise "CSP must be configured" unless headers["Content-Security-Policy"]&.include?("default-src \'self\'")
+            raise "HTTPS must be enforced at the host" unless headers.key?("Strict-Transport-Security")
+            routes = service.fetch("routes")
+            raise "Legacy gifting redirect is missing" unless routes.any? { |route| route["type"] == "redirect" && route["source"] == "/collections/gifting" }
+            puts "Render Static Blueprint syntax and deployment invariants passed."
+          '
+ 
       - name: Verify static concept demo export
         run: |
           ATELIER_STATIC_EXPORT=true ATELIER_CANONICAL_ORIGIN=https://atelier-aurelia-client-demo.onrender.com ATELIER_ALLOW_SEARCH_INDEXING=false npm run build
