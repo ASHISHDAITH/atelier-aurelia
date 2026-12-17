@@ -126,7 +126,7 @@ const results = {
   legalEntityCompleted: Boolean(legalIdentity?.legalEntityName),
   supportContactCompleted: Boolean(supportTemplate?.supportEmail),
   launchModelSelected,
-  launchModelSelectionState: launchModel?.selectedLaunchModel
+  launchModelSelectionState: privateLaunchModelSelection
     ? "RECORDED_IN_PRIVATE_OWNER_INTAKE"
     : committedLaunchDecision?.selectionState ?? "UNDECIDED",
   formalLaunchModelIntakeCompleted: Boolean(privateLaunchModelSelection),
