@@ -1,6 +1,6 @@
 # Atelier Aurelia
 
-Atelier Aurelia is a new reconstruction of an editorial luxury-jewellery experience under the creative direction **The House of Light**. This repository is a fresh application; it does not contain recovered source code from the former project.
+Atelier Aurelia is a **client-facing concept demo** created by **AESTHENIXtech** to pitch premium jewellery website design and engineering to prospective jewellery brands. It is a concept brand, not an operating retailer. Product, pricing, availability and policy references are illustrative; the site does not accept orders, payments or customer enquiries. This repository is a fresh application and does not contain recovered source code from the former project.
 
 Phase 3 adds product discovery architecture, responsive collection navigation, search, filters, product cards and dossier UI, and product detail/gallery templates. Phase 4C adds a private, browser-local selection tray and side-by-side product comparison. `verifiedProducts` remains empty, so no product is publishable and the tray remains empty until records and their media rights are verified. The original masters remain at `C:\jwellery\photo`; do not edit or move them. No shopping, booking, concierge backend, or accounts exist.
 
@@ -58,6 +58,7 @@ The root `photo/`, `recovery/`, and archive paths are excluded by `.gitignore`. 
 
 ## Documentation
 
+- [Client demo distribution readiness](docs/demo-distribution-readiness.md)
 - [Architecture](docs/architecture.md)
 - [Design system](docs/design-system.md)
 - [Media provenance](docs/media-provenance.md)
