@@ -97,7 +97,19 @@ A real jewellery retailer launch remains **NO-GO / NOT AUTHORIZED**. It would re
 
 See [the commercial retailer launch assessment](enquiry-led-editorial-launch-readiness.md) for those requirements. Do not use its NO-GO status to describe the readiness of this client-demo project.
 
-## 8. Release rule
+## 8. Source repository visibility — separate owner decision
+
+The GitHub repository is currently public. The committed `public/media/` tree contains 144 files totalling approximately 143 MB. Asset-register comparison found 66 files matching approved derivative/original records and 78 files that are HOLD, UNKNOWN, REJECT or unregistered. A separate static-host experiment is pruning the published `out/` folder to only the 33 approved rendered derivatives, but this does **not** remove source copies from the public Git repository or its history.
+
+Anyone can inspect or clone files in a public repository independently of the deployed site. Do not describe unapproved source files as protected merely because the deployed output excludes them.
+
+Owner decision required to protect the repository source:
+- Make the repository private, which changes visibility and may affect collaborators, forks and external access; or
+- Approve a controlled media removal and Git-history rewrite after creating and verifying a separate backup.
+
+Neither change has been made. Repository visibility and Git history are unchanged.
+
+## 9. Release rule
 
 **Do not distribute a public demo URL until a stable HTTPS deployment has passed the route, disclosure and security checks above.** The reviewed 33 approved images can be used for the described client demo subject to the restrictions in the rights review. AESTHENIXtech may share private screenshots or a recorded walkthrough using only media whose usage is cleared for that purpose.
 
