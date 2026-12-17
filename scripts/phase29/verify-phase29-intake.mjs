@@ -71,6 +71,20 @@ const legalIdentity = readJsonSafe("04-business/legal-identity-template.json");
 const supportTemplate = readJsonSafe("04-business/customer-support-template.json");
 const launchModel = readJsonSafe("04-business/launch-model-template.json");
 
+let committedLaunchDecision = null;
+try {
+  committedLaunchDecision = JSON.parse(readFileSync(path.join(root, "docs", "enquiry-led-editorial-launch-decision.json"), "utf8"));
+} catch {
+  committedLaunchDecision = null;
+}
+const launchModelSelected =
+  launchModel?.selectedLaunchModel ??
+  (committedLaunchDecision?.selectionState === "OWNER_SELECTED_NOT_RELEASE_AUTHORIZED"
+    ? committedLaunchDecision.selectedLaunchModel
+    : "UNDECIDED");
+const enquiryPagePresent = existsSync(path.join(root, "app", "enquire", "page.tsx"));
+const enquiryEndpointPresent = existsSync(path.join(root, "app", "api", "enquiries", "route.ts"));
+
 const receivedRows = [];
 for (const file of [...mediaFiles, ...catExtraFiles]) {
   receivedRows.push({
@@ -81,13 +95,14 @@ for (const file of [...mediaFiles, ...catExtraFiles]) {
 }
 
 const missingItems = [
-  ["Media Rights", "Official free-licensed Pexels originals for empty/under-target groups (80 findings)", "Place untouched Pexels originals in .cache/phase29-owner-intake/01-media-rights/source-originals/ or .cache/phase21-intake/", "BLOCKS COMMERCIAL MEDIA COVERAGE"],
-  ["Media Rights", "Licences, invoices, and releases for legacy AA-*, FEI-0041, prototype FEI-*, Adobe Stock IDs", "Supply PDFs/receipts in .cache/phase29-owner-intake/01-media-rights/{licences,invoices,creator-releases}/", "BLOCKS FULL COMMERCIAL CLEARANCE"],
-  ["Jewellery Catalogue", "Verified owner SKUs, pricing, assays, gem certificates, and commercial product photos", "Populate 02-jewellery-catalogue/catalogue-template.json + supporting certificates", "BLOCKS COMMERCIAL CATALOGUE (0 PRODUCTS)"],
-  ["Backup & DR", "Connected encrypted CLASS A physical drive (>= 1 GB) & CLASS B offsite vault", "Attach drive, run scripts/phase25/create-backup.ps1 & restore-drill.ps1, check BitLocker elevated", "BLOCKS DISASTER RECOVERY GATE"],
-  ["Business Identity", "Legal entity name, registration/GSTIN, physical address, jurisdiction", "Complete 04-business/legal-identity-template.json + attach registration proofs in owner-approvals/", "BLOCKS COMMERCIAL IDENTITY"],
-  ["Business Identity", "Verified customer support email/phone/SLA & selected launch model (Option A or B)", "Complete 04-business/customer-support-template.json & launch-model-template.json", "BLOCKS SUPPORT & TRANSACTION SCOPE"],
-  ["Business Identity", "Legal counsel review & owner sign-off on 9 policy drafts", "Review and approve drafts in 04-business/business-policies/ before publishing routes", "BLOCKS LEGAL POLICY COMPLIANCE"],
+  ["Media Rights", "Any non-approved legacy, held, or rejected asset proposed for future publication", "Keep it excluded unless authentic source, licence, release and placement evidence is reviewed and recorded", "NOT REQUIRED FOR V1 WHILE EXCLUDED"],
+  ["Media Coverage", "Full 15-image-per-group quota across the 44-route taxonomy (80 findings)", "Deferred for enquiry-led v1; keep only approved media in the selected public routes and revisit route coverage in a later art-direction pass", "DEFERRED — NOT A V1 RELEASE BLOCKER"],
+  ["Jewellery Catalogue", "Verified SKUs, prices, assays, gem certificates and commercial product photos", "Keep catalogue empty and product allowlist closed for enquiry-led v1; collect evidence only before any future product/ecommerce scope", "OUT OF SCOPE — FUTURE ECOMMERCE ONLY"],
+  ["Enquiry Channel", "Verified public recipient, /enquire page, server-side submission endpoint and tested delivery", "Complete support contact evidence, implement and test the enquiry flow, and configure the selected delivery provider without committing secrets", "BLOCKS ENQUIRY-LED V1"],
+  ["Business Identity", "Legal entity name, authentic registration/tax evidence where applicable, address and operating jurisdiction", "Complete 04-business/legal-identity-template.json and attach authentic evidence in owner-approvals/", "BLOCKS PUBLIC BUSINESS DISCLOSURE"],
+  ["Customer Policies", "Counsel-approved privacy, website terms, business/contact disclosure and enquiry/support terms", "Have counsel in the confirmed jurisdiction assess the 9 drafts, approve the applicable policies and keep unrelated commerce policies unpublished until offered", "BLOCKS PERSONAL-DATA COLLECTION / ENQUIRY LAUNCH"],
+  ["Backup & DR", "Independent encrypted CLASS A physical drive, CLASS B offsite copy and restore evidence", "Attach a separate drive, protect the unencrypted ZIP with encryption at rest, run create-backup.ps1, verify and restore-drill; create and verify an encrypted offsite copy", "BLOCKS RELEASE BACKUP GATE"],
+  ["Hosting", "Verified host, compatible runtime, canonical domain, DNS, TLS/HSTS and monitoring", "Complete target-runtime compatibility checks, configure the owner-controlled domain and secrets, then verify protected preview behaviour", "BLOCKS PRODUCTION DEPLOYMENT"],
 ];
 
 const results = {
@@ -104,7 +119,15 @@ const results = {
   externalDriveVerified: Boolean(backupApproval?.externalDriveVerified),
   legalEntityCompleted: Boolean(legalIdentity?.legalEntityName),
   supportContactCompleted: Boolean(supportTemplate?.supportEmail),
-  launchModelSelected: launchModel?.selectedLaunchModel ?? "UNDECIDED",
+  launchModelSelected,
+  launchModelSelectionState: launchModel?.selectedLaunchModel
+    ? "RECORDED_IN_PRIVATE_OWNER_INTAKE"
+    : committedLaunchDecision?.selectionState ?? "UNDECIDED",
+  formalLaunchModelIntakeCompleted: Boolean(launchModel?.selectedLaunchModel),
+  catalogueOutOfScopeForLaunch: launchModelSelected === "ENQUIRY_LED_EDITORIAL",
+  enquiryPagePresent,
+  enquiryEndpointPresent,
+  enquiryChannelReady: Boolean(enquiryPagePresent && enquiryEndpointPresent && supportTemplate?.supportEmail),
   overallStatus: "NO-GO — COMMERCIAL LAUNCH BLOCKED (OWNER EVIDENCE REQUIRED)",
 };
 
