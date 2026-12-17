@@ -15,7 +15,11 @@ import { publishedProductSlugs } from "@/lib/security-config";
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return verifiedProducts.filter((product) => product.status === "active").map(({ slug }) => ({ slug }));
+  const publishedSlugs = verifiedProducts
+    .filter((product) => product.status === "active")
+    .map(({ slug }) => ({ slug }));
+  // A static export requires at least one path for a dynamic route. This sentinel is never allowlisted and resolves to notFound().
+  return publishedSlugs.length ? publishedSlugs : [{ slug: "__no-published-products__" }];
 }
 
 type ProductPageProps = { params: Promise<{ slug: string }> };
