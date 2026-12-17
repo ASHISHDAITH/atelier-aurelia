@@ -86,6 +86,9 @@ const summary = {
     heritageExitCode: heritage.status,
     coverageValidatorExitCode: coverage.status,
     coverageFindingsRemaining: coverageFindings,
+    coverageScopeDisposition: p29Json?.launchModelSelected === "ENQUIRY_LED_EDITORIAL"
+      ? "DEFERRED — FULL-TAXONOMY IMAGE QUOTA IS OUT OF SCOPE FOR ENQUIRY-LED V1; APPROVED-ONLY PUBLIC MEDIA GATE REMAINS ENFORCED"
+      : "BLOCKED — FULL-TAXONOMY COVERAGE REQUIRED FOR COMMERCE SCOPE",
     phase21IntakeExitCode: p21.status,
     newMediaFilesReceived: p29Json?.mediaFilesReceived ?? 0,
     masterPhotoCount,
@@ -95,7 +98,12 @@ const summary = {
     publishedProductSlugsCount: publishedProductSlugs.length,
     recordsReceived: p24Json?.recordsReceived ?? 0,
     catalogueSupportingFilesReceived: p29Json?.catalogueSupportingFilesReceived ?? 0,
-    status: p24Json?.catalogueReadinessStatus ?? "BLOCKED",
+    scopeDisposition: p29Json?.catalogueOutOfScopeForLaunch
+      ? "OUT OF SCOPE FOR ENQUIRY-LED V1 — KEEP EMPTY CATALOGUE AND PRODUCT ALLOWLIST"
+      : "REQUIRED FOR FULL ECOMMERCE",
+    status: p29Json?.catalogueOutOfScopeForLaunch
+      ? "OUT OF SCOPE — ZERO VERIFIED PRODUCTS; EMPTY-CATALOGUE GUARDS RETAINED"
+      : p24Json?.catalogueReadinessStatus ?? "BLOCKED",
   },
   backup: {
     selectionStatus: drivesJson?.inventory?.selectionStatus ?? "BLOCKED",
@@ -112,7 +120,14 @@ const summary = {
     legalEntityCompleted: Boolean(p29Json?.legalEntityCompleted),
     supportContactCompleted: Boolean(p29Json?.supportContactCompleted),
     launchModelSelected: p29Json?.launchModelSelected ?? "UNDECIDED",
+    launchModelSelectionState: p29Json?.launchModelSelectionState ?? "UNDECIDED",
+    formalLaunchModelIntakeCompleted: Boolean(p29Json?.formalLaunchModelIntakeCompleted),
     exposedPrivateDirsInPublic: p29Json?.exposedPrivateDirsInPublic ?? 0,
+  },
+  enquiryChannel: {
+    pageRoutePresent: Boolean(p29Json?.enquiryPagePresent),
+    submissionEndpointPresent: Boolean(p29Json?.enquiryEndpointPresent),
+    channelReady: Boolean(p29Json?.enquiryChannelReady),
   },
   infrastructure: {
     vercelConfigPresent: existsSync(path.join(root, ".vercel")) || existsSync(path.join(root, "vercel.json")),

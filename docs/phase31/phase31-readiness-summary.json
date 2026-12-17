@@ -11,14 +11,16 @@
     "coverageFindingsRemaining": 80,
     "phase21IntakeExitCode": 0,
     "newMediaFilesReceived": 0,
-    "masterPhotoCount": 98
+    "masterPhotoCount": 98,
+    "coverageScopeDisposition": "DEFERRED — FULL-TAXONOMY IMAGE QUOTA IS OUT OF SCOPE FOR ENQUIRY-LED V1; APPROVED-ONLY PUBLIC MEDIA GATE REMAINS ENFORCED"
   },
   "catalogue": {
     "verifiedProductsCount": 0,
     "publishedProductSlugsCount": 0,
     "recordsReceived": 0,
     "catalogueSupportingFilesReceived": 0,
-    "status": "BLOCKED — OWNER EVIDENCE REQUIRED (catalogue intentionally empty)"
+    "status": "OUT OF SCOPE — ZERO VERIFIED PRODUCTS; EMPTY-CATALOGUE GUARDS RETAINED",
+    "scopeDisposition": "OUT OF SCOPE FOR ENQUIRY-LED V1 — KEEP EMPTY CATALOGUE AND PRODUCT ALLOWLIST"
   },
   "backup": {
     "selectionStatus": "BLOCKED — INDEPENDENT DESTINATION REQUIRED",
@@ -40,8 +42,10 @@
   "business": {
     "legalEntityCompleted": false,
     "supportContactCompleted": false,
-    "launchModelSelected": "UNDECIDED — OWNER SELECTION REQUIRED",
-    "exposedPrivateDirsInPublic": 0
+    "launchModelSelected": "ENQUIRY_LED_EDITORIAL",
+    "exposedPrivateDirsInPublic": 0,
+    "launchModelSelectionState": "OWNER_SELECTED_NOT_RELEASE_AUTHORIZED",
+    "formalLaunchModelIntakeCompleted": false
   },
   "infrastructure": {
     "vercelConfigPresent": false,
@@ -49,5 +53,16 @@
     "indexingAllowed": false,
     "robotsDisallowAll": true
   },
-  "finalDecision": "NO-GO — COMMERCIAL LAUNCH BLOCKED"
+  "finalDecision": "NO-GO — COMMERCIAL LAUNCH BLOCKED",
+  "decisionUpdatedAt": "2026-12-17",
+  "launchDecision": {
+    "selectedLaunchModel": "ENQUIRY_LED_EDITORIAL",
+    "selectionState": "OWNER_SELECTED_NOT_RELEASE_AUTHORIZED",
+    "decisionRecord": "docs/enquiry-led-editorial-launch-decision.json"
+  },
+  "enquiryChannel": {
+    "pageRoutePresent": false,
+    "submissionEndpointPresent": false,
+    "channelReady": false
+  }
 }

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "decisionId": "AA-ENQUIRY-LED-2026-12-17",
+  "selectedLaunchModel": "ENQUIRY_LED_EDITORIAL",
+  "selectedAt": "2026-12-17",
+  "selectionState": "OWNER_SELECTED_NOT_RELEASE_AUTHORIZED",
+  "selectionSource": "Owner selection recorded in the project conversation",
+  "launchScope": {
+    "editorialBrandExperience": true,
+    "publicProductCatalogue": false,
+    "publishedProductSlugs": [],
+    "checkout": false,
+    "paymentCollection": false,
+    "inventoryOrAvailabilityClaims": false,
+    "publicPriceOrProductSpecificationClaims": false,
+    "shippingOrDeliveryPromises": false
+  },
+  "catalogue": {
+    "verifiedProductsCount": 0,
+    "publishedProductSlugsCount": 0,
+    "disposition": "OUT_OF_SCOPE_FOR_ENQUIRY_LED_V1_KEEP_EMPTY_CATALOGUE_GUARDS"
+  },
+  "media": {
+    "approvedRightsRegisterAssets": 33,
+    "publicUnverifiedMediaRefs": 0,
+    "missingOrZeroBytePublicRefs": 0,
+    "remotePublicRefs": 0,
+    "fullTaxonomyCoverageFindings": 80,
+    "coverageDisposition": "DEFERRED_NON_BLOCKING_FOR_V1_WHILE_APPROVED_ONLY_MEDIA_GATE_REMAINS_ENFORCED",
+    "nonApprovedAssetsMayBePublished": false,
+    "masterPhotoFilesMustRemainUntouched": 98
+  },
+  "enquiryChannel": {
+    "pageRoutePresent": false,
+    "submissionEndpointPresent": false,
+    "verifiedRecipientPresent": false,
+    "deliveryConfigured": false,
+    "disposition": "BLOCKED"
+  },
+  "business": {
+    "legalEntityVerified": false,
+    "supportContactVerified": false,
+    "applicablePoliciesApproved": false
+  },
+  "backup": {
+    "localStagingFilesVerified": 871,
+    "independentEncryptedPhysicalDestinationVerified": false,
+    "offsiteEncryptedDestinationVerified": false,
+    "restoreDrillOnIndependentDestinationPassed": false
+  },
+  "hosting": {
+    "productionProjectLinked": false,
+    "canonicalDomainVerified": false,
+    "tlsVerified": false,
+    "hostingProviderSelected": false,
+    "runtimeCompatibilityVerified": false
+  },
+  "releaseDecision": "NO_GO"
+}
