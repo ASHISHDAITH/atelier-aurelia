@@ -3,7 +3,7 @@
 import { useSearchParams } from "next/navigation";
 import type { Collection } from "@/lib/catalogue";
 import { ProductDiscovery } from "@/components/discovery/product-discovery";
-import { collections, editorialAssets, verifiedProducts } from "@/lib/catalogue";
+import { editorialAssets, verifiedProducts } from "@/lib/catalogue";
 
 export function QueryProductDiscoveryClient({ collection }: { collection: Collection }) {
   const searchParams = useSearchParams();
