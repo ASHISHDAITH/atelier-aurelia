@@ -1,4 +1,7 @@
-# Atelier Aurelia — Enquiry-led Editorial Launch
+# Atelier Aurelia — Commercial Retailer Launch Readiness (Historical Assessment)
+
+> **Scope correction — 17 December 2026:** The owner clarified that Atelier Aurelia is a client-facing concept demo created by AESTHENIXtech, not a real jewellery retailer. This document is retained as a **historical production-retailer readiness assessment only**. Its NO-GO decision applies to operating a real retailer and does not govern demo distribution. The active shareability checklist is [docs/demo-distribution-readiness.md](demo-distribution-readiness.md). Retailer legal identity, customer enquiry delivery, retailer policies, product/checkout setup and commercial launch approval are not required for the static demo and must remain out of scope unless the project is separately commissioned as a real store.
+
 
 **Decision recorded:** 17 December 2026  
 **Selected model:** Enquiry-led editorial  
