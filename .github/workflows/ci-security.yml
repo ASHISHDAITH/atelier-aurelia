@@ -84,3 +84,20 @@ jobs:
             sleep 0.25
           done
           SECURITY_BASE_URL=http://127.0.0.1:3005 npm run security:smoke
+
+      - name: Verify standalone Node.js Docker deployment
+        run: |
+          docker build --pull -t atelier-aurelia:ci .
+          CONTAINER_ID=$(docker run -d --rm -p 127.0.0.1:3006:3000 atelier-aurelia:ci)
+          cleanup() {
+            docker stop "$CONTAINER_ID" >/dev/null 2>&1 || true
+          }
+          trap cleanup EXIT
+          for i in $(seq 1 80); do
+            if curl -sSf http://127.0.0.1:3006/ >/dev/null 2>&1; then
+              break
+            fi
+            sleep 0.5
+          done
+          curl -sSf http://127.0.0.1:3006/ >/dev/null
+          SECURITY_BASE_URL=http://127.0.0.1:3006 npm run security:smoke
