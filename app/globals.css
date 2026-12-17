@@ -4270,3 +4270,48 @@ img {
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* Client demo disclosure — visible at the foot of every public route. */
+.site-footer .demo-disclosure {
+  border-top: 1px solid var(--color-border-on-dark);
+  background: var(--color-carbon);
+}
+
+.site-footer .demo-disclosure-inner {
+  display: grid;
+  grid-template-columns: minmax(11rem, 0.55fr) minmax(0, 1.45fr);
+  align-items: start;
+  gap: var(--space-4) clamp(1.5rem, 4vw, 4rem);
+  padding-block: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.site-footer .demo-disclosure-label {
+  margin: 0;
+  color: var(--color-champagne-on-dark);
+  font-size: 0.67rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  line-height: 1.7;
+  text-transform: uppercase;
+}
+
+.site-footer .demo-disclosure-copy {
+  max-width: 80ch;
+  margin: 0;
+  color: var(--color-text-secondary-on-dark);
+  font-size: 0.78rem;
+  line-height: 1.8;
+}
+
+@media (max-width: 767px) {
+  .site-footer .demo-disclosure-inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-2);
+    padding-block: var(--space-6);
+  }
+
+  .site-footer .demo-disclosure-copy {
+    font-size: 0.75rem;
+  }
+}
