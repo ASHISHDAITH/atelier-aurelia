@@ -36,6 +36,16 @@ export function SiteFooter({ variant = "default" }: { variant?: "default" | "hom
           ))}
         </nav>
       </div>
+      <aside aria-label="Concept demonstration notice" className="demo-disclosure">
+        <div className="section-wrap demo-disclosure-inner">
+          <p className="demo-disclosure-label">AESTHENIXtech · Concept showcase</p>
+          <p className="demo-disclosure-copy">
+            Atelier Aurelia is a concept jewellery brand created by AESTHENIXtech as a website demonstration.
+            Product, pricing, availability and policy references are illustrative. This demonstration does not
+            accept orders, payments or customer enquiries.
+          </p>
+        </div>
+      </aside>
       <div className="section-wrap footer-bottom">
         <p>© {copyrightYear} Atelier Aurelia</p>
         <p>Editorial expression · The House of Light</p>
