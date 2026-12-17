@@ -97,9 +97,21 @@ A real jewellery retailer launch remains **NO-GO / NOT AUTHORIZED**. It would re
 
 See [the commercial retailer launch assessment](enquiry-led-editorial-launch-readiness.md) for those requirements. Do not use its NO-GO status to describe the readiness of this client-demo project.
 
-## 8. Release rule
+## 8. Source repository visibility — separate exposure to resolve
 
-**Do not distribute a public demo URL until a stable HTTPS deployment has passed the route, disclosure and security checks above.** The reviewed 33 approved images can be used for the described client demo subject to the restrictions in the rights review. AESTHENIXtech may share private screenshots or a recorded walkthrough using only media whose usage is cleared for that purpose.
+The GitHub repository is currently public. Its committed `public/media/` tree contains 144 files totalling approximately 143 MB. Asset-register comparison found 66 files that match approved derivative/original records and 78 files that are HOLD, UNKNOWN, REJECT or unregistered. The approved static website build pruner removes all files outside the 33 approved rendered derivatives from `out/`, but this does **not** remove source files from the public Git repository or its commit history.
+
+This is a separate source-asset exposure. Anyone with access to the public repository can inspect or clone committed files independently of the deployed demo site. Do not describe the source files as protected merely because the public build is pruned.
+
+Owner decision required before claiming the project source assets are private:
+- Make the repository private, which changes its visibility and may affect collaborators, forks and external access; or
+- Approve a controlled removal/history rewrite for the unapproved source media, after creating and verifying a separate backup.
+
+Neither operation has been performed. Repository visibility and Git history have been left unchanged.
+
+## 9. Release rule
+
+**Do not distribute a public demo URL until a stable HTTPS deployment has passed the route, disclosure, approved-media and security checks above.** The reviewed 33 approved images can be used for the described client demo subject to the restrictions in the rights review. AESTHENIXtech may share private screenshots or a recorded walkthrough using only media whose usage is cleared for that purpose.
 
 No production retailer launch, order-taking, customer enquiry collection or search-indexed publication is authorized by this document.
 
