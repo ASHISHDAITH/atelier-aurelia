@@ -31,7 +31,7 @@
     "missingOrZeroBytePublicRefs": 0,
     "remotePublicRefs": 0,
     "fullTaxonomyCoverageFindings": 80,
-    "coverageDisposition": "DEFERRED_NON_BLOCKING_FOR_V1_WHILE_APPROVED_ONLY_MEDIA_GATE_REMAINS_ENFORCED",
+    "coverageDisposition": "DEFERRED_NON_BLOCKING_FOR_CURATED_CONCEPT_DEMO_WHILE_APPROVED_ONLY_MEDIA_GATE_REMAINS_ENFORCED",
     "nonApprovedAssetsMayBePublished": false,
     "masterPhotoFilesMustRemainUntouched": 98
   },
