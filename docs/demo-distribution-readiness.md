@@ -3,7 +3,7 @@
 **Last reviewed:** 17 December 2026  
 **Project purpose:** Client-facing jewellery website concept demo by AESTHENIXtech  
 **Audience:** Prospective jewellery brands and retailers  
-**Current distribution decision:** **HOLD — RIGHTS SCOPE AND PUBLIC HOSTING ARE NOT YET VERIFIED**
+**Current distribution decision:** **HOLD — PUBLIC HOSTING, CONTACT DESTINATION AND LIVE QA ARE NOT YET VERIFIED**
 
 ## 1. Correct project purpose
 
@@ -35,10 +35,10 @@ The concept label appears in the shared site announcement and the fuller disclos
 | Clear concept disclosure | Shared header label, footer disclosure and concept metadata are included in this change. Verify them on the deployed URL and representative mobile/desktop routes. | **IMPLEMENTED IN SOURCE; DEPLOYED CHECK PENDING** |
 | Product and transaction safety | verifiedProducts and published product slugs remain empty. No checkout or payment collection is enabled. Do not add fake commercial claims. | **PASS BY CURRENT SCOPE; RETAIN GUARDS** |
 | Data collection | No retailer enquiry endpoint or customer form is required for this demo. Do not add a form, analytics tracker or personal-data collection without a separately approved purpose and privacy notice. | **PASS BY CURRENT SCOPE; KEEP DATA COLLECTION OFF** |
-| Media rights | The Phase 31 record reports 48 valid local public asset references, 33 rights-register approvals and no public unverified, missing or remote references. However, the register describes many approvals as editorial use. Confirm the exact licence terms permit this public agency portfolio/client-pitch use before sharing the deployed URL. Keep every UNKNOWN, HOLD and REJECT asset excluded. | **HOLD — SCOPE CONFIRMATION REQUIRED** |
+| Media rights | The 33 approved assets were reviewed against current Pexels commercial-use terms, CC0 1.0 and The Met Open Access CC0 policy. The source terms permit the described public client-demo / agency-portfolio use, subject to the non-endorsement, no-product-claims and other non-copyright-rights limits in [the media rights review](demo-portfolio-media-rights-review.md). Keep every UNKNOWN, HOLD and REJECT asset excluded. | **PASS — APPROVED ASSETS ONLY; RESTRICTIONS DOCUMENTED** |
 | Visual completeness | The 80 full-taxonomy image coverage findings are not a requirement to create 15 images for every category in a curated concept demo. Review the exact routes used in the pitch. Hide, remove from navigation or complete any route that looks unfinished; never fill gaps with unapproved assets. | **CONDITIONALLY ACCEPTABLE — ROUTE QA REQUIRED** |
 | Agency identity and contact | The footer credits AESTHENIXtech. No verified public agency contact URL, email or phone has been supplied in this repository review, so no invented contact link or non-functional contact form is added. Include a verified AESTHENIXtech contact channel in the message that accompanies the demo. Add an on-site CTA only after its destination is confirmed. | **CREDIT PRESENT; WEBSITE CTA PENDING VERIFIED DESTINATION** |
-| Hosting and HTTPS | A standard Next.js 16 Node container passed CI build/runtime checks. A provisional Fly.io config is present, but no Fly app, hosting account, public URL, DNS, TLS certificate or deployment has been verified. The connected Vercel team is on Hobby; do not use that plan for this agency-facing commercial pitch asset. | **HOLD — HOST AND PUBLIC URL NOT DEPLOYED** |
+| Hosting and HTTPS | The standard Next.js 16 Node container passed CI. The provisional Fly.io region is now Singapore (SIN), one of Fly's retained regions; no Fly account, app, public URL, DNS, TLS certificate or deployment has been verified. The connected Vercel team is on Hobby and has no linked Atelier project or registered domains; do not use that plan for the agency-facing commercial pitch asset. | **HOLD — HOST AND PUBLIC URL NOT DEPLOYED** |
 | Search visibility | Keep robots access and indexing disabled for the demo. Do not submit a sitemap or enable search indexing. The site is being distributed directly to prospects, not launched as a public retailer. | **KEEP DISABLED** |
 | Master asset safety | The 98 source photographs remain at C:\jwellery\photo and must not be moved or edited. The 871-file checksum check was performed on the source machine only; it is not an independent backup. | **PRESERVE; BACKUP IS A SEPARATE ASSET-PROTECTION TASK** |
 
@@ -59,9 +59,13 @@ An independent encrypted backup and restore drill are still strongly recommended
 
 ## 5. Hosting and share procedure
 
-The next shareable build must use the existing standard Next.js 16.4.6 application in the validated Node 22 container path. Do not migrate the production source to vinext/Cloudflare Workers as part of this demo release; the pinned compatibility scan reported partial support for project-critical cache, Turbopack and image behaviour.
+The next shareable build must use the existing standard Next.js 16.4.6 application in the validated Node 22 container path. Do not migrate the source to vinext/Cloudflare Workers as part of this demo release; the pinned compatibility scan reported partial support for project-critical cache, Turbopack and image behaviour.
 
-A provider subdomain with HTTPS is acceptable for an initial prospect presentation. A custom domain is optional for the first demo share. Before sending the URL:
+**Hosting choice:** keep the validated Fly.io Node container path. The Fly region consolidation announcement dated 10 December 2026 retains Singapore (SIN) and closes Mumbai (BOM), so `fly.toml` now targets SIN to avoid creating a new app in a region scheduled to close. Fly says workloads in closing regions begin moving from 1 February 2027; migration is expected to finish by the end of March 2027. Singapore is the nearest retained Fly region to India.
+
+**Indicative cost:** Fly prices a shared-cpu-1x 256MB base at USD 2.19/month in Ashburn and charges USD 6 per additional GB of RAM per month. Singapore applies a 1.269 multiplier to CPU and RAM. For this project's 1 shared CPU / 1GB VM, the indicative always-on compute estimate is about **USD 8.50/month**, before traffic, storage, taxes and any other usage. India egress is published at USD 0.12/GB. Confirm the exact configuration in Fly's calculator before deployment. The Free plan includes USD 5 of monthly usage only after a payment card is added; at USD 5 usage the account moves to Developer and continues running, with no hard spending cap. Do not rely on that credit as a spend limit.
+
+A provider subdomain with HTTPS is acceptable for the initial prospect presentation. A custom domain is optional for the first demo share. Before sending the URL:
 
 1. Choose a provider account and review the actual monthly estimate, egress and storage charges. Do not assume free usage is a hard spending cap.
 2. Deploy the exact feature-branch commit and confirm the URL is stable and served over HTTPS.
@@ -71,7 +75,7 @@ A provider subdomain with HTTPS is acceptable for an initial prospect presentati
 6. Reconfirm that checkout, payment, customer forms, analytics and search indexing remain disabled.
 7. Send the demo with a separate, accurate AESTHENIXtech contact channel and explain that the site is a concept, not a live jewellery shop.
 
-Do not create a Fly app, add a payment method, deploy infrastructure or incur hosting charges until the owner has reviewed and accepted the provider estimate.
+Do not create a Fly app, add a payment method, deploy infrastructure or incur hosting charges until the owner has reviewed and accepted the provider estimate. The linked Vercel account is Hobby-only, has no Atelier project and has no registered domains. Render's Free web services sleep after 15 idle minutes and take about one minute to wake; that cold-start behaviour is unsuitable for a reliable client presentation. A Render static site is free, but moving this existing Next.js server app to static export would need a separate implementation and route verification.
 
 ## 6. Current verified technical baseline
 
@@ -82,7 +86,7 @@ Do not create a Fly app, add a payment method, deploy infrastructure or incur ho
 - Container build and local container runtime checks passed in CI. This does not prove a public deployment.
 - verifiedProducts = []; no product route is publishable.
 - robotsDisallowAll = true while the release/indexing gates are closed.
-- 48 local public media references passed integrity checks in the Phase 31 evidence; 33 assets are listed as approved, but the exact usage scope still needs confirmation for client-demo distribution.
+- 48 local public media references passed integrity checks in the Phase 31 evidence; 33 approved assets have a documented client-demo/portfolio licence-scope review in [demo-portfolio-media-rights-review.md](demo-portfolio-media-rights-review.md).
 - 80 full-taxonomy media coverage findings remain. They are not a demo-wide image quota, but visible route quality must pass a focused review.
 - 98 master photographs remain untouched.
 - No hosting app or public demo URL is currently verified.
@@ -95,6 +99,6 @@ See [the commercial retailer launch assessment](enquiry-led-editorial-launch-rea
 
 ## 8. Release rule
 
-**Do not distribute a public demo URL until the media licence scope is confirmed and a stable HTTPS deployment has passed the route, disclosure and security checks above.** AESTHENIXtech may still share private screenshots or a recorded walkthrough using only media whose usage is cleared for that purpose.
+**Do not distribute a public demo URL until a stable HTTPS deployment has passed the route, disclosure and security checks above.** The reviewed 33 approved images can be used for the described client demo subject to the restrictions in the rights review. AESTHENIXtech may share private screenshots or a recorded walkthrough using only media whose usage is cleared for that purpose.
 
 No production retailer launch, order-taking, customer enquiry collection or search-indexed publication is authorized by this document.
