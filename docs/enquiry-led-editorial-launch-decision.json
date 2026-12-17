@@ -108,7 +108,10 @@
         "https://render.com/docs/static-sites",
         "https://render.com/docs/outbound-bandwidth"
       ]
-    }
+    },
+    "nodeVersion": "22.23.5",
+    "nodeVersionFile": ".node-version",
+    "nodeVersionPinnedInCi": true
   },
   "releaseDecision": "DEMO_HOLD_PENDING_STATIC_EXPORT_CI_RENDER_ACCOUNT_CONNECTION_PUBLIC_HTTPS_LIVE_QA_AND_SOURCE_REPOSITORY_VISIBILITY_DECISION",
   "projectPurpose": "CLIENT_FACING_JEWELLERY_WEBSITE_CONCEPT_DEMO",
