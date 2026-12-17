@@ -139,7 +139,7 @@ jobs:
           test -f out/search/index.html
           test -f out/robots.txt
           test -f out/404.html
-          test -f out/collections/gifting/index.html
+          test ! -d out/collections/gifting
           test ! -e out/proxy.ts
           test ! -e out/media/free-editorial/originals
           test ! -e out/media/open-access/met/originals
