@@ -80,23 +80,14 @@
     "tlsVerified": false,
     "hostingProviderSelected": false,
     "runtimeCompatibilityVerified": true,
-    "disposition": "STATIC_EXPORT_CANDIDATE_BUILD_UNDER_CI; RENDER_ACCOUNT_NOT_CONNECTED; NO_SERVICE_OR_COST_CREATED",
+    "disposition": "RENDER_STATIC_SELECTED; STATIC_EXPORT_CI_PENDING; RENDER_ACCOUNT_NOT_CONNECTED; NO_SERVICE_OR_COST_CREATED",
     "providerCandidate": "RENDER_STATIC",
-    "primaryRegion": "sin",
-    "appSlug": "atelier-aurelia-house-of-light",
+    "primaryRegion": null,
+    "appSlug": null,
     "appCreated": false,
     "paymentMethodAuthorized": false,
     "publicHttpsUrlVerified": false,
-    "pricingReview": {
-      "indicativeComputeUsdPerMonth": 8.5,
-      "memoryMb": 1024,
-      "sharedCpus": 1,
-      "region": "sin",
-      "indiaEgressUsdPerGb": 0.12,
-      "exactEstimateVerifiedInCalculator": false,
-      "ownerCostApproval": false,
-      "basis": "2026-12-17 Fly.io pricing; Singapore region multiplier applied to shared-cpu-1x 256MB base plus additional RAM; see demo readiness document."
-    },
+    "pricingReview": null,
     "providerPlan": "HOBBY_FREE_STATIC",
     "renderServiceName": "atelier-aurelia-client-demo",
     "renderAccountConnected": false,
@@ -106,12 +97,17 @@
       "includedOutboundBandwidthGbPerMonth": 5,
       "overageUsdPerGb": 0.15,
       "computeCharge": false,
-      "taxesOrOtherUsageMayApply": true,
+      "buildPipelineMinutesMetered": true,
       "accountConnected": false,
       "serviceCreated": false,
       "paymentMethodAdded": false,
       "evidence": "docs/demo-distribution-readiness.md",
-      "verifiedAt": "2026-12-17"
+      "verifiedAt": "2026-12-17",
+      "references": [
+        "https://render.com/pricing",
+        "https://render.com/docs/static-sites",
+        "https://render.com/docs/outbound-bandwidth"
+      ]
     }
   },
   "releaseDecision": "DEMO_HOLD_PENDING_STATIC_EXPORT_CI_RENDER_ACCOUNT_CONNECTION_PUBLIC_HTTPS_LIVE_QA_AND_SOURCE_REPOSITORY_VISIBILITY_DECISION",
@@ -123,7 +119,7 @@
     "previousRetailerAssessment": "RETAINED_AS_HISTORICAL_PRODUCTION_READINESS_REFERENCE"
   },
   "demoDistribution": {
-    "status": "HOLD_PENDING_RENDER_STATIC_DEPLOYMENT_ACCOUNT_LIVE_QA_AND_SOURCE_REPOSITORY_VISIBILITY_DECISION",
+    "status": "HOLD_PENDING_STATIC_EXPORT_CI_RENDER_ACCOUNT_LIVE_QA_AND_SOURCE_REPOSITORY_VISIBILITY_DECISION",
     "conceptDisclosureInSource": true,
     "deployedDisclosureVerified": false,
     "agencyCredit": "AESTHENIXtech",
@@ -142,7 +138,10 @@
     "hostingProviderCandidate": "RENDER_STATIC",
     "renderBlueprint": "render.yaml",
     "renderAccountConnected": false,
-    "renderServiceCreated": false
+    "renderServiceCreated": false,
+    "staticExportCiPassed": false,
+    "staticExportBranch": "feat/static-demo-export",
+    "staticExportWorkflow": "GitHub Actions run #95"
   },
   "productionRetailerLaunchDecision": "NO_GO_NOT_AUTHORIZED_SEPARATE_SCOPE",
   "sourceRepository": {
