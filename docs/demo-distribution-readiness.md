@@ -78,7 +78,7 @@ Do not create a Fly app, add a payment method, deploy infrastructure or incur ho
 - Working branch: feat/phase-4c-private-selection.
 - Current application path: standard Next.js 16.4.6 with a Node 22 standalone container build.
 - Latest CI before this scope change: [run 50118150943](https://github.com/ASHISHDAITH/atelier-aurelia/actions/runs/50118150943), passed on commit 7a000da1f3dfdcbeb8cf16558c9a137a2b9c318c.
-- Latest post-change application verification: [run 50120225590](https://github.com/ASHISHDAITH/atelier-aurelia/actions/runs/50120225590), **passed** on application commit da55695d35d18cd911941c59217229cc51a43515. It includes lint, TypeScript, unit tests, production Next.js build, whitespace, catalogue and Met archive integrity, HTTP/security/robots smoke checks, Docker build/runtime and Fly TOML validation. The subsequent branch commits changed only the demo decision JSON and did not alter application source.
+- Latest post-change application verification: [run 50120225590](https://github.com/ASHISHDAITH/atelier-aurelia/actions/runs/50120225590), **passed** on application commit da55695d35d18cd911941c59217229cc51a43515. It includes lint, TypeScript, unit tests, production Next.js build, whitespace, catalogue and Met archive integrity, HTTP/security/robots smoke checks, Docker build/runtime and Fly TOML validation. Subsequent branch commits updated documentation and the demo decision JSON only; no application source changed after the verified application commit.
 - Container build and local container runtime checks passed in CI. This does not prove a public deployment.
 - verifiedProducts = []; no product route is publishable.
 - robotsDisallowAll = true while the release/indexing gates are closed.
