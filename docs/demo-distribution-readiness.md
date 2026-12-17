@@ -38,7 +38,7 @@ The concept label appears in the shared site announcement and the fuller disclos
 | Media rights | The 33 approved assets were reviewed against current Pexels commercial-use terms, CC0 1.0 and The Met Open Access CC0 policy. The source terms permit the described public client-demo / agency-portfolio use, subject to the non-endorsement, no-product-claims and other non-copyright-rights limits in [the media rights review](demo-portfolio-media-rights-review.md). Keep every UNKNOWN, HOLD and REJECT asset excluded. | **PASS — APPROVED ASSETS ONLY; RESTRICTIONS DOCUMENTED** |
 | Visual completeness | The 80 full-taxonomy image coverage findings are not a requirement to create 15 images for every category in a curated concept demo. Review the exact routes used in the pitch. Hide, remove from navigation or complete any route that looks unfinished; never fill gaps with unapproved assets. | **CONDITIONALLY ACCEPTABLE — ROUTE QA REQUIRED** |
 | Agency identity and contact | The footer credits AESTHENIXtech. No verified public agency contact URL, email or phone has been supplied in this repository review, so no invented contact link or non-functional contact form is added. Include a verified AESTHENIXtech contact channel in the message that accompanies the demo. Add an on-site CTA only after its destination is confirmed. | **CREDIT PRESENT; WEBSITE CTA PENDING VERIFIED DESTINATION** |
-| Hosting and HTTPS | The project now has a Render Static Blueprint and a Next.js static-export build path. Render states static sites are free to deploy and include CDN delivery and managed TLS; workspace usage still counts against monthly outbound-bandwidth and build-pipeline allowances. The build is being validated in CI. No Render account, service, public URL, DNS or live TLS endpoint has been connected or verified. | **HOLD — STATIC BUILD CI AND ACCOUNT DEPLOYMENT REQUIRED** |
+| Hosting and HTTPS | Static export and media pruning passed [CI run #93](https://github.com/ASHISHDAITH/atelier-aurelia/actions/runs/50129318112): 78 routes generated, 111 unapproved/unused files removed, exactly 33 approved rendered image files retained, two local fonts validated and 75 HTML files scanned. A Render Blueprint syntax/invariant check has also been added to CI; its newest run is pending. No Render account, service, public URL, DNS or live TLS endpoint has been connected or verified. | **STATIC EXPORT PASS; HOSTING ACCOUNT AND LIVE DEPLOYMENT PENDING** |
 | Search visibility | Keep robots access and indexing disabled for the demo. Do not submit a sitemap or enable search indexing. The site is being distributed directly to prospects, not launched as a public retailer. | **KEEP DISABLED** |
 | Master asset safety | The 98 source photographs remain at C:\jwellery\photo and must not be moved or edited. The 871-file checksum check was performed on the source machine only; it is not an independent backup. | **PRESERVE; BACKUP IS A SEPARATE ASSET-PROTECTION TASK** |
 
@@ -87,17 +87,16 @@ Before sending the URL:
 
 ## 6. Current verified technical baseline
 
-- Working branch: feat/phase-4c-private-selection.
-- Current application paths: standard Next.js 16.4.6 with Node 22 standalone container validation, plus a separate static export path targeting Render's `./out` directory.
-- Latest CI before this scope change: [run 50118150943](https://github.com/ASHISHDAITH/atelier-aurelia/actions/runs/50118150943), passed on commit 7a000da1f3dfdcbeb8cf16558c9a137a2b9c318c.
-- Latest post-change application verification: [run 50120225590](https://github.com/ASHISHDAITH/atelier-aurelia/actions/runs/50120225590), **passed** on application commit da55695d35d18cd911941c59217229cc51a43515. It includes lint, TypeScript, unit tests, production Next.js build, whitespace, catalogue and Met archive integrity, HTTP/security/robots smoke checks, Docker build/runtime and Fly TOML validation. Subsequent branch commits updated documentation and the demo decision JSON only; no application source changed after the verified application commit.
-- Container build and local container runtime checks passed in CI. This does not prove a public deployment.
-- verifiedProducts = []; no product route is publishable.
-- robotsDisallowAll = true while the release/indexing gates are closed.
-- 48 local public media references passed integrity checks in the Phase 31 evidence; 33 approved assets have a documented client-demo/portfolio licence-scope review in [demo-portfolio-media-rights-review.md](demo-portfolio-media-rights-review.md).
-- 80 full-taxonomy media coverage findings remain. They are not a demo-wide image quota, but visible route quality must pass a focused review.
+- Review branch: `feat/static-demo-export`; base feature branch: `feat/phase-4c-private-selection`; pull request [#4](https://github.com/ASHISHDAITH/atelier-aurelia/pull/4) remains a draft. The branch does not target or modify `main`.
+- Application: standard Next.js 16.4.6, with the Node 22 standalone container path preserved and a Render static export path targeting `./out`.
+- Previous application baseline: [CI run 50120225590](https://github.com/ASHISHDAITH/atelier-aurelia/actions/runs/50120225590), **passed** for lint, TypeScript, unit tests, production build, whitespace, catalogue and Met archive checks, HTTP/security/robots smoke tests, Docker build/runtime and Fly TOML validation.
+- Static export/media allowlist: [CI run #93](https://github.com/ASHISHDAITH/atelier-aurelia/actions/runs/50129318112), **passed**. Next.js generated 78 routes; the pruning tool removed 111 unapproved or unused files; exactly 33 approved rendered image derivatives remained in `out/media`; exactly two local fonts remained under `out/_next/static/media`; all 75 generated HTML files were scanned and 35 media/font references validated.
+- Render Blueprint: `render.yaml` defines a free static site, CDN-served `./out` output, HTTPS/TLS, security headers, noindex headers and the legacy gifting redirect. A Ruby/YAML syntax and invariant check has been added to CI; the run for that addition is pending.
+- Product and indexing safety: `verifiedProducts = []`; no product route is publishable. Keep robots and noindex restrictions active.
+- Rights: 48 local public media references passed Phase 31 integrity checks; 33 approved assets have a documented client-demo/portfolio licence-scope review in [demo-portfolio-media-rights-review.md](demo-portfolio-media-rights-review.md). The static output contains only the 33 approved rendered image derivatives.
+- 80 full-taxonomy media coverage findings remain. They are not a demo-wide image quota, but the routes included in the prospect presentation still need live visual review.
 - 98 master photographs remain untouched.
-- No Render service or public demo URL is currently verified. The Render Static Blueprint is prepared; service creation and live URL checks are owner-side.
+- No Render account is connected, no static site service has been created, and no public demo URL/TLS endpoint is verified. No hosting charge has been initiated.
 
 ## 7. Separate production retailer status
 
