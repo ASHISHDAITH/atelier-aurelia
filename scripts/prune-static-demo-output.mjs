@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readdir, readFile, rm, stat } from "node:fs/promises";
+import { readdir, readFile, rm, rmdir, stat } from "node:fs/promises";
 import path from "node:path";
 
 const root = process.cwd();
@@ -51,7 +51,7 @@ async function removeEmptyDirectories(directory) {
     if (entry.isDirectory()) {
       const child = path.join(directory, entry.name);
       await removeEmptyDirectories(child);
-      if ((await readdir(child)).length === 0) await rm(child, { recursive: false });
+      if ((await readdir(child)).length === 0) await rmdir(child);
     }
   }
 }
