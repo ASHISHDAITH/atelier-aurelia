@@ -1,0 +1,46 @@
+services:
+  - type: web
+    runtime: static
+    name: atelier-aurelia-client-demo
+    buildCommand: npm ci --ignore-scripts && ATELIER_STATIC_EXPORT=true ATELIER_CANONICAL_ORIGIN=https://atelier-aurelia-client-demo.onrender.com ATELIER_ALLOW_SEARCH_INDEXING=false npm run build
+    staticPublishPath: ./out
+    previews:
+      generation: automatic
+    routes:
+      - type: redirect
+        source: /collections/gifting
+        destination: /collections/gifts
+    headers:
+      - path: /*
+        name: Content-Security-Policy
+        value: "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self'; connect-src 'self'"
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
+      - path: /*
+        name: Permissions-Policy
+        value: "camera=(), microphone=(), geolocation=(), payment=()"
+      - path: /*
+        name: Cross-Origin-Opener-Policy
+        value: same-origin
+      - path: /*
+        name: Cross-Origin-Resource-Policy
+        value: same-origin
+      - path: /*
+        name: Strict-Transport-Security
+        value: "max-age=31536000"
+      - path: /*
+        name: X-Robots-Tag
+        value: "noindex, nofollow, noarchive"
+      - path: /_next/static/*
+        name: Cache-Control
+        value: "public, max-age=31536000, immutable"
+      - path: /media/*
+        name: Cache-Control
+        value: "public, max-age=604800"
