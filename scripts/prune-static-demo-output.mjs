@@ -5,6 +5,7 @@ import path from "node:path";
 const root = process.cwd();
 const outputRoot = path.join(root, "out");
 const mediaRoot = path.join(outputRoot, "media");
+const staticGiftingAliasPath = path.join(outputRoot, "collections", "gifting");
 const registerPath = path.join(root, "docs/phase30/media-asset-disposition-register.csv");
 
 function parseCsv(source) {
@@ -57,6 +58,9 @@ async function removeEmptyDirectories(directory) {
 
 const outputStat = await stat(outputRoot).catch(() => null);
 assert.ok(outputStat?.isDirectory(), "Next.js static export output directory must exist");
+
+// Render will not redirect a URL when a matching file exists, so omit the generated alias page.
+await rm(staticGiftingAliasPath, { recursive: true, force: true });
 
 const rows = parseCsv(await readFile(registerPath, "utf8"));
 const headers = rows[0];
