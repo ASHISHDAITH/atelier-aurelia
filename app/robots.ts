@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 import { evaluateIndexingGate } from "@/lib/indexing-policy";
 
 /**
- * Keep pre-release staging and prelaunch builds non-indexable until canonical domain,
- * HTTPS, media rights clearance, and Phase 28 commercial launch gates pass.
+ * Keep the client-facing concept demo closed to crawling and indexing.
+ * Any future SEO/indexing release requires a separate, explicit owner approval.
  */
 export default function robots(): MetadataRoute.Robots {
   const gate = evaluateIndexingGate();
