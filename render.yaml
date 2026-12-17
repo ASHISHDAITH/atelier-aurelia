@@ -2,7 +2,7 @@ services:
   - type: web
     runtime: static
     name: atelier-aurelia-client-demo
-    buildCommand: npm ci --ignore-scripts && ATELIER_STATIC_EXPORT=true ATELIER_CANONICAL_ORIGIN=https://atelier-aurelia-client-demo.onrender.com ATELIER_ALLOW_SEARCH_INDEXING=false npm run build
+    buildCommand: npm ci --ignore-scripts && ATELIER_STATIC_EXPORT=true ATELIER_CANONICAL_ORIGIN=https://atelier-aurelia-client-demo.onrender.com ATELIER_ALLOW_SEARCH_INDEXING=false npm run build && node scripts/prune-static-demo-output.mjs
     staticPublishPath: ./out
     previews:
       generation: automatic
