@@ -87,19 +87,32 @@ Do not count GitHub, `C:\jwellery\recovery`, or the temporary staging folder as 
 
 The repository has no linked Vercel project. The connected Vercel team is on Hobby, and Vercel restricts Hobby use to personal/non-commercial projects. Do not deploy this commercial site to that plan. A paid Vercel plan is a separate owner cost decision.
 
-Cloudflare Workers is a candidate, not a verified deployment target. Cloudflare recommends vinext for new Next.js-on-Workers applications. Its current guidance lists App Router, server components, route handlers and `proxy.ts` support, but vinext remains in beta and its Partial Prerendering (PPR) support is still in progress. This project uses Next.js 16, Cache Components/partial prefetching and `proxy.ts`. The alternative OpenNext adapter supports many Next.js features but does not yet support Node.js in Middleware. Neither adapter should be treated as a drop-in production deployment without a compatibility run and full application test.
+Cloudflare Workers remains a candidate, not an approved production target. A pinned compatibility scan was executed in GitHub Actions against this exact feature-branch source:
+
+- Command: `npx --yes vinext@1.4.9 check`
+- Workflow run: [50109323120](https://github.com/ASHISHDAITH/atelier-aurelia/actions/runs/50109323120)
+- Result: **91% compatible** (`14 supported`, `3 partial`, `0 hard issues` reported by the scanner).
+- App Router, all scanned imports (`next/image`, `next/link`, `next/navigation`, `next/font/local`, `next/server`), Tailwind library detection and the Next.js 16 `proxy.ts` file were recognised as supported.
+
+The scan reports three partial areas that match this project's configuration:
+
+1. **`cacheComponents`: experimental support; behaviour is incomplete.** This is material because `next.config.ts` enables `cacheComponents: true` and `partialPrefetching: true`. The scan does not certify Next.js cache invalidation, cache tags, streaming/resume behaviour or partial-prefetch parity. Do not enable production traffic on vinext until route-level cache and navigation tests prove the required behaviour.
+2. **Turbopack loader rules are ignored.** This project configures `@tailwindcss/turbopack` under `turbopack.rules`. A vinext/Vite test must replace that build integration with a supported Tailwind Vite plugin/configuration and compare compiled CSS, responsive layouts and the full page set against the current Next.js build. Do not remove Tailwind processing as a shortcut.
+3. **Image resizing is partial.** The scan says local image optimisation requires a configured vinext image optimizer; otherwise images are served as-is. The current site relies heavily on local `next/image` assets, so this needs an approved Cloudflare image optimisation strategy and network/transfer testing before acceptance.
+
+The scan is a static compatibility report, not a Worker deployment or runtime test. It does not prove that Cache Components, partial prefetching, image delivery, CSP, security headers, route guards, or server rendering behave correctly under real Worker requests. The Next.js production build and security smoke test passed separately in the same CI run.
+
+**Decision:** do not run `vinext init` or deploy to Cloudflare yet. First create an isolated test copy, preserve the existing Next.js scripts/lockfile, implement the Tailwind Vite and image optimiser paths only in that copy, then test the exact routes, cache behaviour, image output and response headers. The current production source remains on Next.js 16.4.6.
 
 Required before selecting Cloudflare:
 
-1. From `C:\jwellery\atelier-aurelia`, run `npx vinext check` in Windows PowerShell 5.1 against the exact committed project and lockfile. Save the complete output and review every unsupported or partially supported feature. This check has not yet been run on this project.
-2. Run the check in an isolated release worktree. Review `proxy.ts`, Cache Components/PPR, image handling, caching, static generation, route handlers and route guards. Do not delete or weaken collection/product allowlists, CSP or security headers to make the probe pass.
-3. Only after the compatibility result is acceptable, use `npx vinext init` to create the non-destructive test configuration. Keep the existing Next.js scripts and lockfile behaviour available until the vinext build and browser checks are accepted.
-4. For Next.js 16+, Cloudflare's automatic `cf init` path selects vinext, while `wrangler setup` / `wrangler deploy` select OpenNext. Do not run either blindly: choose the adapter deliberately and check the Node.js-in-Middleware limitation before accepting an OpenNext build.
-5. Add the selected adapter's production build to CI and pass the full route, security-header, 404, robots/sitemap and visual QA suite on the target runtime.
-6. Confirm the actual Cloudflare account, Worker name, canonical domain, DNS access, TLS, required bindings and secret storage. Deploy a protected preview first. Test real enquiry delivery only after the recipient and policy gates are closed.
+1. Keep the pinned scan in CI and review any change in its result on dependency updates.
+2. In an isolated worktree only, prototype the supported Tailwind Vite integration and Cloudflare-compatible image optimiser. Preserve the source `next.config.ts`, `proxy.ts`, CSP, collection/product allowlists and existing Next.js build.
+3. Test Cache Components, `partialPrefetching`, server rendering, static routes, dynamic route handling, not-found responses, image widths/quality/focal positions, reduced-motion behaviour and every public route selected for v1.
+4. Compare generated HTML, CSS and representative image payload sizes with the existing Next.js production build. Record before/after visual evidence and network results.
+5. Only if the above passes, continue with a non-destructive `npx vinext init` prototype, then create a protected preview using the owner-controlled Cloudflare account.
+6. Confirm the canonical domain, DNS access, TLS, required bindings and secret storage. Test real enquiry delivery only after the recipient and policy gates are closed.
 7. Keep indexing disabled until a dated release approval is recorded and every applicable public gate passes.
-
-Cost note: the current Workers Free allowance includes 100,000 requests per day with a 10 ms CPU limit per invocation. The Workers Paid plan starts at USD 5 per month. This is a plan limit, not a performance estimate for Atelier Aurelia, so confirm the selected adapter's actual CPU usage before relying on Free for production.
 
 Do not commit API keys, SMTP credentials, provider tokens, DNS tokens or `.env` files.
 
