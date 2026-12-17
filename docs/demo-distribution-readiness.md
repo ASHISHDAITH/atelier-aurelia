@@ -102,3 +102,8 @@ See [the commercial retailer launch assessment](enquiry-led-editorial-launch-rea
 **Do not distribute a public demo URL until a stable HTTPS deployment has passed the route, disclosure and security checks above.** The reviewed 33 approved images can be used for the described client demo subject to the restrictions in the rights review. AESTHENIXtech may share private screenshots or a recorded walkthrough using only media whose usage is cleared for that purpose.
 
 No production retailer launch, order-taking, customer enquiry collection or search-indexed publication is authorized by this document.
+
+
+### Static-host experiment
+
+A separate branch, `feat/static-demo-export`, is testing a Next.js static export for Render Static Sites. This is an alternative to the always-on Fly container and is intended to keep the demo at zero compute cost. The experiment moves query-string handling into client components, uses build-time route allowlists, and moves the former Proxy checks, gifting redirect and response headers into the Render Blueprint. It must pass the same lint/typecheck/test/build/security route checks before it is selected. It is not a public deployment, and no Render account or service has been created.
