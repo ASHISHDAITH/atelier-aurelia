@@ -79,9 +79,9 @@
     "canonicalDomainVerified": false,
     "tlsVerified": false,
     "hostingProviderSelected": false,
-    "runtimeCompatibilityVerified": false,
-    "disposition": "PUBLIC_DEMO_DEPLOYMENT_NOT_YET_VERIFIED",
-    "providerCandidate": "FLY_IO",
+    "runtimeCompatibilityVerified": true,
+    "disposition": "STATIC_EXPORT_CANDIDATE_BUILD_UNDER_CI; RENDER_ACCOUNT_NOT_CONNECTED; NO_SERVICE_OR_COST_CREATED",
+    "providerCandidate": "RENDER_STATIC",
     "primaryRegion": "sin",
     "appSlug": "atelier-aurelia-house-of-light",
     "appCreated": false,
@@ -96,9 +96,25 @@
       "exactEstimateVerifiedInCalculator": false,
       "ownerCostApproval": false,
       "basis": "2026-12-17 Fly.io pricing; Singapore region multiplier applied to shared-cpu-1x 256MB base plus additional RAM; see demo readiness document."
+    },
+    "providerPlan": "HOBBY_FREE_STATIC",
+    "renderServiceName": "atelier-aurelia-client-demo",
+    "renderAccountConnected": false,
+    "renderServiceCreated": false,
+    "costModel": {
+      "monthlyBaseUsd": 0,
+      "includedOutboundBandwidthGbPerMonth": 5,
+      "overageUsdPerGb": 0.15,
+      "computeCharge": false,
+      "taxesOrOtherUsageMayApply": true,
+      "accountConnected": false,
+      "serviceCreated": false,
+      "paymentMethodAdded": false,
+      "evidence": "docs/demo-distribution-readiness.md",
+      "verifiedAt": "2026-12-17"
     }
   },
-  "releaseDecision": "DEMO_HOLD_PENDING_HOST_ACCOUNT_COST_APPROVAL_PUBLIC_HTTPS_AND_LIVE_QA",
+  "releaseDecision": "DEMO_HOLD_PENDING_STATIC_EXPORT_CI_RENDER_ACCOUNT_CONNECTION_PUBLIC_HTTPS_LIVE_QA_AND_SOURCE_REPOSITORY_VISIBILITY_DECISION",
   "projectPurpose": "CLIENT_FACING_JEWELLERY_WEBSITE_CONCEPT_DEMO",
   "ownerClarification": {
     "recordedAt": "2026-12-17",
@@ -107,7 +123,7 @@
     "previousRetailerAssessment": "RETAINED_AS_HISTORICAL_PRODUCTION_READINESS_REFERENCE"
   },
   "demoDistribution": {
-    "status": "HOLD_PENDING_PUBLIC_HTTPS_HOSTING_CONTACT_DESTINATION_AND_LIVE_ROUTE_QA",
+    "status": "HOLD_PENDING_RENDER_STATIC_DEPLOYMENT_ACCOUNT_LIVE_QA_AND_SOURCE_REPOSITORY_VISIBILITY_DECISION",
     "conceptDisclosureInSource": true,
     "deployedDisclosureVerified": false,
     "agencyCredit": "AESTHENIXtech",
@@ -122,7 +138,24 @@
     "checkoutEnabled": false,
     "paymentCollectionEnabled": false,
     "analyticsEnabled": false,
-    "mediaRightsReviewRecord": "docs/demo-portfolio-media-rights-review.md"
+    "mediaRightsReviewRecord": "docs/demo-portfolio-media-rights-review.md",
+    "hostingProviderCandidate": "RENDER_STATIC",
+    "renderBlueprint": "render.yaml",
+    "renderAccountConnected": false,
+    "renderServiceCreated": false
   },
-  "productionRetailerLaunchDecision": "NO_GO_NOT_AUTHORIZED_SEPARATE_SCOPE"
+  "productionRetailerLaunchDecision": "NO_GO_NOT_AUTHORIZED_SEPARATE_SCOPE",
+  "sourceRepository": {
+    "visibility": "PUBLIC",
+    "publicMediaFileCount": 144,
+    "publicMediaApproximateSizeMiB": 143.44,
+    "approvedRecordsMappedToPublicMedia": 66,
+    "holdUnknownRejectOrUnregisteredFiles": 78,
+    "staticExportPruningBranch": "feat/static-demo-export",
+    "staticExportBuildPassed": false,
+    "sourceMediaRemovalOrHistoryRewriteAuthorized": false,
+    "visibilityChangeAuthorized": false,
+    "ownerDecisionRequired": true,
+    "evidence": "docs/demo-distribution-readiness.md"
+  }
 }
