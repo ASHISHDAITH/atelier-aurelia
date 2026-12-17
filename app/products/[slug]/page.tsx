@@ -12,10 +12,10 @@ import { findPublishedProduct, formatVerifiedPrice, getApprovedProductImages, ge
 import { getCanonicalOrigin } from "@/lib/env-contract";
 import { publishedProductSlugs } from "@/lib/security-config";
 
+export const dynamicParams = false;
+
 export function generateStaticParams() {
-  const verifiedSlugs = verifiedProducts.filter((product) => product.status === "active").map(({ slug }) => ({ slug }));
-  // Cache Components requires one build-time param; this reserved path resolves to notFound().
-  return verifiedSlugs.length ? verifiedSlugs : [{ slug: "__no_verified_products__" }];
+  return verifiedProducts.filter((product) => product.status === "active").map(({ slug }) => ({ slug }));
 }
 
 type ProductPageProps = { params: Promise<{ slug: string }> };
