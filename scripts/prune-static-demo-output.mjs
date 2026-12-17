@@ -83,19 +83,22 @@ assert.equal(approved.size, 33, "Expected exactly 33 APPROVED and rendered media
 const existingMediaFiles = await collectFiles(mediaRoot).catch(() => []);
 assert.ok(existingMediaFiles.length > 0, "Static export should contain the source media directory before pruning");
 
-// Next.js emits these two locally licensed interface fonts into /media alongside public assets.
-// Preserve only the exact font families imported by app/layout.tsx; all other media still uses the CSV allowlist.
-const generatedFonts = new Set(existingMediaFiles
-  .map((file) => path.relative(outputRoot, file).split(path.sep).join("/"))
-  .filter((relative) =>
-    (relative.startsWith("media/cormorant_garamond_latin_variable-") ||
-      relative.startsWith("media/manrope_latin_variable-")) &&
-    relative.endsWith(".woff2")
-  ));
-assert.equal(generatedFonts.size, 2, "Expected exactly the Cormorant Garamond and Manrope local font assets");
+// Next.js emits the two locally bundled interface fonts under /_next/static/media.
+// Track their public URL suffix for HTML checks while leaving them in Next's own static asset directory.
+const nextStaticMediaRoot = path.join(outputRoot, "_next", "static", "media");
+const nextStaticMediaFiles = await collectFiles(nextStaticMediaRoot).catch(() => []);
+const generatedFonts = new Set(
+  nextStaticMediaFiles
+    .filter((file) => {
+      const name = path.basename(file);
+      return (name.startsWith("cormorant_garamond_latin_variable-") ||
+        name.startsWith("manrope_latin_variable-")) && name.endsWith(".woff2");
+    })
+    .map((file) => "media/" + path.basename(file))
+);
+assert.equal(generatedFonts.size, 2, "Expected exactly the Cormorant Garamond and Manrope local font assets under _next/static/media");
 assert.ok([...generatedFonts].some((file) => file.startsWith("media/cormorant_garamond_latin_variable-")), "Cormorant Garamond font asset is missing");
 assert.ok([...generatedFonts].some((file) => file.startsWith("media/manrope_latin_variable-")), "Manrope font asset is missing");
-
 for (const relativeAllowedPath of approved) {
   const requiredFile = path.join(outputRoot, relativeAllowedPath);
   const requiredStat = await stat(requiredFile).catch(() => null);
@@ -135,7 +138,12 @@ for (const file of htmlFiles) {
 }
 for (const referenced of referencedMedia) {
   assert.ok(approved.has(referenced) || generatedFonts.has(referenced), "Rendered HTML references media outside APPROVED public allowlist or the two bundled local fonts: " + referenced);
-  assert.ok(remainingSet.has(referenced), "Rendered HTML references media absent from static export: " + referenced);
+  if (approved.has(referenced)) {
+    assert.ok(remainingSet.has(referenced), "Rendered HTML references an approved image absent from static export: " + referenced);
+  } else {
+    const fontName = referenced.replace(/^media\//, "");
+    assert.ok(nextStaticMediaFiles.some((file) => path.basename(file) === fontName), "Rendered HTML references a local font absent from _next/static/media: " + referenced);
+  }
 }
 
 assert.ok(!remainingMediaFiles.some((file) => /\/originals\//.test(file)), "Original source media must never be included in public static export");
@@ -146,7 +154,8 @@ console.log(JSON.stringify({
   approvedRenderedMedia: approved.size,
   bundledLocalFonts: generatedFonts.size,
   removedUnapprovedOrUnusedFiles: removed,
-  remainingMediaAndFontFiles: remainingMediaFiles.length,
+  remainingPublicImageFiles: remainingMediaFiles.length,
+  localFontsValidated: generatedFonts.size,
   htmlFilesChecked: htmlFiles.length,
   mediaReferencesChecked: referencedMedia.size
 }, null, 2));
