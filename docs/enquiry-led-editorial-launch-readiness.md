@@ -87,16 +87,19 @@ Do not count GitHub, `C:\\jwellery\\recovery`, or the temporary staging folder a
 
 The repository has no linked Vercel project. The connected Vercel team is on Hobby, and Vercel restricts Hobby use to personal/non-commercial projects. Do not deploy this commercial site to that plan. A paid Vercel plan is a separate owner cost decision.
 
-Cloudflare Workers is a candidate, not a verified deployment target. Cloudflare currently recommends vinext for new Next.js-on-Workers applications, but vinext is in beta and its PPR support is still in progress. This project uses Next.js 16, Cache Components/partial prefetching and `proxy.ts`. The OpenNext adapter supports many Next.js features but does not yet support Node.js in Middleware. Neither adapter should be treated as a drop-in production deployment without a compatibility run and full application test.
+Cloudflare Workers is a candidate, not a verified deployment target. Cloudflare recommends vinext for new Next.js-on-Workers applications. Its current guidance lists App Router, server components, route handlers and `proxy.ts` support, but vinext remains in beta and its Partial Prerendering (PPR) support is still in progress. This project uses Next.js 16, Cache Components/partial prefetching and `proxy.ts`. The alternative OpenNext adapter supports many Next.js features but does not yet support Node.js in Middleware. Neither adapter should be treated as a drop-in production deployment without a compatibility run and full application test.
 
 Required before selecting Cloudflare:
 
-1. Run the current Cloudflare compatibility check against this exact repository and dependency lockfile.
-2. Resolve any incompatibility involving `proxy.ts`, Cache Components/PPR, image handling, caching and route generation without weakening collection/product guards or CSP.
-3. Add a reproducible deployment build to CI and pass the full route, security-header, 404, robots/sitemap and visual QA suite on the target runtime.
-4. Confirm the actual Cloudflare account, Worker name, canonical domain, DNS access, TLS, required bindings and secret storage.
-5. Deploy a protected preview first. Test real enquiry delivery only after the recipient and policy gates are closed.
-6. Keep indexing disabled until a dated release approval is recorded and every applicable public gate passes.
+1. From `C:\\jwellery\\atelier-aurelia`, run `npx vinext check` in Windows PowerShell 5.1 against the exact committed project and lockfile. Save the complete output and review every unsupported or partially supported feature. This check has not yet been run on this project.
+2. Run the check in an isolated release worktree. Review `proxy.ts`, Cache Components/PPR, image handling, caching, static generation, route handlers and route guards. Do not delete or weaken collection/product allowlists, CSP or security headers to make the probe pass.
+3. Only after the compatibility result is acceptable, use `npx vinext init` to create the non-destructive test configuration. Keep the existing Next.js scripts and lockfile behaviour available until the vinext build and browser checks are accepted.
+4. For Next.js 16+, Cloudflare's automatic `cf init` path selects vinext, while `wrangler setup` / `wrangler deploy` select OpenNext. Do not run either blindly: choose the adapter deliberately and check the Node.js-in-Middleware limitation before accepting an OpenNext build.
+5. Add the selected adapter's production build to CI and pass the full route, security-header, 404, robots/sitemap and visual QA suite on the target runtime.
+6. Confirm the actual Cloudflare account, Worker name, canonical domain, DNS access, TLS, required bindings and secret storage. Deploy a protected preview first. Test real enquiry delivery only after the recipient and policy gates are closed.
+7. Keep indexing disabled until a dated release approval is recorded and every applicable public gate passes.
+
+Cost note: the current Workers Free allowance includes 100,000 requests per day with a 10 ms CPU limit per invocation. The Workers Paid plan starts at USD 5 per month. This is a plan limit, not a performance estimate for Atelier Aurelia, so confirm the selected adapter's actual CPU usage before relying on Free for production.
 
 Do not commit API keys, SMTP credentials, provider tokens, DNS tokens or `.env` files.
 
