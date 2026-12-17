@@ -148,7 +148,9 @@
     "staticExportWorkflowRun": 50129926848,
     "staticExportVerifiedAt": "2026-12-17",
     "renderBlueprintValidation": "PASS",
-    "renderBlueprintValidationWorkflowRun": 50129926848
+    "renderBlueprintValidationWorkflowRun": 50130641733,
+    "clientMediaGuardChecksPassed": true,
+    "clientMediaGuardVerificationWorkflowRun": 50130641733
   },
   "productionRetailerLaunchDecision": "NO_GO_NOT_AUTHORIZED_SEPARATE_SCOPE",
   "sourceRepository": {
@@ -173,6 +175,8 @@
       "nextLocalFonts": 2,
       "htmlFilesScanned": 75,
       "referencesValidated": 35
-    }
+    },
+    "staticMediaGuardChecksPassed": true,
+    "staticMediaGuardVerificationWorkflowRun": 50130641733
   }
 }
