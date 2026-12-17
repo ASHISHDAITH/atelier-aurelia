@@ -12,6 +12,8 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { collections, editorialAssets, verifiedProducts } from "@/lib/catalogue";
 import { getFreeEditorialAsset, getFreeEditorialAssetsForCollection } from "@/lib/free-editorial-media";
 
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return collections.map(({ slug }) => ({ slug }));
 }
