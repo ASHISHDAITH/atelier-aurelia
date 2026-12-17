@@ -1,5 +1,19 @@
 # Atelier Aurelia — Project Brain
 
+## Current Project Scope — Client Demo (17 December 2026)
+
+- **Purpose:** Atelier Aurelia is a concept jewellery website and premium showcase created by AESTHENIXtech to pitch website design and engineering to prospective jewellery clients. It is not a live retailer.
+- **Active readiness record:** [docs/demo-distribution-readiness.md](docs/demo-distribution-readiness.md). The old Phase 28–31 NO-GO decision is a historical assessment for an actual commercial retailer launch and must not be used as the client-demo readiness decision.
+- **Media:** 33 approved assets (12 Pexels, 4 Wikimedia CC0, 17 Met Open Access CC0) reviewed for public client-demo/agency-portfolio use. See [docs/demo-portfolio-media-rights-review.md](docs/demo-portfolio-media-rights-review.md). Only APPROVED items may render; all UNKNOWN, HOLD and REJECT assets remain excluded.
+- **Catalogue and transactions:** Keep `verifiedProducts = []`, product publication disabled, checkout/payment/customer enquiry/personal-data collection and analytics disabled. All product, price, availability and policy references remain illustrative.
+- **Disclosure:** The shared header labels the concept demo; the shared footer states that it accepts no orders, payments or customer enquiries; root metadata and robots remain noindex/disallow.
+- **Hosting:** Standard Next.js 16.4.6 / Node 22 container path. Provisional Fly.io config targets Singapore (`sin`), not Mumbai (`bom`), because of Fly's 10 December 2026 region consolidation announcement. Indicative compute is about USD 8.50/month for the current 1 CPU / 1 GB shape before egress/tax; app creation and charges remain unapproved.
+- **Distribution status:** HOLD until a public HTTPS host/URL and live route QA are completed. No Fly app has been created or billed. No Vercel Hobby deployment for this agency-facing use.
+- **Contact CTA:** No verified public AESTHENIXtech contact URL/email has been found. Do not invent one or add a non-functional form; keep the agency credit and provide a real contact channel separately when sending the demo.
+
+---
+
+
 ## Phase 31 — Unified Evidence Intake & Final Commercial Readiness Verification (2026-12-16)
 - **FINAL RELEASE DECISION:** **`NO-GO — COMMERCIAL LAUNCH BLOCKED`** (`0` newly submitted owner files, `0` attached external `CLASS A`/`B` drives, and `0` `.vercel/`/`.env*` config found post-Phase 30).
 - **Single-Command Gate Runner Implemented (`scripts/phase31/run-release-readiness-gate.mjs` + `lib/phase31-readiness.test.mjs`):** Consolidated media intake/coverage/heritage, catalogue intake, Phase 25 storage & staging checksum validation, business intake isolation, and indexing lock into `docs/phase31/phase31-readiness-summary.json`, `docs/phase31/commercial-readiness-matrix.csv`, and `docs/phase31/phase31-completion-report.md`.
