@@ -80,7 +80,7 @@
     "tlsVerified": false,
     "hostingProviderSelected": false,
     "runtimeCompatibilityVerified": true,
-    "disposition": "RENDER_STATIC_SELECTED; STATIC_EXPORT_CI_PENDING; RENDER_ACCOUNT_NOT_CONNECTED; NO_SERVICE_OR_COST_CREATED",
+    "disposition": "STATIC_EXPORT_AND_MEDIA_PRUNING_CI_PASSED; RENDER_BLUEPRINT_CI_PENDING; RENDER_ACCOUNT_NOT_CONNECTED; NO_SERVICE_OR_COST_CREATED",
     "providerCandidate": "RENDER_STATIC",
     "primaryRegion": null,
     "appSlug": null,
@@ -119,7 +119,7 @@
     "previousRetailerAssessment": "RETAINED_AS_HISTORICAL_PRODUCTION_READINESS_REFERENCE"
   },
   "demoDistribution": {
-    "status": "HOLD_PENDING_STATIC_EXPORT_CI_RENDER_ACCOUNT_LIVE_QA_AND_SOURCE_REPOSITORY_VISIBILITY_DECISION",
+    "status": "HOLD_PENDING_RENDER_ACCOUNT_CONNECTION_PUBLIC_HTTPS_LIVE_QA_AND_SOURCE_REPOSITORY_VISIBILITY_DECISION",
     "conceptDisclosureInSource": true,
     "deployedDisclosureVerified": false,
     "agencyCredit": "AESTHENIXtech",
@@ -139,9 +139,12 @@
     "renderBlueprint": "render.yaml",
     "renderAccountConnected": false,
     "renderServiceCreated": false,
-    "staticExportCiPassed": false,
+    "staticExportCiPassed": true,
     "staticExportBranch": "feat/static-demo-export",
-    "staticExportWorkflow": "GitHub Actions run #95"
+    "staticExportWorkflow": "GitHub Actions run #95",
+    "staticExportWorkflowRun": 50129318112,
+    "staticExportVerifiedAt": "2026-12-17",
+    "renderBlueprintValidation": "PENDING_CI"
   },
   "productionRetailerLaunchDecision": "NO_GO_NOT_AUTHORIZED_SEPARATE_SCOPE",
   "sourceRepository": {
@@ -151,10 +154,21 @@
     "approvedRecordsMappedToPublicMedia": 66,
     "holdUnknownRejectOrUnregisteredFiles": 78,
     "staticExportPruningBranch": "feat/static-demo-export",
-    "staticExportBuildPassed": false,
+    "staticExportBuildPassed": true,
     "sourceMediaRemovalOrHistoryRewriteAuthorized": false,
     "visibilityChangeAuthorized": false,
     "ownerDecisionRequired": true,
-    "evidence": "docs/demo-distribution-readiness.md"
+    "evidence": "docs/demo-distribution-readiness.md",
+    "staticExportVerification": {
+      "workflowRun": 50129318112,
+      "commit": "7dd6cd58e0aad3d656dc3957354de580bd21e1b6",
+      "result": "PASS",
+      "generatedRoutes": 78,
+      "approvedRenderedImages": 33,
+      "removedUnapprovedOrUnusedFiles": 111,
+      "nextLocalFonts": 2,
+      "htmlFilesScanned": 75,
+      "referencesValidated": 35
+    }
   }
 }
