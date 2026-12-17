@@ -9,7 +9,7 @@ import { MetHeritageArchive } from "@/components/catalogue/met-heritage-archive"
 import { QueryProductDiscoveryClient } from "@/components/discovery/query-product-discovery-client";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
-import { collections, editorialAssets, verifiedProducts } from "@/lib/catalogue";
+import { collections } from "@/lib/catalogue";
 import { getFreeEditorialAsset, getFreeEditorialAssetsForCollection } from "@/lib/free-editorial-media";
 
 export const dynamicParams = false;
