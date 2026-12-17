@@ -2,7 +2,7 @@
 
 Atelier Aurelia is a **client-facing concept demo** created by **AESTHENIXtech** to pitch premium jewellery website design and engineering to prospective jewellery brands. It is a concept brand, not an operating retailer. Product, pricing, availability and policy references are illustrative; the site does not accept orders, payments or customer enquiries. This repository is a fresh application and does not contain recovered source code from the former project.
 
-Phase 3 adds product discovery architecture, responsive collection navigation, search, filters, product cards and dossier UI, and product detail/gallery templates. Phase 4C adds a private, browser-local selection tray and side-by-side product comparison. `verifiedProducts` remains empty, so no product is publishable and the tray remains empty until records and their media rights are verified. The original masters remain at `C:\jwellery\photo`; do not edit or move them. No shopping, booking, concierge backend, or accounts exist.
+The application includes editorial collection discovery, responsive navigation, search, filters and a browser-local selection interface to demonstrate the intended experience. `verifiedProducts` and the public product allowlist are intentionally empty: no item is a verified product, and no real catalogue is being sold. There is no cart, checkout, payment collection, order processing, customer enquiry endpoint or account system. The original masters remain at `C:\jwellery\photo`; do not edit or move them.
 
 ## Prerequisites
 
