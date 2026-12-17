@@ -7,6 +7,9 @@ const outputRoot = path.join(root, "out");
 const mediaRoot = path.join(outputRoot, "media");
 const staticGiftingAliasPath = path.join(outputRoot, "collections", "gifting");
 const registerPath = path.join(root, "docs/phase30/media-asset-disposition-register.csv");
+const crossFilterSourcePath = path.join(root, "components/discovery/editorial-cross-filter-client.tsx");
+const discoveryPageSourcePath = path.join(root, "app/discover/[dimension]/[slug]/page.tsx");
+const editorialCollectionSourcePath = path.join(root, "components/catalogue/editorial-collection.tsx");
 
 function parseCsv(source) {
   return source.trimEnd().split(/\r?\n/).map((line) => {
@@ -61,6 +64,17 @@ assert.ok(outputStat?.isDirectory(), "Next.js static export output directory mus
 
 // Render will not redirect a URL when a matching file exists, so omit the generated alias page.
 await rm(staticGiftingAliasPath, { recursive: true, force: true });
+
+// Guard browser-driven and static editorial surfaces against rendering non-approved legacy media.
+const crossFilterSource = await readFile(crossFilterSourcePath, "utf8");
+assert.ok(crossFilterSource.includes("import { isClearedEditorialAsset } from \"@/lib/catalogue\";"), "Client cross-filter must import the approved-media predicate");
+assert.ok(crossFilterSource.includes("filterEditorialAssets(filters).filter(isClearedEditorialAsset)"), "Client cross-filter must filter every rendered asset through the approved-media predicate");
+
+const discoveryPageSource = await readFile(discoveryPageSourcePath, "utf8");
+assert.ok(discoveryPageSource.includes("getJourneyAssets(journey).filter(isClearedEditorialAsset)"), "Discovery pages must filter legacy editorial references before rendering");
+
+const editorialCollectionSource = await readFile(editorialCollectionSourcePath, "utf8");
+assert.ok(editorialCollectionSource.includes("editorialAssets.filter((asset) => isClearedEditorialAsset(asset)"), "Editorial collection cards must filter legacy references before rendering");
 
 const rows = parseCsv(await readFile(registerPath, "utf8"));
 const headers = rows[0];
