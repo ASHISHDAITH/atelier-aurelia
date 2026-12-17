@@ -26,13 +26,13 @@ The demo must not imply that Atelier Aurelia is a real business or that it has r
 
 > Atelier Aurelia is a concept jewellery brand created by AESTHENIXtech as a website demonstration. Product, pricing, availability and policy references are illustrative. This demonstration does not accept orders, payments or customer enquiries.
 
-The disclosure has been added to the shared site footer in the current implementation change. Root metadata also identifies the site as a concept showcase. It must remain visible on every public route.
+The concept label appears in the shared site announcement and the fuller disclosure appears in the shared footer. Root metadata also identifies the site as a concept showcase. Keep both visible on every public route.
 
 ## 3. Demo distribution gates
 
 | Gate | Evidence and current state | Decision |
 |---|---|---|
-| Clear concept disclosure | Site-wide footer disclosure and concept metadata are included in this change. Verify them on the deployed URL and representative mobile/desktop routes. | **IMPLEMENTED IN SOURCE; DEPLOYED CHECK PENDING** |
+| Clear concept disclosure | Shared header label, footer disclosure and concept metadata are included in this change. Verify them on the deployed URL and representative mobile/desktop routes. | **IMPLEMENTED IN SOURCE; DEPLOYED CHECK PENDING** |
 | Product and transaction safety | verifiedProducts and published product slugs remain empty. No checkout or payment collection is enabled. Do not add fake commercial claims. | **PASS BY CURRENT SCOPE; RETAIN GUARDS** |
 | Data collection | No retailer enquiry endpoint or customer form is required for this demo. Do not add a form, analytics tracker or personal-data collection without a separately approved purpose and privacy notice. | **PASS BY CURRENT SCOPE; KEEP DATA COLLECTION OFF** |
 | Media rights | The Phase 31 record reports 48 valid local public asset references, 33 rights-register approvals and no public unverified, missing or remote references. However, the register describes many approvals as editorial use. Confirm the exact licence terms permit this public agency portfolio/client-pitch use before sharing the deployed URL. Keep every UNKNOWN, HOLD and REJECT asset excluded. | **HOLD — SCOPE CONFIRMATION REQUIRED** |
