@@ -116,7 +116,20 @@ Required before selecting Cloudflare:
 
 Do not commit API keys, SMTP credentials, provider tokens, DNS tokens or `.env` files.
 
-**Current result:** blocked. No host, production project, canonical origin, DNS or production TLS has been verified.
+### Standard Node.js container path (validated)
+
+Because the vinext probe found partial Cache Components, image and Turbopack support, the production source remains on standard Next.js 16.4.6 and a Node.js container path has been added as the safer deployment option.
+
+- `Dockerfile` builds a multi-stage Node 22 image using Next.js standalone output. It runs the application as a non-root `nextjs` user.
+- `.dockerignore` excludes local credentials, `.cache/`, local tool state and development artifacts from the build context.
+- `next.config.ts` enables standalone output only when `ATELIER_STANDALONE=true`; the existing local Next.js build remains the default.
+- CI verifies the image build, container startup, homepage response and security smoke tests from inside the running container.
+
+**Verification:** [GitHub Actions run 50110653380](https://github.com/ASHISHDAITH/atelier-aurelia/actions/runs/50110653380) completed successfully. The Docker build and container checks passed, including 404s, redirects, escaped search, image allowlists, local media, robots/sitemap gates and enforced response headers.
+
+This validates the container build and local container runtime only. It does not select a hosting provider, upload an image to a registry, configure DNS/TLS, or deploy a public site. A host account, canonical domain, DNS access, TLS, secrets and monitoring still need owner-side configuration.
+
+**Current result:** application container validated; hosting provider, production project, canonical origin, DNS and production TLS remain blocked.
 
 ## 8. Release gate summary
 
