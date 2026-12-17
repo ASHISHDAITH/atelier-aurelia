@@ -27,7 +27,11 @@ const nextConfig: NextConfig = {
   ...(!isStaticDemoExport
     ? {
         async headers() {
-          return [{ source: "/:path*", headers: securityHeaders.map(({ key, value }) => ({ key, value })) }];
+          const shared = securityHeaders.map(({ key, value }) => ({ key, value }));
+          return [
+            { source: "/:path*", headers: shared },
+            { source: "/products/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex" }] },
+          ];
         },
       }
     : {}),
