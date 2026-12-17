@@ -31,6 +31,25 @@ jobs:
       - name: Install lockfile dependencies cleanly
         run: npm ci --ignore-scripts
 
+      - name: Probe Cloudflare vinext compatibility (informational only)
+        id: vinext-compatibility
+        continue-on-error: true
+        run: |
+          set +e
+          npx --yes vinext@1.4.9 check 2>&1 | tee "$RUNNER_TEMP/vinext-check.log"
+          result=${PIPESTATUS[0]}
+          {
+            echo "### Cloudflare vinext compatibility probe"
+            echo "- Command: `npx --yes vinext@1.4.9 check`"
+            echo "- Exit code: $result"
+            echo "- This probe is informational only. It does not replace the Next.js build or authorize a Cloudflare deployment."
+            echo ""
+            echo '~~~text'
+            cat "$RUNNER_TEMP/vinext-check.log"
+            echo '~~~'
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit "$result"
+
       - name: Lint and TypeScript check
         run: |
           npm run lint
