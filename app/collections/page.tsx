@@ -5,7 +5,7 @@ import Link from "next/link";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { EditorialCrossFilterClient } from "@/components/discovery/editorial-cross-filter-client";
-import { collections, isClearedEditorialAsset } from "@/lib/catalogue";
+import { collections } from "@/lib/catalogue";
 import {
   currentEditEditionLabel,
   currentEditJourneys,
