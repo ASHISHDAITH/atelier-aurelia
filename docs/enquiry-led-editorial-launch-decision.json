@@ -33,7 +33,26 @@
     "fullTaxonomyCoverageFindings": 80,
     "coverageDisposition": "DEFERRED_NON_BLOCKING_FOR_CURATED_CONCEPT_DEMO_WHILE_APPROVED_ONLY_MEDIA_GATE_REMAINS_ENFORCED",
     "nonApprovedAssetsMayBePublished": false,
-    "masterPhotoFilesMustRemainUntouched": 98
+    "masterPhotoFilesMustRemainUntouched": 98,
+    "mediaLicenceScopeForAgencyPortfolioUseConfirmed": true,
+    "mediaLicenceScopeReview": {
+      "reviewedAt": "2026-12-17",
+      "result": "PASS_FOR_PUBLIC_CONCEPT_DEMO_AND_CLIENT_PITCH_WITH_SOURCE_RESTRICTIONS",
+      "assetCounts": {
+        "pexelsCommercialUse": 12,
+        "wikimediaCc0": 4,
+        "metOpenAccessCc0": 17,
+        "totalApproved": 33
+      },
+      "evidence": "docs/demo-portfolio-media-rights-review.md",
+      "limitations": [
+        "Do not imply endorsement by depicted people, brands or The Met.",
+        "Do not represent historical Met objects or illustrative images as Atelier Aurelia products or specifications.",
+        "Do not resell or redistribute unaltered Pexels assets as stock.",
+        "Preserve asset-level source records and exclude all UNKNOWN, HOLD and REJECT assets.",
+        "CC0 does not remove unrelated privacy, publicity, patent or trademark rights."
+      ]
+    }
   },
   "enquiryChannel": {
     "pageRoutePresent": false,
@@ -61,9 +80,25 @@
     "tlsVerified": false,
     "hostingProviderSelected": false,
     "runtimeCompatibilityVerified": false,
-    "disposition": "PUBLIC_DEMO_DEPLOYMENT_NOT_YET_VERIFIED"
+    "disposition": "PUBLIC_DEMO_DEPLOYMENT_NOT_YET_VERIFIED",
+    "providerCandidate": "FLY_IO",
+    "primaryRegion": "sin",
+    "appSlug": "atelier-aurelia-house-of-light",
+    "appCreated": false,
+    "paymentMethodAuthorized": false,
+    "publicHttpsUrlVerified": false,
+    "pricingReview": {
+      "indicativeComputeUsdPerMonth": 8.5,
+      "memoryMb": 1024,
+      "sharedCpus": 1,
+      "region": "sin",
+      "indiaEgressUsdPerGb": 0.12,
+      "exactEstimateVerifiedInCalculator": false,
+      "ownerCostApproval": false,
+      "basis": "2026-12-17 Fly.io pricing; Singapore region multiplier applied to shared-cpu-1x 256MB base plus additional RAM; see demo readiness document."
+    }
   },
-  "releaseDecision": "DEMO_HOLD_PENDING_MEDIA_RIGHTS_SCOPE_AND_PUBLIC_HTTPS_HOSTING",
+  "releaseDecision": "DEMO_HOLD_PENDING_HOST_ACCOUNT_COST_APPROVAL_PUBLIC_HTTPS_AND_LIVE_QA",
   "projectPurpose": "CLIENT_FACING_JEWELLERY_WEBSITE_CONCEPT_DEMO",
   "ownerClarification": {
     "recordedAt": "2026-12-17",
@@ -72,12 +107,12 @@
     "previousRetailerAssessment": "RETAINED_AS_HISTORICAL_PRODUCTION_READINESS_REFERENCE"
   },
   "demoDistribution": {
-    "status": "HOLD_PENDING_MEDIA_LICENCE_SCOPE_CONFIRMATION_AND_PUBLIC_HTTPS_HOSTING",
+    "status": "HOLD_PENDING_PUBLIC_HTTPS_HOSTING_CONTACT_DESTINATION_AND_LIVE_ROUTE_QA",
     "conceptDisclosureInSource": true,
     "deployedDisclosureVerified": false,
     "agencyCredit": "AESTHENIXtech",
     "agencyContactDestinationVerified": false,
-    "mediaLicenceScopeForAgencyPortfolioUseConfirmed": false,
+    "mediaLicenceScopeForAgencyPortfolioUseConfirmed": true,
     "publicHostingDeployed": false,
     "publicHttpsUrlVerified": false,
     "routeAndResponsiveQaOnPublicUrl": false,
@@ -86,7 +121,8 @@
     "customerFormsEnabled": false,
     "checkoutEnabled": false,
     "paymentCollectionEnabled": false,
-    "analyticsEnabled": false
+    "analyticsEnabled": false,
+    "mediaRightsReviewRecord": "docs/demo-portfolio-media-rights-review.md"
   },
   "productionRetailerLaunchDecision": "NO_GO_NOT_AUTHORIZED_SEPARATE_SCOPE"
 }
