@@ -117,7 +117,8 @@ jobs:
           assert service["auto_stop_machines"] == "off", "Production preview must keep one warm machine"
           assert service["min_machines_running"] == 1, "At least one machine must remain available"
           assert config["env"]["ATELIER_ALLOW_SEARCH_INDEXING"] == "false", "Indexing must remain locked"
-          vm_entries = config.get("vm", [])
+          vm_entries = config.get("vm")
+          # Fly TOML accepts [[vm]] as a list of one VM definition.
           assert isinstance(vm_entries, list) and len(vm_entries) == 1, "Expected one Fly VM configuration"
           vm = vm_entries[0]
           assert vm["memory"] == "1gb" and vm["cpus"] == 1, "Unexpected VM sizing"
