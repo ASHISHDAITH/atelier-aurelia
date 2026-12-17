@@ -64,6 +64,7 @@ An independent encrypted backup and restore drill are still strongly recommended
 Render currently lists static sites as always free to deploy, with a global CDN and managed TLS for custom domains. Its Hobby workspace includes 5 GB of monthly outbound bandwidth; static-site traffic and build minutes count against the workspace's included monthly usage. Usage beyond included allowances can incur supplementary charges or service/build restrictions depending on billing setup. Do not add a payment method or accept billable usage without reviewing the live account usage and billing controls. [Render pricing](https://render.com/pricing) · [Free deployments and usage limits](https://render.com/docs/free).
 
 **Blueprint:** [render.yaml](../render.yaml)  
+**Build runtime:** Node.js `22.23.5`, pinned in [`.node-version`](../.node-version) and consumed by Render and GitHub Actions.  
 **Service name:** `atelier-aurelia-client-demo`  
 **Expected default host after creation:** `https://atelier-aurelia-client-demo.onrender.com`  
 **Publish directory:** `./out`  
@@ -87,6 +88,7 @@ Before sending the URL:
 
 ## 6. Current verified technical baseline
 
+- Node runtime pin: `.node-version` specifies Node.js 22.23.5; GitHub Actions and Render static builds both read this file to keep the tested build runtime aligned.
 - Review branch: `feat/static-demo-export`; base feature branch: `feat/phase-4c-private-selection`; pull request [#4](https://github.com/ASHISHDAITH/atelier-aurelia/pull/4) remains a draft. The branch does not target or modify `main`.
 - Application: standard Next.js 16.4.6, with the Node 22 standalone container path preserved and a Render static export path targeting `./out`.
 - Previous application baseline: [CI run 50120225590](https://github.com/ASHISHDAITH/atelier-aurelia/actions/runs/50120225590), **passed** for lint, TypeScript, unit tests, production build, whitespace, catalogue and Met archive checks, HTTP/security/robots smoke tests, Docker build/runtime and Fly TOML validation.
