@@ -2,6 +2,8 @@ import type { NextConfig } from "next";
 import { securityHeaders } from "./lib/security-config";
 
 const nextConfig: NextConfig = {
+  // Enable standalone output only for the Docker build; keep standard Next.js behaviour for local dev/CI.
+  output: process.env.ATELIER_STANDALONE === "true" ? "standalone" : undefined,
   poweredByHeader: false,
   cacheComponents: true,
   partialPrefetching: true,
