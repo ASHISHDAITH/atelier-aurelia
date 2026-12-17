@@ -9,8 +9,9 @@ const nextConfig: NextConfig = {
   output: isStaticDemoExport ? "export" : isStandalone ? "standalone" : undefined,
   trailingSlash: isStaticDemoExport ? true : undefined,
   poweredByHeader: false,
-  cacheComponents: !isStaticDemoExport,
-  partialPrefetching: !isStaticDemoExport,
+  // This export experiment uses build-time static route params; Cache Components currently reject dynamicParams=false.
+  cacheComponents: false,
+  partialPrefetching: false,
   images: {
     unoptimized: isStaticDemoExport,
     localPatterns: [{ pathname: "/media/**", search: "" }],
