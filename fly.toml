@@ -1,8 +1,9 @@
 # Provisional Fly.io deployment configuration for Atelier Aurelia.
 # This file does not create an app or start billable compute.
+# Singapore (sin) is retained in Fly.io's announced 2027 regional consolidation; Mumbai (bom) is closing.
 # The app name must be available in the owner's Fly.io account before first deployment.
 app = "atelier-aurelia-house-of-light"
-primary_region = "bom"
+primary_region = "sin"
 
 [build]
   dockerfile = "Dockerfile"
