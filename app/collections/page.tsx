@@ -4,16 +4,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import { EditorialCrossFilterClient } from "@/components/discovery/editorial-cross-filter-client";
 import { collections, isClearedEditorialAsset } from "@/lib/catalogue";
 import {
-  collectionDiscoveryTaxonomy,
-  collectionDiscoveryLabels,
   currentEditEditionLabel,
   currentEditJourneys,
-  filterEditorialAssets,
-  hasEditorialDiscoveryFilters,
   occasionJourneys,
-  parseEditorialDiscoveryFilters,
   wearerJourneys,
   expressionJourneys,
   getJourneyPath,
@@ -25,8 +21,6 @@ export const metadata: Metadata = {
   title: "Collections & Discovery",
   description: "Explore Atelier Aurelia through wearer, occasion, personal expression and the current editorial edit.",
 };
-
-type PageProps = { searchParams: Promise<Record<string, string | string[] | undefined>> };
 
 function JourneyList({ title, note, journeys, id }: { title: string; note: string; journeys: typeof wearerJourneys; id: string }) {
   const tone = id === "discover-by-occasion" ? "discovery-index-section--light" : "discovery-index-section--dark";
@@ -71,30 +65,11 @@ function JourneyFeatureCard({ journey }: { journey: CollectionJourney }) {
   );
 }
 
-async function EditorialCrossFilter({ searchParams }: PageProps) {
-  const filters = parseEditorialDiscoveryFilters(await searchParams);
-  const filteredAssets = filterEditorialAssets(filters).filter(isClearedEditorialAsset);
-  const filterActive = hasEditorialDiscoveryFilters(filters);
-  return (
-    <section aria-labelledby="editorial-filters-title" className="editorial-cross-filter section-wrap" id="editorial-cross-filter">
-      <div className="discovery-index-heading"><div><p className="eyebrow">One editorial archive · several paths</p><h2 id="editorial-filters-title">Explore across perspectives</h2></div><p>Combine only the editorial tags already recorded for the available imagery. These filters do not search a verified product catalogue.</p></div>
-      <form action="/collections" className="editorial-filter-form" method="get">
-        <label>Wearer<select name="wearer" defaultValue={filters.wearer}><option value="">Any wearer</option>{collectionDiscoveryTaxonomy.wearer.map((value) => <option key={value} value={value}>{collectionDiscoveryLabels[value]}</option>)}</select></label>
-        <label>Occasion<select name="occasion" defaultValue={filters.occasion}><option value="">Any occasion</option>{collectionDiscoveryTaxonomy.occasion.map((value) => <option key={value} value={value}>{collectionDiscoveryLabels[value]}</option>)}</select></label>
-        <label>Expression<select name="expression" defaultValue={filters.expression}><option value="">Any expression</option>{collectionDiscoveryTaxonomy.expression.map((value) => <option key={value} value={value}>{collectionDiscoveryLabels[value]}</option>)}</select></label>
-        <label>Current Edit<select name="currentEdit" defaultValue={filters.currentEdit}><option value="">Any Current Edit</option>{collectionDiscoveryTaxonomy.currentEdit.map((value) => <option key={value} value={value}>{collectionDiscoveryLabels[value]}</option>)}</select></label>
-        <div className="editorial-filter-actions"><button className="button" type="submit">Apply editorial filters</button>{filterActive ? <Link className="text-link" href="/collections#editorial-cross-filter">Clear filters</Link> : null}</div>
-      </form>
-      {filterActive ? <div aria-live="polite" className="editorial-filter-results"><p className="eyebrow">Selected editorial references</p>{filteredAssets.length ? <div className="editorial-filter-result-list">{filteredAssets.map((asset) => <Link href={`/collections/${asset.collectionSlugs[0] ?? "jewellery"}`} key={asset.id}><span className="editorial-filter-result-image"><Image alt="" fill sizes="(max-width: 767px) 88vw, (max-width: 1099px) 44vw, 28vw" src={asset.image} /></span><span>{asset.title}</span><small>{asset.visualNote}</small></Link>)}</div> : <p>No existing editorial reference matches every selected tag. Broaden or clear the filters. This does not indicate product availability.</p>}</div> : null}
-    </section>
-  );
-}
-
 function EditorialCrossFilterFallback() {
   return <section aria-live="polite" className="editorial-cross-filter section-wrap"><p className="eyebrow">Editorial discovery</p><p>Preparing the cross-collection filter…</p></section>;
 }
 
-export default function CollectionsIndexPage({ searchParams }: PageProps) {
+export default function CollectionsIndexPage() {
   const feature = currentEditJourneys.find((journey) => journey.slug === "sculptural-forms");
   const featureAsset = getFreeEditorialAssetsForCollection("high-jewellery")[0];
 
@@ -139,7 +114,7 @@ export default function CollectionsIndexPage({ searchParams }: PageProps) {
           <nav aria-label="Current Edit themes" className="current-edit-theme-list">{currentEditJourneys.map((journey, index) => <Link href={getJourneyPath(journey)} key={journey.slug}><span>{String(index + 1).padStart(2, "0")}</span>{journey.title}<span aria-hidden="true">↗</span></Link>)}</nav>
         </section>
 
-        <Suspense fallback={<EditorialCrossFilterFallback />}><EditorialCrossFilter searchParams={searchParams} /></Suspense>
+        <Suspense fallback={<EditorialCrossFilterFallback />}><EditorialCrossFilterClient /></Suspense>
 
         <section aria-labelledby="existing-collections-title" className="existing-collections section-wrap">
           <div className="discovery-index-heading"><div><p className="eyebrow">The established catalogue taxonomy</p><h2 id="existing-collections-title">Existing collections</h2></div><p>Explore the collection routes recorded in the editorial archive. Appearance-led gemstone and metal groupings remain unverified visual studies.</p></div>
