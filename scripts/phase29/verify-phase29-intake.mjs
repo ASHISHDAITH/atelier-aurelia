@@ -77,8 +77,14 @@ try {
 } catch {
   committedLaunchDecision = null;
 }
+const privateLaunchModelSelection =
+  typeof launchModel?.selectedLaunchModel === "string" &&
+  launchModel.selectedLaunchModel.trim() !== "" &&
+  launchModel.selectedLaunchModel !== "UNDECIDED"
+    ? launchModel.selectedLaunchModel
+    : null;
 const launchModelSelected =
-  launchModel?.selectedLaunchModel ??
+  privateLaunchModelSelection ??
   (committedLaunchDecision?.selectionState === "OWNER_SELECTED_NOT_RELEASE_AUTHORIZED"
     ? committedLaunchDecision.selectedLaunchModel
     : "UNDECIDED");
@@ -123,7 +129,7 @@ const results = {
   launchModelSelectionState: launchModel?.selectedLaunchModel
     ? "RECORDED_IN_PRIVATE_OWNER_INTAKE"
     : committedLaunchDecision?.selectionState ?? "UNDECIDED",
-  formalLaunchModelIntakeCompleted: Boolean(launchModel?.selectedLaunchModel),
+  formalLaunchModelIntakeCompleted: Boolean(privateLaunchModelSelection),
   catalogueOutOfScopeForLaunch: launchModelSelected === "ENQUIRY_LED_EDITORIAL",
   enquiryPagePresent,
   enquiryEndpointPresent,
