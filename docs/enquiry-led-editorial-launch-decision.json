@@ -1,24 +1,29 @@
 {
   "schemaVersion": 1,
   "decisionId": "AA-ENQUIRY-LED-2026-12-17",
-  "selectedLaunchModel": "ENQUIRY_LED_EDITORIAL",
+  "selectedLaunchModel": "CLIENT_FACING_CONCEPT_DEMO",
   "selectedAt": "2026-12-17",
-  "selectionState": "OWNER_SELECTED_NOT_RELEASE_AUTHORIZED",
+  "selectionState": "OWNER_CONFIRMED_DEMO_PURPOSE_NOT_RETAILER_RELEASE_AUTHORIZATION",
   "selectionSource": "Owner selection recorded in the project conversation",
   "launchScope": {
+    "clientPitchDemo": true,
     "editorialBrandExperience": true,
     "publicProductCatalogue": false,
     "publishedProductSlugs": [],
     "checkout": false,
     "paymentCollection": false,
+    "customerEnquiryCollection": false,
+    "personalDataCollection": false,
+    "analytics": false,
     "inventoryOrAvailabilityClaims": false,
     "publicPriceOrProductSpecificationClaims": false,
-    "shippingOrDeliveryPromises": false
+    "shippingOrDeliveryPromises": false,
+    "searchIndexing": false
   },
   "catalogue": {
     "verifiedProductsCount": 0,
     "publishedProductSlugsCount": 0,
-    "disposition": "OUT_OF_SCOPE_FOR_ENQUIRY_LED_V1_KEEP_EMPTY_CATALOGUE_GUARDS"
+    "disposition": "OUT_OF_SCOPE_FOR_CONCEPT_DEMO_KEEP_EMPTY_CATALOGUE_GUARDS"
   },
   "media": {
     "approvedRightsRegisterAssets": 33,
@@ -35,25 +40,53 @@
     "submissionEndpointPresent": false,
     "verifiedRecipientPresent": false,
     "deliveryConfigured": false,
-    "disposition": "BLOCKED"
+    "disposition": "NOT_REQUIRED_FOR_STATIC_DEMO_NO_CUSTOMER_ENQUIRY_COLLECTION"
   },
   "business": {
     "legalEntityVerified": false,
     "supportContactVerified": false,
-    "applicablePoliciesApproved": false
+    "applicablePoliciesApproved": false,
+    "disposition": "RETAILER_IDENTITY_AND_SUPPORT_CONTACT_NOT_APPLICABLE_TO_CONCEPT_DEMO"
   },
   "backup": {
     "localStagingFilesVerified": 871,
     "independentEncryptedPhysicalDestinationVerified": false,
     "offsiteEncryptedDestinationVerified": false,
-    "restoreDrillOnIndependentDestinationPassed": false
+    "restoreDrillOnIndependentDestinationPassed": false,
+    "disposition": "ASSET_PROTECTION_TASK_NOT_A_DEMO_DISTRIBUTION_GATE"
   },
   "hosting": {
     "productionProjectLinked": false,
     "canonicalDomainVerified": false,
     "tlsVerified": false,
     "hostingProviderSelected": false,
-    "runtimeCompatibilityVerified": false
+    "runtimeCompatibilityVerified": false,
+    "disposition": "PUBLIC_DEMO_DEPLOYMENT_NOT_YET_VERIFIED"
   },
-  "releaseDecision": "NO_GO"
+  "releaseDecision": "DEMO_HOLD_PENDING_MEDIA_RIGHTS_SCOPE_AND_PUBLIC_HTTPS_HOSTING",
+  "projectPurpose": "CLIENT_FACING_JEWELLERY_WEBSITE_CONCEPT_DEMO",
+  "ownerClarification": {
+    "recordedAt": "2026-12-17",
+    "description": "Atelier Aurelia is a concept brand and premium jewellery website demonstration created by AESTHENIXtech for prospective jewellery clients. It is not an operating jewellery retailer.",
+    "activeReadinessDocument": "docs/demo-distribution-readiness.md",
+    "previousRetailerAssessment": "RETAINED_AS_HISTORICAL_PRODUCTION_READINESS_REFERENCE"
+  },
+  "demoDistribution": {
+    "status": "HOLD_PENDING_MEDIA_LICENCE_SCOPE_CONFIRMATION_AND_PUBLIC_HTTPS_HOSTING",
+    "conceptDisclosureInSource": true,
+    "deployedDisclosureVerified": false,
+    "agencyCredit": "AESTHENIXtech",
+    "agencyContactDestinationVerified": false,
+    "mediaLicenceScopeForAgencyPortfolioUseConfirmed": false,
+    "publicHostingDeployed": false,
+    "publicHttpsUrlVerified": false,
+    "routeAndResponsiveQaOnPublicUrl": false,
+    "robotsDisallowAll": true,
+    "siteNoindex": true,
+    "customerFormsEnabled": false,
+    "checkoutEnabled": false,
+    "paymentCollectionEnabled": false,
+    "analyticsEnabled": false
+  },
+  "productionRetailerLaunchDecision": "NO_GO_NOT_AUTHORIZED_SEPARATE_SCOPE"
 }
