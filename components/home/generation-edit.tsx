@@ -5,7 +5,7 @@ import { getFreeEditorialAsset } from "@/lib/free-editorial-media";
 const paths = [
   {
     audience: "Men",
-    imageId: "OEI-0002",
+    imageId: "OEI-0004",
     route: "/collections/men",
     descriptor: "Form with a point of view",
     treatment: "generation-card--men",
@@ -76,7 +76,7 @@ export function GenerationEdit() {
                       style={{ objectPosition: asset.focalPoint.desktop }}
                     />
                   ) : (
-                    <span aria-hidden="true" className="collection-artwork-placeholder">
+                    <span aria-hidden="true" className={`collection-artwork-placeholder collection-artwork-placeholder--${path.audience.toLowerCase()}`}>
                       <i />
                       <i />
                       <small>{path.audience}</small>

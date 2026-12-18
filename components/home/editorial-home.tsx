@@ -5,13 +5,27 @@ import { EditorialPointer } from "@/components/home/editorial-pointer";
 import { GenerationEdit } from "@/components/home/generation-edit";
 import { SectionHeading } from "@/components/home/section-heading";
 import { collections } from "@/lib/catalogue";
-import { getFreeEditorialAsset, getFreeEditorialAssetsForCollection } from "@/lib/free-editorial-media";
+import { getFreeEditorialAsset } from "@/lib/free-editorial-media";
 
-const expressionOne = getFreeEditorialAsset("FEI-0026");
+const expressionOne = getFreeEditorialAsset("OEI-0001");
 const expressionTwo = getFreeEditorialAsset("FEI-0033");
-const expressionThree = getFreeEditorialAsset("FEI-0014");
-const maisonStudy = getFreeEditorialAsset("OEI-0003");
+const expressionThree = getFreeEditorialAsset("OEI-0003");
+const maisonStudy = getFreeEditorialAsset("FEI-0039");
 const salonStillLife = getFreeEditorialAsset("FEI-0015");
+
+// Curate one unique, verified editorial image per photographed homepage destination (zero duplicates across rows).
+const homepageCollectionCoverId: Partial<Record<string, string>> = {
+  women: "FEI-0039",
+  men: "OEI-0002",
+  gifts: "FEI-0035",
+  diamond: "FEI-0026",
+  emerald: "FEI-0040",
+  pearls: "FEI-0018",
+  "precious-metals": "FEI-0031",
+  "high-jewellery": "FEI-0014",
+  jewellery: "FEI-0022",
+  silver: "FEI-0023",
+};
 
 const expressions = [
   expressionOne && { image: expressionOne.image, alt: expressionOne.alt, title: "A quiet kind of brilliance", note: "Light / Form", sizes: "(max-width: 767px) 90vw, (max-width: 1200px) 34vw, 29vw", position: expressionOne.focalPoint.desktop },
@@ -82,13 +96,14 @@ export function EditorialHome() {
             <p className="expressions-note">Audience, colour, surface and occasion are kept as separate editorial paths.</p>
           </div>
           <div className="collection-path-grid">
-            {collections.map((collection) => {
-              const asset = collection.slug === "maison" ? undefined : getFreeEditorialAssetsForCollection(collection.slug)[0];
+            {collections.map((collection, index) => {
+              const mappedId = homepageCollectionCoverId[collection.slug];
+              const asset = mappedId ? getFreeEditorialAsset(mappedId) : undefined;
               return (
               <Link className="collection-path-link" data-editorial-cursor="EXPLORE" href={`/collections/${collection.slug}`} key={collection.slug}>
                 <span className={`collection-path-image collection-path-image--${collection.slug}`}>
                   {asset ? <Image alt="" fill sizes="(max-width: 767px) 44vw, (max-width: 1100px) 30vw, 22vw" src={asset.image} style={{ objectPosition: asset.focalPoint.desktop }} /> : <span aria-hidden="true" className={`collection-artwork-placeholder collection-artwork-placeholder--${collection.slug}`}><i /><i /><small>{collection.label}</small></span>}
-                  {asset && <span className="collection-path-image-note">{asset.id.startsWith("OEI-") ? `${asset.id} · CC0 Editorial study` : `${asset.id} · Editorial reference`}</span>}
+                  <span aria-hidden="true" className="collection-path-index">{String(index + 1).padStart(2, "0")}</span>
                 </span>
                 <span className="collection-path-copy"><strong>{collection.label}</strong><small>{collection.eyebrow}</small></span>
                 <span className="collection-path-arrow" aria-hidden="true">↗</span>

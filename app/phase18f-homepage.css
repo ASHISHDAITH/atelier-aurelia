@@ -199,6 +199,32 @@
 }
 
 /* Variant holding-artwork tones for unmapped destination cards */
+.collection-artwork-placeholder--ruby {
+  background:
+    radial-gradient(ellipse at 50% 48%, rgb(64 35 45 / 62%), transparent 64%),
+    linear-gradient(155deg, #1a1518 0%, #090a0c 84%);
+}
+
+.collection-artwork-placeholder--sapphire {
+  background:
+    radial-gradient(ellipse at 50% 48%, rgb(32 58 96 / 44%), transparent 64%),
+    linear-gradient(155deg, #141922 0%, #090a0c 84%);
+}
+
+.collection-artwork-placeholder--boys,
+.collection-artwork-placeholder--girls,
+.collection-artwork-placeholder--kids {
+  background:
+    radial-gradient(ellipse at 50% 46%, rgb(180 154 112 / 16%), transparent 62%),
+    linear-gradient(155deg, #181a1f 0%, #090a0c 84%);
+}
+
+.collection-artwork-placeholder--maison {
+  background:
+    radial-gradient(ellipse at 50% 48%, rgb(180 154 112 / 22%), transparent 60%),
+    linear-gradient(155deg, #1c1a18 0%, #090a0c 84%);
+}
+
 .homepage-editorial .collection-artwork-placeholder--jewellery {
   background: radial-gradient(ellipse at 50% 48%, rgb(199 173 131 / 12%), transparent 52%), linear-gradient(148deg, #222328, #0d0e10 78%);
 }
@@ -208,7 +234,7 @@
 }
 
 .homepage-editorial .collection-artwork-placeholder--platinum {
-  background: radial-gradient(ellipse at 46% 53%, rgb(199 173 131 / 9%), transparent 52%), linear-gradient(148deg, #28272a, #0d0e10 78%);
+  background: radial-gradient(ellipse at 48% 50%, rgb(183 189 197 / 19%), transparent 60%), linear-gradient(155deg, #1c2026 0%, #090a0c 84%);
 }
 
 .homepage-editorial .collection-path-link:hover .collection-artwork-placeholder i,
