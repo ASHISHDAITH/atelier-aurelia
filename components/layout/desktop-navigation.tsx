@@ -113,7 +113,9 @@ export function DesktopNavigation({ variant = "default" }: { variant?: "default"
         <Link className="nav-link" href="/collections/maison">Heritage</Link>
         <Link className="nav-link" href="/#private-salon">Fine Jewellery</Link>
         <SelectionTrigger className="nav-link" />
-        <Link aria-label="Search" className="nav-link search-nav-link" href="/search">⌕</Link>
+        <Link aria-label="Search" className="nav-link search-nav-link" href="/search">
+          <svg aria-hidden="true" fill="none" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.4" stroke="currentColor" strokeWidth="1.6" /><path d="m15.5 15.5 4.2 4.2" stroke="currentColor" strokeLinecap="round" strokeWidth="1.6" /></svg>
+        </Link>
       </div>
     </nav>
   );

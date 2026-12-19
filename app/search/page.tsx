@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { ProductDiscovery } from "@/components/discovery/product-discovery";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { allCollectionJourneys, getJourneyPath } from "@/lib/collection-discovery";
 import { collections, editorialAssets, verifiedProducts } from "@/lib/catalogue";
+import { getFreeEditorialAsset, getFreeEditorialAssetsForCollection, getFreeEditorialAssetsForJourney } from "@/lib/free-editorial-media";
 
 export const metadata: Metadata = {
   title: "Search the Catalogue",
@@ -23,21 +25,31 @@ function matchingEditorialPaths(queryText: string) {
     .filter((item) =>
       `${item.label} ${item.title} ${item.eyebrow} ${item.introduction}`.toLowerCase().includes(normalized)
     )
-    .map((item) => ({
-      href: `/collections/${item.slug}`,
-      label: item.label,
-      context: `Collection · ${item.title}`,
-    }));
+    .map((item) => {
+      const thumb = getFreeEditorialAssetsForCollection(item.slug)[0] ?? getFreeEditorialAsset("OEI-0006");
+      return {
+        href: `/collections/${item.slug}`,
+        label: item.label,
+        context: `Collection · ${item.title}`,
+        image: thumb?.image,
+        position: thumb?.focalPoint.desktop ?? "50% 50%",
+      };
+    });
 
   const matchedJourneys = allCollectionJourneys
     .filter((journey) =>
       `${journey.title} ${journey.group} ${journey.intro}`.toLowerCase().includes(normalized)
     )
-    .map((journey) => ({
-      href: getJourneyPath(journey),
-      label: journey.title,
-      context: journey.group,
-    }));
+    .map((journey) => {
+      const thumb = getFreeEditorialAssetsForJourney(journey.dimension, journey.slug)[0] ?? getFreeEditorialAsset("OEI-0007");
+      return {
+        href: getJourneyPath(journey),
+        label: journey.title,
+        context: journey.group,
+        image: thumb?.image,
+        position: thumb?.focalPoint.desktop ?? "50% 50%",
+      };
+    });
 
   return [...matchedCollections, ...matchedJourneys].slice(0, 8);
 }
@@ -64,8 +76,15 @@ async function SearchResults({ searchParams }: SearchPageProps) {
               {editorialMatches.map((item) => (
                 <li key={item.href}>
                   <Link href={item.href}>
-                    <strong>{item.label}</strong>
-                    <span>{item.context}</span>
+                    {item.image ? (
+                      <span className="search-editorial-match-thumb">
+                        <Image alt="" fill sizes="5.5rem" src={item.image} style={{ objectPosition: item.position }} />
+                      </span>
+                    ) : null}
+                    <span className="search-editorial-match-copy">
+                      <strong>{item.label}</strong>
+                      <span>{item.context}</span>
+                    </span>
                     <span aria-hidden="true">→</span>
                   </Link>
                 </li>

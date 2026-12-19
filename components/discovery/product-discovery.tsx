@@ -1,7 +1,9 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { Collection, EditorialAsset, VerifiedProduct } from "@/lib/catalogue";
 import { discoveryLabels, discoveryTaxonomy } from "@/lib/catalogue";
 import { filterProducts, getApprovedProductImages, parseDiscoveryFilters } from "@/lib/discovery";
+import { getFreeEditorialAsset, getFreeEditorialAssetsForCollection } from "@/lib/free-editorial-media";
 import { ProductCard } from "./product-card";
 
 type Query = Record<string, string | string[] | undefined>;
@@ -58,13 +60,33 @@ export function ProductDiscovery({ collection, products, assets, query = {}, act
       </form>
       {active.length ? <div aria-label="Active filters" className="active-filters">{active.map(([key, value]) => <Link href={removeFilterHref(key)} key={key}>{discoveryLabels[value] ?? value}<span aria-hidden="true"> ×</span></Link>)}</div> : null}
       <p aria-live="polite" className="discovery-count">{result.length} verified {result.length === 1 ? "piece" : "pieces"}</p>
-      {result.length ? <div className="product-grid">{result.map(({ product, image }) => <ProductCard image={image} key={product.productId} product={product} />)}</div> : <div className="product-empty-state">
-        <span aria-hidden="true" className="empty-mark">A</span>
-        <p className="eyebrow">A considered beginning</p>
-        <h3>{hasActiveFilters ? "No verified pieces match these filters." : "The catalogue is being prepared."}</h3>
-        <p>Product imagery and editorial references are kept distinct. No pieces in this view have verified specifications and approved product-media mappings yet.</p>
-        <Link className="text-link text-link--dark" href="/collections">Explore the collection index <span aria-hidden="true">→</span></Link>
-      </div>}
+      {result.length ? <div className="product-grid">{result.map(({ product, image }) => <ProductCard image={image} key={product.productId} product={product} />)}</div> : (() => {
+        const editorialPreview = getFreeEditorialAssetsForCollection(collection.slug)[0] ?? getFreeEditorialAsset("FEI-0014");
+        return (
+          <div className={`product-empty-state${editorialPreview ? " product-empty-state--with-media" : ""}`}>
+            {editorialPreview ? (
+              <div className="empty-state-media">
+                <div className="empty-state-frame">
+                  <Image
+                    alt={editorialPreview.alt}
+                    fill
+                    sizes="(max-width: 767px) 84vw, 24rem"
+                    src={editorialPreview.image}
+                    style={{ objectPosition: editorialPreview.focalPoint.desktop }}
+                  />
+                </div>
+                <p className="empty-state-caption">Editorial visual study · Verified catalogue record pending</p>
+              </div>
+            ) : null}
+            <div className="empty-state-body">
+              <p className="eyebrow">A considered beginning</p>
+              <h3>{hasActiveFilters ? "No verified pieces match these filters." : "The catalogue is being prepared."}</h3>
+              <p>Product imagery and editorial references are kept distinct. No pieces in this view have verified specifications and approved product-media mappings yet.</p>
+              <Link className="text-link text-link--dark" href="/collections">Explore the collection index <span aria-hidden="true">→</span></Link>
+            </div>
+          </div>
+        );
+      })()}
     </section>
   );
 }

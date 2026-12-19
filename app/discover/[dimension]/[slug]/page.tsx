@@ -53,20 +53,24 @@ export default async function DiscoveryJourneyPage({ params }: PageProps) {
           </div>
           {featureAsset ? (
             <figure className="journey-hero-image">
-              <Image alt={featureAsset.alt} fill priority sizes="(max-width: 767px) 100vw, 48vw" src={featureAsset.image} />
-              <figcaption>{featureAsset.id} · internal visual reference · rights review pending</figcaption>
+              <span className="journey-hero-frame">
+                <Image alt={featureAsset.alt} fill priority sizes="(max-width: 767px) 100vw, 48vw" src={featureAsset.image} />
+              </span>
+              <figcaption>Editorial visual study · {featureAsset.id} · rights review pending</figcaption>
             </figure>
           ) : leadFreeAsset ? (
             <figure className="journey-hero-image">
-              <Image
-                alt={leadFreeAsset.alt}
-                fill
-                priority
-                sizes="(max-width: 767px) 100vw, 48vw"
-                src={leadFreeAsset.image}
-                style={{ objectPosition: leadFreeAsset.focalPoint.desktop }}
-              />
-              <figcaption>{leadFreeAsset.id} · approved editorial photograph · illustrative only</figcaption>
+              <span className="journey-hero-frame">
+                <Image
+                  alt={leadFreeAsset.alt}
+                  fill
+                  priority
+                  sizes="(max-width: 767px) 100vw, 48vw"
+                  src={leadFreeAsset.image}
+                  style={{ objectPosition: leadFreeAsset.focalPoint.desktop }}
+                />
+              </span>
+              <figcaption>Approved editorial study · {leadFreeAsset.id} · illustrative only</figcaption>
             </figure>
           ) : (
             <div aria-hidden="true" className="journey-hero-study"><span>{journey.group.toUpperCase()} / VISUAL STUDY</span><i /><i /><i /></div>
