@@ -19,18 +19,23 @@ import {
   getJourneyPath,
   type CollectionJourney,
 } from "@/lib/collection-discovery";
-import { getFreeEditorialAsset, getFreeEditorialAssetsForCollection, getFreeEditorialAssetsForOccasion } from "@/lib/free-editorial-media";
+import { getFreeEditorialAsset, getFreeEditorialAssetsForJourney } from "@/lib/free-editorial-media";
 
 const collectionCardImageId: Partial<Record<string, string>> = {
   women: "FEI-0039",
   men: "OEI-0002",
+  kids: "OEI-0013",
   gifts: "FEI-0035",
   diamond: "FEI-0026",
   emerald: "FEI-0040",
+  ruby: "OEI-0005",
+  sapphire: "OEI-0008",
   pearls: "FEI-0018",
   "precious-metals": "FEI-0031",
+  heritage: "OEI-0006",
   "high-jewellery": "FEI-0014",
   silver: "FEI-0023",
+  platinum: "OEI-0009",
 };
 
 export const metadata: Metadata = {
@@ -56,7 +61,7 @@ function JourneyList({ title, note, journeys, id }: { title: string; note: strin
 }
 
 function JourneyFeatureCard({ journey }: { journey: CollectionJourney }) {
-  const freeAsset = journey.dimension === "occasion" ? getFreeEditorialAssetsForOccasion(journey.slug)[0] : undefined;
+  const freeAsset = getFreeEditorialAssetsForJourney(journey.dimension, journey.slug)[0];
   const displaySrc = freeAsset?.image;
 
   return (
@@ -103,18 +108,34 @@ function EditorialCrossFilterFallback() {
 }
 
 export default function CollectionsIndexPage({ searchParams }: PageProps) {
+  const heroCoverAsset = getFreeEditorialAsset("OEI-0006");
   const feature = currentEditJourneys.find((journey) => journey.slug === "sculptural-forms");
-  const featureAsset = getFreeEditorialAssetsForCollection("high-jewellery")[0];
+  const featureAsset = getFreeEditorialAsset("OEI-0007");
+  const heritageAsideAsset = getFreeEditorialAsset("OEI-0014");
 
   return (
     <>
       <SiteHeader />
       <main className="collections-discovery-page" id="main-content" tabIndex={-1}>
         <section className="collection-index-hero section-wrap">
-          <p className="eyebrow">The House of Light · Collections</p>
-          <h1 className="section-title">A collection of <em>perspectives.</em></h1>
-          <p>Enter through a person, a moment or a point of view. These editorial paths bring existing collection ideas together; product listings appear only when verified catalogue records are approved.</p>
-          <a className="text-link" href="#discover-by-wearer">Begin exploring <span aria-hidden="true">↓</span></a>
+          <div className="collection-index-hero-copy">
+            <p className="eyebrow">The House of Light · Collections</p>
+            <h1 className="section-title">A collection of <em>perspectives.</em></h1>
+            <p>Enter through a person, a moment or a point of view. These editorial paths bring existing collection ideas together; product listings appear only when verified catalogue records are approved.</p>
+            <a className="text-link text-link--light" href="#discover-by-wearer">Begin exploring <span aria-hidden="true">↓</span></a>
+          </div>
+          {heroCoverAsset ? (
+            <div className="collection-index-hero-media">
+              <Image
+                alt={heroCoverAsset.alt}
+                fill
+                priority
+                sizes="(max-width: 767px) 92vw, 44vw"
+                src={heroCoverAsset.image}
+                style={{ objectPosition: heroCoverAsset.focalPoint.desktop }}
+              />
+            </div>
+          ) : null}
         </section>
 
         <JourneyList id="discover-by-wearer" title="By wearer" note="Editorial audience groupings are invitations to explore, not claims about fit, age suitability or product availability." journeys={wearerJourneys} />
@@ -125,7 +146,7 @@ export default function CollectionsIndexPage({ searchParams }: PageProps) {
             <div className="occasion-index-group" key={group}>
               <h3>{group}</h3>
               {(() => {
-                const featured = occasionJourneys.filter((journey) => journey.group === group).find((journey) => getFreeEditorialAssetsForOccasion(journey.slug).length > 0);
+                const featured = occasionJourneys.filter((journey) => journey.group === group).find((journey) => getFreeEditorialAssetsForJourney("occasion", journey.slug).length > 0);
                 return featured ? <div className="occasion-feature"><JourneyFeatureCard journey={featured} /></div> : null;
               })()}
               <nav aria-label={group} className="discovery-index-list discovery-index-list--compact">
@@ -161,7 +182,25 @@ export default function CollectionsIndexPage({ searchParams }: PageProps) {
           })}</nav>
         </section>
 
-        <section className="maison-editorial-note section-wrap"><p className="eyebrow">House Heritage</p><h2>A slower way to <em>discover.</em></h2><p>Atelier Aurelia is presented as a study in light, line and form. Every path begins with editorial reference; product detail, rights and publication remain subject to verification.</p><Link className="text-link" href="/collections/maison">Explore heritage &amp; form <span aria-hidden="true">→</span></Link></section>
+        <section className="maison-editorial-note section-wrap">
+          <div className="maison-editorial-note-copy">
+            <p className="eyebrow">House Heritage</p>
+            <h2>A slower way to <em>discover.</em></h2>
+            <p>Atelier Aurelia is presented as a study in light, line and form. Every path begins with editorial reference; product detail, rights and publication remain subject to verification.</p>
+            <Link className="text-link text-link--light" href="/collections/maison">Explore heritage &amp; form <span aria-hidden="true">→</span></Link>
+          </div>
+          {heritageAsideAsset ? (
+            <div className="maison-editorial-note-media">
+              <Image
+                alt={heritageAsideAsset.alt}
+                fill
+                sizes="(max-width: 767px) 92vw, 38vw"
+                src={heritageAsideAsset.image}
+                style={{ objectPosition: heritageAsideAsset.focalPoint.desktop }}
+              />
+            </div>
+          ) : null}
+        </section>
       </main>
       <SiteFooter />
     </>

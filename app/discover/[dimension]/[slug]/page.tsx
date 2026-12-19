@@ -7,7 +7,7 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { isClearedEditorialAsset } from "@/lib/catalogue";
 import { allCollectionJourneys, getCollectionJourney, getJourneyAssets, getJourneyCollections, getJourneyHref, getJourneyPath } from "@/lib/collection-discovery";
-import { getFreeEditorialAssetsForOccasion } from "@/lib/free-editorial-media";
+import { getFreeEditorialAssetsForJourney } from "@/lib/free-editorial-media";
 
 type RouteParams = { dimension: string; slug: string };
 type PageProps = { params: Promise<RouteParams> };
@@ -35,7 +35,7 @@ export default async function DiscoveryJourneyPage({ params }: PageProps) {
   const assets = getJourneyAssets(journey).filter(isClearedEditorialAsset);
   const featureAsset = assets[0];
   const supportingAssets = assets.slice(1);
-  const editorialReferences = journey.dimension === "occasion" ? getFreeEditorialAssetsForOccasion(journey.slug) : [];
+  const editorialReferences = getFreeEditorialAssetsForJourney(journey.dimension, journey.slug);
   const leadFreeAsset = !featureAsset ? editorialReferences[0] : undefined;
   const relatedCollections = getJourneyCollections(journey);
   const relatedJourneyKeys = journey.continueWith ?? [];

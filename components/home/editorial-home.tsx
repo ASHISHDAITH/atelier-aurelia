@@ -7,24 +7,30 @@ import { SectionHeading } from "@/components/home/section-heading";
 import { collections } from "@/lib/catalogue";
 import { getFreeEditorialAsset } from "@/lib/free-editorial-media";
 
+const introCameo = getFreeEditorialAsset("OEI-0014");
 const expressionOne = getFreeEditorialAsset("OEI-0001");
 const expressionTwo = getFreeEditorialAsset("FEI-0033");
 const expressionThree = getFreeEditorialAsset("OEI-0003");
-const maisonStudy = getFreeEditorialAsset("FEI-0039");
+const maisonStudy = getFreeEditorialAsset("OEI-0007");
 const salonStillLife = getFreeEditorialAsset("FEI-0015");
 
-// Curate one unique, verified editorial image per photographed homepage destination (zero duplicates across rows).
+// Curate 15 unique, verified editorial images across the homepage destination paths (zero duplicates, zero blank covers).
 const homepageCollectionCoverId: Partial<Record<string, string>> = {
   women: "FEI-0039",
   men: "OEI-0002",
+  kids: "OEI-0013",
   gifts: "FEI-0035",
   diamond: "FEI-0026",
   emerald: "FEI-0040",
+  ruby: "OEI-0005",
+  sapphire: "OEI-0008",
   pearls: "FEI-0018",
   "precious-metals": "FEI-0031",
+  heritage: "OEI-0006",
   "high-jewellery": "FEI-0014",
   jewellery: "FEI-0022",
   silver: "FEI-0023",
+  platinum: "OEI-0009",
 };
 
 const expressions = [
@@ -58,7 +64,23 @@ export function EditorialHome() {
 
       <section aria-labelledby="house-title" className="house-introduction">
         <div className="section-wrap intro-grid">
-          <div className="intro-aside"><span aria-hidden="true" className="section-number">01</span><p>The House of Light</p></div>
+          <div className="intro-aside">
+            <div className="intro-aside-header">
+              <span aria-hidden="true" className="section-number">01</span>
+              <p>The House of Light</p>
+            </div>
+            {introCameo ? (
+              <div className="intro-cameo">
+                <Image
+                  alt={introCameo.alt}
+                  fill
+                  sizes="(max-width: 767px) 84vw, 20vw"
+                  src={introCameo.image}
+                  style={{ objectPosition: introCameo.focalPoint.desktop }}
+                />
+              </div>
+            ) : null}
+          </div>
           <div className="intro-main">
             <SectionHeading eyebrow="A point of view" titleId="house-title" title={<>A study in<br />quiet <em>radiance.</em></>} />
           </div>

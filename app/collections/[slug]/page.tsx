@@ -47,14 +47,18 @@ export default async function CollectionPage({ params, searchParams }: Collectio
     gifts: getFreeEditorialAsset("FEI-0035"),
     silver: getFreeEditorialAsset("FEI-0023"),
     emerald: getFreeEditorialAsset("FEI-0040"),
+    ruby: getFreeEditorialAsset("OEI-0005"),
     men: getFreeEditorialAsset("OEI-0002"),
-    platinum: getFreeEditorialAsset("OEI-0002"),
-    sapphire: getFreeEditorialAsset("OEI-0002"),
+    platinum: getFreeEditorialAsset("OEI-0009"),
+    sapphire: getFreeEditorialAsset("OEI-0008"),
+    heritage: getFreeEditorialAsset("OEI-0006"),
+    kids: getFreeEditorialAsset("OEI-0012"),
+    maison: getFreeEditorialAsset("OEI-0007"),
     "precious-metals": getFreeEditorialAsset("OEI-0003"),
     women: getFreeEditorialAsset("FEI-0038"),
   } as const;
   const editorialReferences = getFreeEditorialAssetsForCollection(slug);
-  const freeCover = slug === "maison" ? undefined : (freeCoverBySlug[slug as keyof typeof freeCoverBySlug] ?? editorialReferences[0]);
+  const freeCover = freeCoverBySlug[slug as keyof typeof freeCoverBySlug] ?? editorialReferences[0];
   const coverImage = freeCover?.image;
   const freeCoverImageStyle = freeCover ? {
     "--collection-image-position-desktop": freeCover.focalPoint.desktop,
