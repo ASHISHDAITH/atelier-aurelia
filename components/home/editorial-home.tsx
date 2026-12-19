@@ -5,7 +5,7 @@ import { EditorialPointer } from "@/components/home/editorial-pointer";
 import { GenerationEdit } from "@/components/home/generation-edit";
 import { SectionHeading } from "@/components/home/section-heading";
 import { collections } from "@/lib/catalogue";
-import { getFreeEditorialAsset } from "@/lib/free-editorial-media";
+import { getCanonicalCollectionCoverAsset, getFreeEditorialAsset } from "@/lib/free-editorial-media";
 
 const introCameo = getFreeEditorialAsset("OEI-0014");
 const expressionOne = getFreeEditorialAsset("OEI-0001");
@@ -13,25 +13,6 @@ const expressionTwo = getFreeEditorialAsset("FEI-0033");
 const expressionThree = getFreeEditorialAsset("OEI-0003");
 const maisonStudy = getFreeEditorialAsset("OEI-0007");
 const salonStillLife = getFreeEditorialAsset("FEI-0015");
-
-// Curate 15 unique, verified editorial images across the homepage destination paths (zero duplicates, zero blank covers).
-const homepageCollectionCoverId: Partial<Record<string, string>> = {
-  women: "FEI-0039",
-  men: "OEI-0002",
-  kids: "OEI-0013",
-  gifts: "FEI-0035",
-  diamond: "FEI-0026",
-  emerald: "FEI-0040",
-  ruby: "OEI-0005",
-  sapphire: "OEI-0008",
-  pearls: "FEI-0018",
-  "precious-metals": "FEI-0031",
-  heritage: "OEI-0006",
-  "high-jewellery": "FEI-0014",
-  jewellery: "FEI-0022",
-  silver: "FEI-0023",
-  platinum: "OEI-0009",
-};
 
 const expressions = [
   expressionOne && { image: expressionOne.image, alt: expressionOne.alt, title: "A quiet kind of brilliance", note: "Light / Form", sizes: "(max-width: 767px) 90vw, (max-width: 1200px) 34vw, 29vw", position: expressionOne.focalPoint.desktop },
@@ -119,8 +100,7 @@ export function EditorialHome() {
           </div>
           <div className="collection-path-grid">
             {collections.map((collection, index) => {
-              const mappedId = homepageCollectionCoverId[collection.slug];
-              const asset = mappedId ? getFreeEditorialAsset(mappedId) : undefined;
+              const asset = getCanonicalCollectionCoverAsset(collection.slug);
               return (
               <Link className="collection-path-link" data-editorial-cursor="EXPLORE" href={`/collections/${collection.slug}`} key={collection.slug}>
                 <span className={`collection-path-image collection-path-image--${collection.slug}`}>

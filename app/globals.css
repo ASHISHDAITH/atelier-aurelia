@@ -1916,6 +1916,10 @@ a:focus-visible .collection-artwork-placeholder small::after {
   padding-block: clamp(3.5rem, 6.5vw, 6rem);
 }
 
+.collection-editorial-references {
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
 .collection-editorial-reference-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1925,14 +1929,35 @@ a:focus-visible .collection-artwork-placeholder small::after {
 .collection-editorial-reference {
   min-width: 0;
   margin: 0;
+  transition: transform var(--motion-standard) ease;
 }
 
 .collection-editorial-reference-image {
   position: relative;
   aspect-ratio: 4 / 5;
   overflow: hidden;
-  border: 1px solid var(--color-border-subtle);
+  border: 1px solid var(--color-border-champagne);
   background: var(--color-parchment);
+  transition: border-color var(--motion-standard) ease, box-shadow var(--motion-standard) ease;
+}
+
+.collection-editorial-reference-image::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0.45rem;
+  border: 1px solid rgb(180 154 112 / 22%);
+  content: "";
+  pointer-events: none;
+  transition: border-color var(--motion-standard) ease;
+}
+
+.collection-editorial-reference:hover .collection-editorial-reference-image {
+  border-color: var(--color-champagne-readable);
+  box-shadow: 0 18px 38px -26px rgb(9 10 12 / 36%);
+}
+
+.collection-editorial-reference:hover .collection-editorial-reference-image::after {
+  border-color: rgb(180 154 112 / 46%);
 }
 
 .collection-editorial-reference-grid:has(> :only-child) .collection-editorial-reference-image--landscape {
@@ -1942,10 +1967,30 @@ a:focus-visible .collection-artwork-placeholder small::after {
 .collection-editorial-reference-image img {
   object-fit: cover;
   object-position: var(--collection-reference-position-desktop, center);
+  transition: transform var(--motion-slow) cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.collection-editorial-reference:hover .collection-editorial-reference-image img {
+  transform: scale(1.032);
+}
+
+.collection-editorial-plate-index {
+  position: absolute;
+  z-index: 2;
+  top: var(--space-3);
+  left: var(--space-3);
+  padding: 0.25rem 0.48rem;
+  border: 1px solid rgb(212 180 121 / 46%);
+  background: rgb(9 10 12 / 86%);
+  color: var(--color-gold-lustre);
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  line-height: 1;
 }
 
 .collection-editorial-reference figcaption {
-  padding-top: var(--space-3);
+  padding-top: var(--space-4);
 }
 
 .collection-editorial-reference figcaption p {
@@ -1953,6 +1998,33 @@ a:focus-visible .collection-artwork-placeholder small::after {
   color: var(--color-text-secondary);
   font-size: 0.84rem;
   line-height: 1.65;
+}
+
+.collection-editorial-expand {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--space-12);
+}
+
+.button--champagne-outline {
+  min-height: 2.75rem;
+  padding: 0.8rem 1.75rem;
+  border: 1px solid var(--color-carbon);
+  background: transparent;
+  color: var(--color-carbon);
+  cursor: pointer;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transition: background-color var(--motion-standard) ease, border-color var(--motion-standard) ease, color var(--motion-standard) ease;
+}
+
+.button--champagne-outline:hover,
+.button--champagne-outline:focus-visible {
+  border-color: var(--color-carbon);
+  background: var(--color-carbon);
+  color: var(--color-porcelain);
 }
 
 .catalogue-section-heading,
@@ -3002,6 +3074,12 @@ a:focus-visible .collection-artwork-placeholder small::after {
 
 .breadcrumbs [aria-current] {
   color: var(--color-champagne-on-dark);
+}
+
+.breadcrumbs-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
 }
 
 .journey-hero {

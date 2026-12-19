@@ -19,24 +19,11 @@ import {
   getJourneyPath,
   type CollectionJourney,
 } from "@/lib/collection-discovery";
-import { getFreeEditorialAsset, getFreeEditorialAssetsForJourney } from "@/lib/free-editorial-media";
-
-const collectionCardImageId: Partial<Record<string, string>> = {
-  women: "FEI-0039",
-  men: "OEI-0002",
-  kids: "OEI-0013",
-  gifts: "FEI-0035",
-  diamond: "FEI-0026",
-  emerald: "FEI-0040",
-  ruby: "OEI-0005",
-  sapphire: "OEI-0008",
-  pearls: "FEI-0018",
-  "precious-metals": "FEI-0031",
-  heritage: "OEI-0006",
-  "high-jewellery": "FEI-0014",
-  silver: "FEI-0023",
-  platinum: "OEI-0009",
-};
+import {
+  getCanonicalCollectionCoverAsset,
+  getFreeEditorialAsset,
+  getFreeEditorialAssetsForJourney,
+} from "@/lib/free-editorial-media";
 
 export const metadata: Metadata = {
   title: "Collections & Discovery",
@@ -172,11 +159,10 @@ export default function CollectionsIndexPage({ searchParams }: PageProps) {
 
         <section aria-labelledby="existing-collections-title" className="existing-collections section-wrap">
           <div className="discovery-index-heading"><div><p className="eyebrow">The established catalogue taxonomy</p><h2 id="existing-collections-title">Existing collections</h2></div><p>Explore the collection routes recorded in the editorial archive. Appearance-led gemstone and metal groupings remain unverified visual studies.</p></div>
-          <nav aria-label="All existing collections" className="collection-index-grid">{collections.filter((item) => item.slug !== "jewellery").map((item) => {
-            const mappedId = collectionCardImageId[item.slug];
-            const asset = mappedId ? getFreeEditorialAsset(mappedId) : undefined;
+          <nav aria-label="All existing collections" className="collection-index-grid">{collections.map((item) => {
+            const asset = getCanonicalCollectionCoverAsset(item.slug);
             return <Link className="collection-index-card" href={`/collections/${item.slug}`} key={item.slug}>
-              <span className="collection-index-card-image">{asset ? <Image alt="" fill sizes="(max-width: 767px) 44vw, (max-width: 1099px) 30vw, 22vw" src={asset.image} style={{ objectPosition: asset.focalPoint.desktop }} /> : <span aria-hidden="true" className={`collection-artwork-placeholder collection-artwork-placeholder--${item.slug}`}><i /><i /><small>{item.label}</small></span>}</span>
+              <span className="collection-index-card-image">{asset ? <Image alt="" fill sizes="(max-width: 767px) 44vw, (max-width: 1099px) 30vw, 22vw" src={asset.image} style={{ objectPosition: asset.focalPoint.desktop }} /> : null}</span>
               <span className="collection-index-card-copy"><small>{item.eyebrow}</small><strong>{item.label}</strong></span><span className="collection-index-card-arrow" aria-hidden="true">↗</span>
             </Link>;
           })}</nav>

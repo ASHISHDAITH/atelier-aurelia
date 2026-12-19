@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import { type CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { EditorialGallery } from "@/components/catalogue/editorial-gallery";
+import { Breadcrumbs } from "@/components/layout/breadcrumbs";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { isClearedEditorialAsset } from "@/lib/catalogue";
@@ -43,7 +44,13 @@ export default async function DiscoveryJourneyPage({ params }: PageProps) {
     <>
       <SiteHeader />
       <main id="main-content" tabIndex={-1}>
-        <nav aria-label="Breadcrumb" className="breadcrumbs section-wrap"><Link href="/">Home</Link><span aria-hidden="true">/</span><Link href="/collections">Collections</Link><span aria-hidden="true">/</span><span aria-current="page">{journey.title}</span></nav>
+        <Breadcrumbs
+          items={[
+            { label: "Home", href: "/" },
+            { label: "Collections", href: "/collections" },
+            { label: journey.title },
+          ]}
+        />
         <header className={`journey-hero section-wrap${featureAsset || leadFreeAsset ? " journey-hero--image" : ""}`}>
           <div className="journey-hero-copy">
             <p className="eyebrow">{journey.group}{journey.editionDate ? ` · Edition ${journey.editionDate}` : ""}</p>
@@ -82,19 +89,13 @@ export default async function DiscoveryJourneyPage({ params }: PageProps) {
           {supportingAssets.length ? <div className="journey-asset-grid">{supportingAssets.map((asset) => <figure key={asset.id}><div><Image alt={asset.alt} fill sizes="(max-width: 767px) 90vw, (max-width: 1099px) 44vw, 30vw" src={asset.image} /></div><figcaption><strong>{asset.title}</strong><span>{asset.visualNote}</span><small>{asset.id} · internal visual reference · rights review pending</small></figcaption></figure>)}</div> : <div className="journey-empty-state"><span className="eyebrow">No mapped references</span><p>As reviewed editorial material becomes available, this route can be curated with appropriate context. No products, prices or availability are represented here.</p></div>}
         </section> : null}
 
-        {editorialReferences.length ? <section aria-labelledby="occasion-editorial-references-title" className="collection-editorial-references section-wrap">
-          <div className="catalogue-section-heading">
-            <div><p className="eyebrow">Approved editorial references</p><h2 className="section-title" id="occasion-editorial-references-title">Curated visual studies</h2></div>
-            <p className="catalogue-section-intro">These independently licensed photographs illustrate mood and styling only. Depicted pieces are not Atelier Aurelia inventory, and no material, gemstone, suitability or product claim is made.</p>
-          </div>
-          <div className="collection-editorial-reference-grid">{editorialReferences.map((asset) => <figure className="collection-editorial-reference" key={asset.id}>
-            <div className={`collection-editorial-reference-image${asset.orientation === "landscape" ? " collection-editorial-reference-image--landscape" : ""}`}><Image alt={asset.alt} fill sizes="(max-width: 767px) 90vw, (max-width: 1099px) 44vw, 30vw" src={asset.image} style={{
-              "--collection-reference-position-desktop": asset.focalPoint.desktop,
-              "--collection-reference-position-mobile": asset.focalPoint.mobile,
-            } as CSSProperties} /></div>
-            <figcaption><span className="catalogue-card-id">{asset.id} · independent editorial photograph</span><p>{asset.alt}</p></figcaption>
-          </figure>)}</div>
-        </section> : null}
+        <EditorialGallery
+          assets={editorialReferences}
+          eyebrow="Approved editorial references"
+          heading="Curated visual studies"
+          intro="These independently licensed photographs illustrate mood and styling only. Depicted pieces are not Atelier Aurelia inventory, and no material, gemstone, suitability or product claim is made."
+          titleId="occasion-editorial-references-title"
+        />
 
         {relatedCollections.length ? <section aria-labelledby="journey-collections-title" className="journey-related section-wrap"><div className="discovery-index-heading"><div><p className="eyebrow">From the current archive</p><h2 id="journey-collections-title">Related collections</h2></div><p>These links follow existing collection membership recorded in the editorial catalogue.</p></div><nav aria-label="Related existing collections" className="journey-related-links">{relatedCollections.map((collection) => <Link href={`/collections/${collection.slug}`} key={collection.slug}><strong>{collection.label}</strong><span>{collection.eyebrow}</span><span aria-hidden="true">↗</span></Link>)}</nav></section> : null}
 
