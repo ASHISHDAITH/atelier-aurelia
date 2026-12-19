@@ -9,7 +9,7 @@
 | 1 | `women` | `/collections/women` | `OEI-0063` | **38** | Pearl parure, statement earrings, cascades & fine-jewellery studies |
 | 2 | `men` | `/collections/men` | `OEI-0081` | **18** | Engraved silver torque, signets, sculpted cuffs & architectural neckwear |
 | 3 | `kids` | `/collections/kids` | `OEI-0097` | **17** | Enamelled botanical and miniature keepsake studies (still-life only) |
-| 4 | `gifts` | `/collections/gifts` | `OEI-0108` | **18** | Rock-crystal keepsake case, pendants, lockets & presentation objects |
+| 4 | `gifts` | `/collections/gifts` | `FEI-0035` | **18** | Jewelled keepsake cases, crystal pendants, lockets & ribboned boxes |
 | 5 | `diamond` | `/collections/diamond` | `OEI-0037` | **19** | Belle Époque diamond bow brooch, faceted rings & platinum-set studies |
 | 6 | `emerald` | `/collections/emerald` | `OEI-0058` | **20** | Sculptural green stone, carved forms & green enamel settings |
 | 7 | `ruby` | `/collections/ruby` | `OEI-0052` | **19** | Crimson eternity bands, rosette studs, cabochons & filigree crescents |

@@ -2054,7 +2054,7 @@ export const canonicalCollectionCoverIds: Record<string, string> = {
   women: "OEI-0063",
   men: "OEI-0081",
   kids: "OEI-0097",
-  gifts: "OEI-0108",
+  gifts: "FEI-0035",
   diamond: "OEI-0037",
   emerald: "OEI-0058",
   ruby: "OEI-0052",
