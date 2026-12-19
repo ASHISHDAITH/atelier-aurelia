@@ -25,9 +25,16 @@ for (const collection of collections) {
     if (cover.image.toLowerCase().endsWith(".svg")) {
       errors.push(`Collection "${collection.slug}" cover ${cover.id} must not be SVG.`);
     }
-    const coverPath = path.join(ROOT, "public", cover.image.replace(/^\//, ""));
-    if (!existsSync(coverPath) || statSync(coverPath).size <= 0) {
-      errors.push(`Collection "${collection.slug}" cover file missing on disk: ${cover.image}`);
+    const approvedPexelsCover =
+      cover.image.startsWith("https://images.pexels.com/photos/") &&
+      cover.sourcePage.startsWith("https://www.pexels.com/photo/") &&
+      cover.licenseUrl === "https://www.pexels.com/license/" &&
+      cover.licenseName.startsWith("Pexels License");
+    if (!approvedPexelsCover) {
+      const coverPath = path.join(ROOT, "public", cover.image.replace(/^\\//, ""));
+      if (!existsSync(coverPath) || statSync(coverPath).size <= 0) {
+        errors.push(`Collection "${collection.slug}" cover file missing on disk: ${cover.image}`);
+      }
     }
     if (usedCovers.has(cover.id)) {
       errors.push(`Duplicate collection cover image ID across canonical cards: ${cover.id}`);
@@ -82,4 +89,4 @@ if (errors.length) {
   process.exit(1);
 }
 
-console.log(`\nPASS: All ${collections.length} canonical categories have >= ${MIN_IMAGES_PER_CATEGORY} distinct local verified images and unique raster covers.`);
+console.log(`\nPASS: All ${collections.length} canonical categories have >= ${MIN_IMAGES_PER_CATEGORY} distinct local verified images and unique approved local or Pexels raster covers.`);
