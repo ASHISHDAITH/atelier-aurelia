@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-20 — Phase 32 Full-Category Photography, Reusable Gallery Architecture, Premium Static Cover & Cloudflare Free Setup
+- Ingested `106` Cleveland Museum of Art `CC0 1.0` studio photographs (`OEI-0015`..`OEI-0120`) into `public/media/open-editorial/` with SHA-256 provenance in `docs/phase23/phase23-open-editorial-register.csv`, giving every canonical collection `17`–`132` distinct approved jewellery photographs and `15` unique raster covers (`scripts/validate-category-media.mjs`, `lib/category-media.test.mjs`, `79/79` unit tests).
+- Refactored collection & discovery pages with reusable `Breadcrumbs`, `CollectionCover`, progressive `4:5` `EditorialGallery`, `RelatedCollections`, and `QueryProductDiscovery` (`SSG` restored across all `/collections/[slug]` routes), plus two-column vitrine responsive grid (`381px–767px`).
+- Updated the homepage opening hero (`components/home/cinematic-hero-media.tsx`, `app/globals.css`) to render the static `/media/atelier-aurelia-premium-homepage-cover.webp` campaign artwork without MP4 playback across desktop (`1920`, `1440`) and stacked `3:2` mobile (`390`, `320`) compositions.
+- Configured `@opennextjs/cloudflare` Free tier (`open-next.config.ts` using `staticAssetsIncrementalCache`, `wrangler.jsonc` using `ASSETS` static binding only, and `package.json` `cf:*` scripts), removed incompatible `cacheComponents`/`partialPrefetching` flags for `workerd`, verified local Worker preview (`0` runtime errors), and documented architecture, audits, inventory, and provenance under `docs/`.
+
 ## 2026-12-16 — Phase 31.1 Cross-Platform Backup Path Validation & CI Fix
 - Fixed Ubuntu GitHub Actions CI failures in `scripts/phase25/validate-backup-manifest.mjs` by dispatching `path.win32` vs `path.posix` normalization from path-string syntax rather than host OS, preserving UNC/traversal/mixed-separator rejections and separator-aware ancestor/descendant collision checks.
 - Expanded `lib/backup-manifest.test.mjs` with cross-platform Windows, POSIX, sibling, case-insensitivity, dot-segment, root `/`, UNC, relative, and traversal tests (`76/76` passing) and recorded `docs/phase31/phase31-1-ci-correction-report.md`.

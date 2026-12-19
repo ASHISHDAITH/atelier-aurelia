@@ -1,95 +1,18 @@
-"use client";
-
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
 
-const poster = "/media/open-editorial/optimized/oei-0004.webp";
-const film = "/media/phase1/model-wearing-diamond-necklace-editorial.mp4";
-
-type NavigatorWithConnection = Navigator & {
-  connection?: EventTarget & { saveData?: boolean };
-};
+const HERO_COVER_SRC = "/media/atelier-aurelia-premium-homepage-cover.webp";
 
 export function CinematicHeroMedia() {
-  const frameRef = useRef<HTMLDivElement>(null);
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const [motionAllowed, setMotionAllowed] = useState(false);
-  const [isInView, setIsInView] = useState(false);
-  const [isPlaying, setIsPlaying] = useState(false);
-  const [playbackFailed, setPlaybackFailed] = useState(false);
-
-  useEffect(() => {
-    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const connection = (navigator as NavigatorWithConnection).connection;
-    const updatePreference = () => {
-      setMotionAllowed(!preference.matches && connection?.saveData !== true);
-    };
-
-    updatePreference();
-    preference.addEventListener("change", updatePreference);
-    connection?.addEventListener("change", updatePreference);
-    return () => {
-      preference.removeEventListener("change", updatePreference);
-      connection?.removeEventListener("change", updatePreference);
-    };
-  }, []);
-
-  useEffect(() => {
-    const frame = frameRef.current;
-    if (!frame) return;
-    if (typeof IntersectionObserver === "undefined") {
-      const raf = requestAnimationFrame(() => setIsInView(true));
-      return () => cancelAnimationFrame(raf);
-    }
-
-    const observer = new IntersectionObserver(
-      ([entry]) => setIsInView(entry.isIntersecting),
-      { threshold: 0.1 },
-    );
-    observer.observe(frame);
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-    if (!motionAllowed || !isInView || playbackFailed) {
-      video.pause();
-      return;
-    }
-
-    let cancelled = false;
-    void video.play().catch((error: unknown) => {
-      if (cancelled) return;
-      if (error instanceof Error && error.name === "AbortError") return;
-      setPlaybackFailed(true);
-    });
-    return () => {
-      cancelled = true;
-      video.pause();
-    };
-  }, [isInView, motionAllowed, playbackFailed]);
-
   return (
-    <div className="hero-media" ref={frameRef}>
-      <Image alt="" fill preload fetchPriority="high" sizes="100vw" src={poster} />
-      {motionAllowed && isInView && !playbackFailed ? (
-        <video
-          aria-hidden="true"
-          className={isPlaying ? "hero-video hero-video--playing" : "hero-video"}
-          loop
-          muted
-          onError={() => setPlaybackFailed(true)}
-          onPause={() => setIsPlaying(false)}
-          onPlaying={() => setIsPlaying(true)}
-          playsInline
-          poster={poster}
-          preload="none"
-          ref={videoRef}
-        >
-          <source src={film} type="video/mp4" />
-        </video>
-      ) : null}
+    <div className="hero-media">
+      <Image
+        alt=""
+        fetchPriority="high"
+        fill
+        preload
+        sizes="100vw"
+        src={HERO_COVER_SRC}
+      />
     </div>
   );
 }

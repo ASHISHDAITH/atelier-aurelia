@@ -1,5 +1,14 @@
 # Atelier Aurelia — Milestones
 
+## Phase 32 — Full-Category Jewellery Photography, Premium Static Cover & Cloudflare Free Setup (2026-12-20)
+- [x] Ingested `106` CMA `CC0 1.0` studio photographs (`OEI-0015`..`OEI-0120`) with originals + WebP derivatives + SHA-256 provenance (`docs/phase23/phase23-open-editorial-register.csv`)
+- [x] Mapped `>= 17` distinct verified jewellery photos across all `15` canonical categories (`17` to `132`) + `15` unique raster covers + all `30` discovery journeys (`scripts/validate-category-media.mjs` + `lib/category-media.test.mjs`)
+- [x] Extracted reusable `Breadcrumbs`, `CollectionCover`, `EditorialGallery`, `RelatedCollections`, and client `QueryProductDiscovery` (`SSG` on all `/collections/[slug]`) + 2-column mobile `4:5` vitrine layout
+- [x] Replaced homepage hero video/poster with static campaign cover `/media/atelier-aurelia-premium-homepage-cover.webp` and verified `1920`, `1440`, `390`, `320` renders with zero overlap or `.mp4` requests
+- [x] Configured `$0` Cloudflare Workers (`open-next.config.ts`, `wrangler.jsonc`, `staticAssetsIncrementalCache`), fixed `workerd` `cacheComponents` hang, verified `npm.cmd run cf:build` & `wrangler dev --local`
+- [x] Added/updated `docs/{design,jewellery-category-inventory,cloudflare-deployment,media-asset-register,media-rights-register,image-provenance,page-audit,responsive-qa}.md` & `docs/phase18/evidence/`
+- [ ] External Launch Blockers (Owner Action): verified SKUs (`verifiedProducts`), held Pexels/`AA-*`/Adobe clearances, `CLASS A`/`B` encrypted backup, and live Cloudflare deploy authorization
+
 ## Phase 31 — Unified Evidence Intake & Final Commercial Readiness Verification (2026-12-16)
 - [x] Re-verified `.cache/phase{21,24,29}` intakes, `C:\jwellery\recovery`, `C:\jwellery\photo` (`98` untouched), host env/files, Windows storage (`C:\` `CLASS D` only), and BitLocker (`Access denied`)
 - [x] Built single-command readiness gate runner (`scripts/phase31/run-release-readiness-gate.mjs`) + automated regression test (`lib/phase31-readiness.test.mjs`) generating `docs/phase31/phase31-readiness-summary.json`
