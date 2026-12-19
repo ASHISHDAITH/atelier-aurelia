@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { getFreeEditorialAsset } from "@/lib/free-editorial-media";
 import { formatAvailability, formatComparisonPrice, formatGemstones, formatProductMaterial, formatSpecifications, MAX_SELECTION_SIZE } from "@/lib/selection";
 import { useSelection } from "./selection-provider";
 
@@ -18,21 +19,66 @@ export function SelectionPageContent() {
         <p className="product-sku">{product.sku}</p><h2><Link href={`/products/${product.slug}`}>{product.name}</Link></h2>
         <p>{product.seo.description}</p><button aria-label={`Remove ${product.name} from selection`} className="selection-remove" onClick={() => remove(product.productId)} type="button">Remove from selection</button>
       </li>)}</ul>
-    </> : <div className="selection-empty-state">
-      <span aria-hidden="true" className="empty-mark">A</span><p className="eyebrow">A considered beginning</p>
-      <h2>No pieces in your selection yet.</h2>
-      <p>Pieces can be added here when verified products are available. Editorial references remain separate and cannot be saved as products.</p>
-      <Link className="text-link text-link--dark" href="/collections">Explore the collections <span aria-hidden="true">→</span></Link>
-    </div>}
+    </> : (() => {
+      const showcase = getFreeEditorialAsset("FEI-0014");
+      return (
+        <div className={`selection-empty-state${showcase ? " selection-empty-state--with-media" : ""}`}>
+          {showcase ? (
+            <div className="empty-state-media">
+              <div className="empty-state-frame">
+                <Image
+                  alt={showcase.alt}
+                  fill
+                  sizes="(max-width: 767px) 84vw, 24rem"
+                  src={showcase.image}
+                  style={{ objectPosition: showcase.focalPoint.desktop }}
+                />
+              </div>
+              <p className="empty-state-caption">Editorial visual study · Not saved as a product record</p>
+            </div>
+          ) : null}
+          <div className="empty-state-body">
+            <p className="eyebrow">A considered beginning</p>
+            <h2>No pieces in your selection yet.</h2>
+            <p>Pieces can be added here when verified products are available. Editorial references remain separate and cannot be saved as products.</p>
+            <Link className="text-link text-link--dark" href="/collections">Explore the collections <span aria-hidden="true">→</span></Link>
+          </div>
+        </div>
+      );
+    })()}
   </section>;
 }
 
 export function SelectionComparisonContent() {
   const { selectedProducts, count, remove } = useSelection();
-  if (selectedProducts.length < 2) return <section className="selection-page section-wrap">
-    <p className="eyebrow">A closer consideration</p><h1 className="section-title">Compare <em>pieces.</em></h1>
-    <div className="selection-empty-state"><span aria-hidden="true" className="empty-mark">A</span><h2>{selectedProducts.length ? "Select one more verified piece." : "Your selection is not ready to compare."}</h2><p>Comparison becomes available when two or more verified creations are in your selection. No editorial imagery is used as product data.</p><Link className="text-link text-link--dark" href="/selection">Return to your selection <span aria-hidden="true">→</span></Link></div>
-  </section>;
+  if (selectedProducts.length < 2) {
+    const compareShowcase = getFreeEditorialAsset("OEI-0006");
+    return <section className="selection-page section-wrap">
+      <p className="eyebrow">A closer consideration</p><h1 className="section-title">Compare <em>pieces.</em></h1>
+      <div className={`selection-empty-state${compareShowcase ? " selection-empty-state--with-media" : ""}`}>
+        {compareShowcase ? (
+          <div className="empty-state-media">
+            <div className="empty-state-frame">
+              <Image
+                alt={compareShowcase.alt}
+                fill
+                sizes="(max-width: 767px) 84vw, 24rem"
+                src={compareShowcase.image}
+                style={{ objectPosition: compareShowcase.focalPoint.desktop }}
+              />
+            </div>
+            <p className="empty-state-caption">Editorial visual study · Comparison requires verified pieces</p>
+          </div>
+        ) : null}
+        <div className="empty-state-body">
+          <p className="eyebrow">Private comparison</p>
+          <h2>{selectedProducts.length ? "Select one more verified piece." : "Your selection is not ready to compare."}</h2>
+          <p>Comparison becomes available when two or more verified creations are in your selection. No editorial imagery is used as product data.</p>
+          <Link className="text-link text-link--dark" href="/selection">Return to your selection <span aria-hidden="true">→</span></Link>
+        </div>
+      </div>
+    </section>;
+  }
 
   const rows: { label: string; value: (product: (typeof selectedProducts)[number]["product"]) => string }[] = [
     { label: "SKU", value: (product) => product.sku || "Not provided" },

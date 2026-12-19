@@ -1,0 +1,74 @@
+Phase 18F.3 task-start working-tree snapshot
+Branch: feat/phase-4c-private-selection
+HEAD: 0e8636159dd24e4b73ff32e73db4557116d5c78f
+Build ID: rrdfI2ZGBB8ALMUVSmv24
+
+Modified files already present before Phase 18F.3:
+ M CHANGELOG.md
+ M app/collections/[slug]/page.tsx
+ M app/collections/page.tsx
+ M app/globals.css
+ M app/layout.tsx
+ M app/page.tsx
+ M brain.md
+ M components/home/cinematic-hero-media.tsx
+ M components/home/editorial-home.tsx
+ M components/layout/desktop-navigation.tsx
+ M components/layout/site-footer.tsx
+ M components/layout/site-header.tsx
+ M docs/design-system.md
+ M docs/media-library.md
+ M docs/media-publication-checklist.md
+ M docs/quality-gates.md
+ M lib/discovery.test.mjs
+ M lib/security-config.ts
+ M lib/security.test.mjs
+ M lib/site-config.ts
+ M package-lock.json
+ M proxy.ts
+ M scripts/security-smoke-test.mjs
+ M task.md
+
+Untracked paths already present before Phase 18F.3:
+?? .agents/
+?? app/discover/
+?? app/phase18a.css
+?? app/phase18d.css
+?? app/phase18f-homepage.css
+?? components/home/editorial-pointer.tsx
+?? docs/agents/
+?? docs/design-refinement/
+?? docs/design-skills/
+?? docs/design-system/
+?? docs/final-release-blockers.md
+?? docs/final-remediation-report.md
+?? docs/final-verification-matrix.csv
+?? docs/launch-readiness-checklist.md
+?? docs/media-handoff/
+?? docs/phase10/
+?? docs/phase12/
+?? docs/phase14/
+?? docs/phase15/
+?? docs/phase16/
+?? docs/phase17/
+?? docs/phase18/
+?? docs/phase18a/
+?? docs/phase18b/
+?? docs/phase18c/
+?? docs/phase18d/
+?? docs/phase18e/
+?? docs/phase18f-homepage/
+?? docs/phase18f/
+?? docs/phase6-final-qa-report.md
+?? docs/phase6/
+?? docs/phase7/
+?? docs/phase8/
+?? docs/phase9/
+?? docs/research/
+?? docs/skills/
+?? lib/collection-discovery.test.mjs
+?? lib/collection-discovery.ts
+?? scripts/phase17-route-data.mjs
+?? scripts/phase17-runtime-verification.ps1
+?? scripts/phase18f/
+?? skills-lock.json

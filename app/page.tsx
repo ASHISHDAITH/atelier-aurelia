@@ -5,9 +5,9 @@ import { SiteHeader } from "@/components/layout/site-header";
 export default function HomePage() {
   return (
     <>
-      <SiteHeader />
+      <SiteHeader variant="homepage" />
       <EditorialHome />
-      <SiteFooter />
+      <SiteFooter variant="homepage" />
     </>
   );
 }

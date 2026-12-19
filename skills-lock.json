@@ -1,0 +1,40 @@
+{
+  "skills": {
+    "frontend-design": {
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "computedHash": "83485963700bcf11d5bf78118facb301676b69d918fee2e45a95e7f1a2840f6c",
+      "installMode": "copy",
+      "ref": "main",
+      "skillPath": "skills/frontend-design/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    },
+    "ui-ux-pro-max": {
+      "commit": "dc798091282c826f85948d65968ac75492e62b9d",
+      "computedHash": "5905a2b470ca86077daf03f3c13361b949a702ae9f98399515abc55882cb9aa3",
+      "installMode": "copy",
+      "ref": "main",
+      "skillPath": "cli/assets/templates/platforms/agent.json",
+      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "sourceType": "github"
+    },
+    "vercel-composition-patterns": {
+      "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+      "computedHash": "3c9058e503999afbb75b930ac2ced45406e321eec7e68827e6248fac0e5862a9",
+      "installMode": "copy",
+      "ref": "main",
+      "skillPath": "skills/composition-patterns/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
+    },
+    "vercel-react-best-practices": {
+      "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+      "installMode": "copy",
+      "ref": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+      "skillPath": "skills/react-best-practices/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

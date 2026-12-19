@@ -1,0 +1,14 @@
+# Atelier Aurelia — Complete Route & Page Audit (`docs/page-audit.md`)
+
+**Scope:** All `78` static/dynamic Next.js App Router entries (`77` public & QA-inventoried routes) across `/` homepage, `/collections` discovery hub, `15` canonical `/collections/[slug]` landings, `52` `/discover/[dimension]/[slug]` paths, `/search`, `/selection`, `/selection/compare`, `/products/[slug]` guarded boundary, `/collections/gifting` redirect (`308 -> /collections/gifts`), `/robots.txt`, `/sitemap.xml`, and `404` boundary.
+
+| Section / Route | Rendering | Design & Photographic State | Verification Gate |
+|---|---|---|---|
+| `/` (Homepage) | Static (`○`) | New static artwork ([atelier-aurelia-premium-homepage-cover.webp](file:///C:/jwellery/atelier-aurelia/public/media/atelier-aurelia-premium-homepage-cover.webp)), `GenerationEdit` (4 photographic tiles), `Selected expressions` (3 studies), `Explore the edit` (15 unique category covers), `Maison`, `Fine Jewellery`, unified dark footer | `PASS` (Hero QA at `1920`, `1440`, `390`, `320` + Phase 27 QA + `axe-core` `0` violations) |
+| `/collections` | Dynamic (`ƒ`) | Hero study (`OEI-0006`), Wearer/Occasion/Expression/Current Edit cards (all 30 journey keys visually backed), editorial cross-filters, all `15` canonical collection cards with unique photographs (`0` placeholders) | `PASS` (`0` broken images, `0` console errors, `0` axe violations) |
+| `/collections/[slug]` (`15` categories) | SSG (`●`) | Shared `Breadcrumbs`, `CollectionCover`, progressive `EditorialGallery` (`4:5` vitrine grid, 17–132 cleared studies/category), `QueryProductDiscovery`, `EditorialCollection`, `MetHeritageArchive` (`/collections/maison` only), `EditorialFilms`, `RelatedCollections` | `PASS` (`npm.cmd run validate:category-media`, `lib/category-media.test.mjs`, Chrome desktop+mobile checks) |
+| `/discover/[dimension]/[slug]` | SSG (`●`) | Shared `Breadcrumbs`, photographic lead hero, `EditorialGallery`, related collections & journeys; all `30` taxonomy keys mapped | `PASS` (`lib/category-media.test.mjs`, Phase 27 route probe) |
+| `/search` | Dynamic (`ƒ`) | Single `<h1>` outside Suspense fallback (`CLS = 0`), bounded query sanitization (`verifiedProducts = []` preserved honestly) | `PASS` (`lib/security.test.mjs`, `lib/phase27-qa.test.mjs`, `axe-core`) |
+| `/selection`, `/selection/compare` | Static (`○`) | Browser-local 6-item tray & comparison table; suppressed product metadata while empty | `PASS` (`lib/selection.test.mjs`, `axe-core`) |
+| `/products/[slug]` | SSG / Dynamic guard | Allowlisted via `publishedProductSlugs = []`; returns `404` without fabricated SKUs; `Product` JSON-LD suppressed (`null`) | `PASS` (`lib/catalogue-contract.test.mjs`, `security-smoke-test.mjs`) |
+| `/robots.txt`, `/sitemap.xml` | Static (`○`) | Prelaunch indexing lock active (`Disallow: /`, empty sitemap) until canonical origin + HSTS + Phase 28 approval pass | `PASS` (`lib/indexing-policy.test.mjs`, Cloudflare Worker check) |

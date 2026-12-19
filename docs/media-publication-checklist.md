@@ -27,4 +27,18 @@ Use this checklist for each asset and intended placement. Technical success does
 
 ## Current decision
 
-All 27 application media copies are marked `UNKNOWN` in the register because available provenance records establish source-copy identity and local editorial intent but do not establish licences, ownership, brand clearance, or applicable releases. They remain local design/review material and are not cleared for commercial production publication. This status is a documentation finding, not legal advice or a claim that any asset is infringing.
+### Phase 20 media reconciliation — 2026-12-14
+
+See [`docs/phase20/media-rights-reconciliation-report.md`](phase20/media-rights-reconciliation-report.md) and [`docs/phase20/unregistered-originals-audit.csv`](phase20/unregistered-originals-audit.csv). All 30 `AA-*` records remain `UNKNOWN` (`30/30` app-copy SHA-256 verified), all 7 Adobe Stock references remain `HOLD`, `FEI-0041` remains `HOLD` (`Anton Pronin / Pronin Inc.` conflict), and all 8 unregistered Pexels-named originals remain unmapped (`7 HOLD`, `1 REJECT`). The 12 approved Pexels editorial references (`FEI-0014, 0015, 0018, 0022, 0023, 0026, 0031, 0033, 0035, 0038, 0039, 0040`) and 17 Met CC0 historical objects remain approved solely within their documented editorial/historical boundaries.
+
+### Historical summary
+
+All **30 currently registered application media files** are marked `UNKNOWN` because available provenance records establish source-copy identity and local editorial intent but do not establish licences, ownership, brand clearance, or applicable releases. They remain local design/review material and are not cleared for commercial production publication. This status is a documentation finding, not legal advice or a claim that any asset is infringing.
+
+### Current inventory correction — 2026-11-25
+
+The earlier 27-file application set was extended by three documented derivatives: AA-0099 mobile crop, AA-0100 AA-0098 poster and AA-0101 AA-0003 poster. The current rights register contains 30 rows and every row remains `UNKNOWN — do not publish commercially pending review.` Earlier dated reports retain their historical counts; no rights status was changed by the Phase 6 audit.
+
+### Phase 12 evidence intake — 2026-12-10
+
+The Phase 12 working register and individual clearance records are in `phase12/`. All 30 assets remain UNKNOWN; the new packet documents source-defined placement and per-asset evidence requirements but does not grant permission or change the original register. Commercial use remains blocked pending authentic documentary review.

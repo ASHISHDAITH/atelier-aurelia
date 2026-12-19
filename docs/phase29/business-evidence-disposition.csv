@@ -1,0 +1,7 @@
+Category,ItemName,TemplateLocation,RepoEvidenceFound,DraftCreated,OwnerApproved,Publishable,Disposition,RequiredOwnerAction
+Legal Identity,Legal Entity Name & Registration,.cache/phase29-owner-intake/04-business/legal-identity-template.json,false,true,false,false,BLOCKED — OWNER ACTION REQUIRED,Supply legal corporate name registration number and authority
+Tax Identity,GSTIN & PAN / Tax Identifier,.cache/phase29-owner-intake/04-business/legal-identity-template.json,false,true,false,false,BLOCKED — OWNER ACTION REQUIRED,Supply verified tax registration numbers
+Location & Law,Registered Address Operating Address & Jurisdiction,.cache/phase29-owner-intake/04-business/legal-identity-template.json,false,true,false,false,BLOCKED — OWNER ACTION REQUIRED,Supply registered & operating address country & governing jurisdiction
+Customer Support,Support Email Phone Hours & SLA,.cache/phase29-owner-intake/04-business/customer-support-template.json,false,true,false,false,BLOCKED — OWNER ACTION REQUIRED,Supply verified customer support channels and SLA
+Launch Scope,Launch Model Decision (Option A vs Option B),.cache/phase29-owner-intake/04-business/launch-model-template.json,false,true,false,false,BLOCKED — OWNER ACTION REQUIRED,Select and sign Option A (Enquiry-Led) or Option B (Full Ecommerce)
+Customer Policies,Nine Customer Legal & Care Policy Drafts,.cache/phase29-owner-intake/04-business/business-policies/,false,true,false,false,BLOCKED — OWNER ACTION REQUIRED,Review all 9 drafts with qualified legal counsel and issue owner sign-off

@@ -50,6 +50,10 @@ export function getPublishedProducts(products: VerifiedProduct[]): VerifiedProdu
   return products.filter((product) => product.status === "active" && validateVerifiedProduct(product as unknown as Record<string, unknown>).length === 0);
 }
 
+export function getAllowlistedPublishedProducts(products: VerifiedProduct[], allowlistedSlugs: ReadonlySet<string>): VerifiedProduct[] {
+  return getPublishedProducts(products).filter((product) => allowlistedSlugs.has(product.slug));
+}
+
 export function productMatchesSearch(product: VerifiedProduct, query: string): boolean {
   const term = normalizedText(query);
   if (!term) return true;

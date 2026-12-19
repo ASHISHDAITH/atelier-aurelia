@@ -1,6 +1,12 @@
 ﻿# Media Library — Phase 2
 
+> **Phase 20 reconciliation note (2026-12-14):** All 30 `AA-*` assets referenced below remain `UNKNOWN` (`30/30` SHA-256 verified); 12 contemporary Pexels `FEI-*` assets (`approved-editorial-use`) and 17 historical Met CC0 records (`/collections/maison` only) have separate verified registers (`docs/media-handoff/`). See [`docs/phase20/media-rights-reconciliation-report.md`](phase20/media-rights-reconciliation-report.md).
+
 Reviewed against all 20 still-image contact sheets (88 source images) and three locally decoded timeline samples per video (approximately 0.8s, 3.5s and 7.0s). Originals at `C:\jwellery\photo` were read only. Every source remains pending source/license/release and product-fact review; inferred labels do not establish gem, metal, audience, product identity or sales readiness.
+
+## Phase 18A presentation mapping
+
+The visual refinement consumes existing project copies and catalogue mappings only. Homepage collection tiles resolve each collection's existing `featuredAssetIds`; collection-directory tiles use the same field; wearer, occasion and expression cards resolve through `getJourneyAssets()` and the existing discovery taxonomy. An unmapped path keeps a neutral editorial placeholder. No media files or catalogue mappings were added or changed for this phase. All 30 app media rights records remain `UNKNOWN`; these presentation references are internal design-review material and are not commercially cleared.
 
 ## Stills (88 source files)
 
@@ -126,3 +132,10 @@ See `media-provenance.md` for derivative method details and `media-rights-regist
 - Use `NEEDS_REVIEW` media for local concept work only until rights, releases, provenance, item identity and specifications are confirmed. Generated boards/storyboards stay internal-reference-only.
 - AA-0067 / AA-0068 are an exact duplicate pair. AA-0068 is the suggested canonical source only after owner review. Other visual-similarity candidates remain distinct until reviewed.
 - Do not derive SKU, price, purity, gemstone identity/grade/carat, certification, stock or service commitments from media.
+
+## Free editorial stock additions (Phase 18F.7)
+
+- New stock is recorded separately in `docs/media-handoff/free-editorial-image-register.csv`; it does not enter `lib/catalogue.ts` or the verified product catalogue.
+- `FEI-0001` is a Pexels product-only image, placed as visual-only local prototype art on the homepage and High Jewellery collection hero. Its clear faceted stone is not labelled as a diamond, and it is not represented as an Atelier Aurelia item. It is not cleared for production publication pending third-party design-right review.
+- The source original and generated WebP are in `public/media/free-editorial/`. Eight additional downloaded candidates are retained as rejected evidence and are not referenced by the application.
+- See `docs/media-handoff/free-editorial-image-placement-matrix.csv` for exact mapped routes and explicit unmatched routes. Existing UNKNOWN rights statuses were not changed.

@@ -1,0 +1,2 @@
+ID,Route,Viewport,Severity,RuleID,Impact,AffectedElements,Reproduction,Status
+P18-PENDING,All requested pages,,N/A,N/A,Not assessed in browser,N/A,Complete user-led Edge and accessibility review,OPEN - NOT TESTED

@@ -7,7 +7,10 @@ import { AddToSelection } from "@/components/selection/selection-provider";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { editorialAssets, verifiedProducts } from "@/lib/catalogue";
+import { buildVerifiedProductJsonLd } from "@/lib/catalogue-contract";
 import { findPublishedProduct, formatVerifiedPrice, getApprovedProductImages, getApprovedProductVideos } from "@/lib/discovery";
+import { getCanonicalOrigin } from "@/lib/env-contract";
+import { publishedProductSlugs } from "@/lib/security-config";
 
 export function generateStaticParams() {
   const verifiedSlugs = verifiedProducts.filter((product) => product.status === "active").map(({ slug }) => ({ slug }));
@@ -17,7 +20,10 @@ export function generateStaticParams() {
 
 type ProductPageProps = { params: Promise<{ slug: string }> };
 
+const allowlistedSlugs = new Set<string>(publishedProductSlugs);
+
 function publishedProduct(slug: string) {
+  if (!allowlistedSlugs.has(slug)) return undefined;
   const product = findPublishedProduct(verifiedProducts, slug);
   if (!product) return undefined;
   const images = getApprovedProductImages(product, editorialAssets);
@@ -41,11 +47,13 @@ export default async function ProductPage({ params }: ProductPageProps) {
   if (!item) notFound();
   const { product, images } = item;
   const films = getApprovedProductVideos(product);
+  const productJsonLd = buildVerifiedProductJsonLd(product, images, getCanonicalOrigin());
 
   return (
     <>
       <SiteHeader />
       <main id="main-content" tabIndex={-1}>
+        {productJsonLd ? <script type="application/ld+json">{JSON.stringify(productJsonLd)}</script> : null}
         <nav aria-label="Breadcrumb" className="breadcrumbs section-wrap"><Link href="/collections">Collections</Link><span aria-hidden="true">/</span><span aria-current="page">{product.name}</span></nav>
         <article className="product-detail section-wrap">
           <ProductGallery images={images} name={product.name} />

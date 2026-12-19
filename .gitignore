@@ -54,6 +54,8 @@ next-env.d.ts
 # local caches and temporary outputs
 .cache/
 .turbo/
+/.open-next/
+/.wrangler/
 *.log
 *.tmp
 *.temp

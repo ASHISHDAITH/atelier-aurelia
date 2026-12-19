@@ -1,0 +1,54 @@
+ M CHANGELOG.md
+ M app/collections/[slug]/page.tsx
+ M app/collections/page.tsx
+ M app/globals.css
+ M app/layout.tsx
+ M brain.md
+ M components/home/editorial-home.tsx
+ M components/layout/desktop-navigation.tsx
+ M components/layout/site-footer.tsx
+ M docs/design-system.md
+ M docs/media-library.md
+ M docs/media-publication-checklist.md
+ M docs/quality-gates.md
+ M lib/discovery.test.mjs
+ M lib/security-config.ts
+ M lib/security.test.mjs
+ M lib/site-config.ts
+ M package-lock.json
+ M proxy.ts
+ M scripts/security-smoke-test.mjs
+ M task.md
+?? .agents/
+?? app/discover/
+?? app/phase18a.css
+?? docs/agents/
+?? docs/design-refinement/
+?? docs/design-skills/
+?? docs/design-system/
+?? docs/final-release-blockers.md
+?? docs/final-remediation-report.md
+?? docs/final-verification-matrix.csv
+?? docs/launch-readiness-checklist.md
+?? docs/phase10/
+?? docs/phase12/
+?? docs/phase14/
+?? docs/phase15/
+?? docs/phase16/
+?? docs/phase17/
+?? docs/phase18/
+?? docs/phase18a/
+?? docs/phase18b/
+?? docs/phase18c/
+?? docs/phase6-final-qa-report.md
+?? docs/phase6/
+?? docs/phase7/
+?? docs/phase8/
+?? docs/phase9/
+?? docs/research/
+?? docs/skills/
+?? lib/collection-discovery.test.mjs
+?? lib/collection-discovery.ts
+?? scripts/phase17-route-data.mjs
+?? scripts/phase17-runtime-verification.ps1
+?? skills-lock.json

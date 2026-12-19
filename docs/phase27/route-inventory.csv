@@ -1,0 +1,78 @@
+route,page_category,rendering_mode,expected_http_status,actual_http_status,indexing_policy,h1_count,title_present,description_present,qa_status,defect_count
+"/","Homepage","Static",200,200,"Blocked (Prelaunch)",1,true,true,PASS,0
+"/collections","Jewellery collections","PPR",200,200,"Blocked (Prelaunch)",1,true,true,PASS,0
+"/collections/women","Collection detail pages","PPR",200,200,"Blocked (Prelaunch)",1,true,true,PASS,0
+"/collections/men","Collection detail pages","PPR",200,200,"Blocked (Prelaunch)",1,true,true,PASS,0
+"/collections/kids","Collection detail pages","PPR",200,200,"Blocked (Prelaunch)",1,true,true,PASS,0
+"/collections/gifts","Collection detail pages","PPR",200,200,"Blocked (Prelaunch)",1,true,true,PASS,0
+"/collections/diamond","Collection detail pages","PPR",200,200,"Blocked (Prelaunch)",1,true,true,PASS,0
+"/collections/emerald","Collection detail pages","PPR",200,200,"Blocked (Prelaunch)",1,true,true,PASS,0
+"/collections/ruby","Collection detail pages","PPR",200,200,"Blocked (Prelaunch)",1,true,true,PASS,0
+"/collections/sapphire","Collection detail pages","PPR",200,200,"Blocked (Prelaunch)",1,true,true,PASS,0
+"/collections/pearls","Collection detail pages","PPR",200,200,"Blocked (Prelaunch)",1,true,true,PASS,0
+"/collections/precious-metals","Collection detail pages","PPR",200,200,"Blocked (Prelaunch)",1,true,true,PASS,0
+"/collections/high-jewellery","Collection detail pages","PPR",200,200,"Blocked (Prelaunch)",1,true,true,PASS,0
+"/collections/maison","Heritage and Maison","PPR",200,200,"Blocked (Prelaunch)",1,true,true,PASS,0
+"/collections/jewellery","Collection detail pages","PPR",200,200,"Blocked (Prelaunch)",1,true,true,PASS,0
+"/collections/silver","Collection detail pages","PPR",200,200,"Blocked (Prelaunch)",1,true,true,PASS,0
+"/collections/platinum","Collection detail pages","PPR",200,200,"Blocked (Prelaunch)",1,true,true,PASS,0
+"/collections/gifting","Editorial content","Static",308,308,"Alias Redirect -> /collections/gifts",0,false,false,PASS,0
+"/discover/wearer/women","Discover","Static",200,200,"Blocked (Prelaunch)",1,true,true,PASS,0
+"/discover/wearer/men","Discover","PPR",200,200,"Blocked (Prelaunch)",1,true,true,PASS,0
+"/discover/wearer/kids","Discover","PPR",200,200,"Blocked (Prelaunch)",1,true,true,PASS,0
+"/discover/wearer/unisex-shared","Discover","PPR",200,200,"Blocked (Prelaunch)",1,true,true,PASS,0
+"/discover/occasion/everyday","Occasion pages","PPR",200,200,"Blocked (Prelaunch)",1,true,true,PASS,0
+"/discover/occasion/work-professional","Occasion pages","PPR",200,200,"Blocked (Prelaunch)",1,true,true,PASS,0
+"/discover/occasion/weekend-leisure","Occasion pages","PPR",200,200,"Blocked (Prelaunch)",1,true,true,PASS,0
+"/discover/occasion/day-to-evening","Occasion pages","PPR",200,200,"Blocked (Prelaunch)",1,true,true,PASS,0
+"/discover/occasion/travel-signatures","Occasion pages","PPR",200,200,"Blocked (Prelaunch)",1,true,true,PASS,0
+"/discover/occasion/engagement","Occasion pages","PPR",200,200,"Blocked (Prelaunch)",1,true,true,PASS,0
+"/discover/occasion/wedding","Occasion pages","PPR",200,200,"Blocked (Prelaunch)",1,true,true,PASS,0
+"/discover/occasion/bride","Occasion pages","PPR",200,200,"Blocked (Prelaunch)",1,true,true,PASS,0
+"/discover/occasion/groom","Occasion pages","PPR",200,200,"Blocked (Prelaunch)",1,true,true,PASS,0
+"/discover/occasion/wedding-guest","Occasion pages","PPR",200,200,"Blocked (Prelaunch)",1,true,true,PASS,0
+"/discover/occasion/bridesmaids","Occasion pages","PPR",200,200,"Blocked (Prelaunch)",1,true,true,PASS,0
+"/discover/occasion/family-celebrations","Occasion pages","PPR",200,200,"Blocked (Prelaunch)",1,true,true,PASS,0
+"/discover/occasion/anniversary","Occasion pages","PPR",200,200,"Blocked (Prelaunch)",1,true,true,PASS,0
+"/discover/occasion/festive-celebrations","Occasion pages","PPR",200,200,"Blocked (Prelaunch)",1,true,true,PASS,0
+"/discover/occasion/cultural-occasions","Occasion pages","PPR",200,200,"Blocked (Prelaunch)",1,true,true,PASS,0
+"/discover/occasion/birthday","Occasion pages","PPR",200,200,"Blocked (Prelaunch)",1,true,true,PASS,0
+"/discover/occasion/graduations-milestones","Occasion pages","PPR",200,200,"Blocked (Prelaunch)",1,true,true,PASS,0
+"/discover/occasion/evening-black-tie","Occasion pages","PPR",200,200,"Blocked (Prelaunch)",1,true,true,PASS,0
+"/discover/occasion/special-gatherings","Occasion pages","PPR",200,200,"Blocked (Prelaunch)",1,true,true,PASS,0
+"/discover/occasion/gifting","Occasion pages","PPR",200,200,"Blocked (Prelaunch)",1,true,true,PASS,0
+"/discover/occasion/birthday-gifting","Occasion pages","PPR",200,200,"Blocked (Prelaunch)",1,true,true,PASS,0
+"/discover/occasion/anniversary-gifting","Occasion pages","PPR",200,200,"Blocked (Prelaunch)",1,true,true,PASS,0
+"/discover/occasion/wedding-gifts","Occasion pages","PPR",200,200,"Blocked (Prelaunch)",1,true,true,PASS,0
+"/discover/occasion/festive-gifts","Occasion pages","PPR",200,200,"Blocked (Prelaunch)",1,true,true,PASS,0
+"/discover/occasion/personal-milestones","Occasion pages","PPR",200,200,"Blocked (Prelaunch)",1,true,true,PASS,0
+"/discover/occasion/self-gifting","Occasion pages","PPR",200,200,"Blocked (Prelaunch)",1,true,true,PASS,0
+"/discover/expression/contemporary-gen-z","Discover","PPR",200,200,"Blocked (Prelaunch)",1,true,true,PASS,0
+"/discover/expression/timeless-heirloom","Discover","PPR",200,200,"Blocked (Prelaunch)",1,true,true,PASS,0
+"/discover/expression/minimal-understated","Discover","PPR",200,200,"Blocked (Prelaunch)",1,true,true,PASS,0
+"/discover/expression/sculptural-architectural","Discover","PPR",200,200,"Blocked (Prelaunch)",1,true,true,PASS,0
+"/discover/expression/bold-expressive","Discover","PPR",200,200,"Blocked (Prelaunch)",1,true,true,PASS,0
+"/discover/expression/romantic-delicate","Discover","PPR",200,200,"Blocked (Prelaunch)",1,true,true,PASS,0
+"/discover/expression/nature-inspired","Discover","PPR",200,200,"Blocked (Prelaunch)",1,true,true,PASS,0
+"/discover/expression/geometric","Discover","PPR",200,200,"Blocked (Prelaunch)",1,true,true,PASS,0
+"/discover/expression/colour-character","Discover","PPR",200,200,"Blocked (Prelaunch)",1,true,true,PASS,0
+"/discover/expression/contemporary-heritage","Discover","PPR",200,200,"Blocked (Prelaunch)",1,true,true,PASS,0
+"/discover/expression/personal-symbols","Discover","PPR",200,200,"Blocked (Prelaunch)",1,true,true,PASS,0
+"/discover/expression/layered-styling","Discover","PPR",200,200,"Blocked (Prelaunch)",1,true,true,PASS,0
+"/discover/current-edit/sculptural-forms","Discover","PPR",200,200,"Blocked (Prelaunch)",1,true,true,PASS,0
+"/discover/current-edit/mixed-metals","Discover","PPR",200,200,"Blocked (Prelaunch)",1,true,true,PASS,0
+"/discover/current-edit/bold-signatures","Discover","PPR",200,200,"Blocked (Prelaunch)",1,true,true,PASS,0
+"/discover/current-edit/colour-character","Discover","PPR",200,200,"Blocked (Prelaunch)",1,true,true,PASS,0
+"/discover/current-edit/personal-symbols","Discover","PPR",200,200,"Blocked (Prelaunch)",1,true,true,PASS,0
+"/discover/current-edit/stack-layer","Discover","PPR",200,200,"Blocked (Prelaunch)",1,true,true,PASS,0
+"/discover/current-edit/modern-heirlooms","Discover","PPR",200,200,"Blocked (Prelaunch)",1,true,true,PASS,0
+"/discover/current-edit/everyday-fine-jewellery","Discover","PPR",200,200,"Blocked (Prelaunch)",1,true,true,PASS,0
+"/discover/current-edit/adaptable-wedding-jewellery","Discover","PPR",200,200,"Blocked (Prelaunch)",1,true,true,PASS,0
+"/search","Search","PPR",200,200,"noindex, follow",1,true,true,PASS,0
+"/selection","Private selection","Static",200,200,"noindex, nofollow",1,true,true,PASS,0
+"/selection/compare","Comparison","Static",200,200,"noindex, nofollow",1,true,true,PASS,0
+"/products/__no_verified_products__","Product routes","PPR",404,404,"X-Robots-Tag: noindex",0,false,false,PASS,0
+"/robots.txt","Robots and sitemap","Static",200,200,"Disallow: /",0,false,false,PASS,0
+"/sitemap.xml","Robots and sitemap","Static",200,200,"Empty Prelaunch Sitemap",0,false,false,PASS,0
+"/icon.svg","Other discovered routes","Static",200,200,"Asset",0,false,false,PASS,0
+"/a-route-that-does-not-exist","Error and not-found routes","Dynamic 404",404,404,"Not Indexed",0,false,false,PASS,0

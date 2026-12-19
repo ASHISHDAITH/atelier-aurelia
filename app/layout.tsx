@@ -3,7 +3,11 @@ import localFont from "next/font/local";
 import { SelectionProvider } from "@/components/selection/selection-provider";
 import { editorialAssets, verifiedProducts } from "@/lib/catalogue";
 import { getApprovedProductImages, getPublishedProducts } from "@/lib/discovery";
+import { getCanonicalOrigin } from "@/lib/env-contract";
 import "./globals.css";
+import "./phase18a.css";
+import "./phase18d.css";
+import "./phase18f-homepage.css";
 
 const editorialFont = localFont({
   src: "./fonts/cormorant-garamond-latin-variable.woff2",
@@ -22,7 +26,7 @@ const interfaceFont = localFont({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://atelier-aurelia.example"),
+  metadataBase: new URL(getCanonicalOrigin()),
   title: {
     default: "Atelier Aurelia — The House of Light",
     template: "%s | Atelier Aurelia",
@@ -39,10 +43,10 @@ export const metadata: Metadata = {
       "An editorial expression of light, form, and the quiet presence of fine jewellery.",
     images: [
       {
-        url: "/media/phase1/hero-editorial-portrait.jpg",
-        width: 2752,
-        height: 1536,
-        alt: "Editorial portrait for Atelier Aurelia",
+        url: "/media/open-editorial/optimized/oei-0004.webp",
+        width: 2200,
+        height: 1463,
+        alt: "Wrapped iridescent stone pendant still life for Atelier Aurelia",
       },
     ],
   },

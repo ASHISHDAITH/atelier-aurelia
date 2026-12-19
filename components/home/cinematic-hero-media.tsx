@@ -3,25 +3,27 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
-const poster = "/media/phase1/hero-editorial-portrait.jpg";
+const poster = "/media/atelier-aurelia-premium-homepage-cover.webp";
 const film = "/media/phase1/model-wearing-diamond-necklace-editorial.mp4";
+
+type NavigatorWithConnection = Navigator & {
+  connection?: EventTarget & { saveData?: boolean };
+};
 
 export function CinematicHeroMedia() {
   const frameRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [motionAllowed, setMotionAllowed] = useState(false);
-  const [isMobileViewport, setIsMobileViewport] = useState(false);
   const [isInView, setIsInView] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
   const [playbackFailed, setPlaybackFailed] = useState(false);
 
   useEffect(() => {
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const connection = (
-      navigator as Navigator & { connection?: EventTarget & { saveData?: boolean } }
-    ).connection;
-    const updatePreference = () =>
+    const connection = (navigator as NavigatorWithConnection).connection;
+    const updatePreference = () => {
       setMotionAllowed(!preference.matches && connection?.saveData !== true);
+    };
 
     updatePreference();
     preference.addEventListener("change", updatePreference);
@@ -33,22 +35,17 @@ export function CinematicHeroMedia() {
   }, []);
 
   useEffect(() => {
-    const viewport = window.matchMedia("(max-width: 767px)");
-    const updateViewport = () => setIsMobileViewport(viewport.matches);
-    updateViewport();
-    viewport.addEventListener("change", updateViewport);
-    return () => viewport.removeEventListener("change", updateViewport);
-  }, []);
-
-  useEffect(() => {
     const frame = frameRef.current;
     if (!frame) return;
+    if (typeof IntersectionObserver === "undefined") {
+      const raf = requestAnimationFrame(() => setIsInView(true));
+      return () => cancelAnimationFrame(raf);
+    }
 
     const observer = new IntersectionObserver(
       ([entry]) => setIsInView(entry.isIntersecting),
       { threshold: 0.1 },
     );
-
     observer.observe(frame);
     return () => observer.disconnect();
   }, []);
@@ -56,39 +53,38 @@ export function CinematicHeroMedia() {
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
-
-    if (motionAllowed && !isMobileViewport && isInView && !playbackFailed) {
-      void video.play().catch((error: unknown) => {
-        if (error instanceof Error && error.name === "AbortError") return;
-        setPlaybackFailed(true);
-      });
-    } else {
+    if (!motionAllowed || !isInView || playbackFailed) {
       video.pause();
+      return;
     }
-  }, [isInView, isMobileViewport, motionAllowed, playbackFailed]);
+
+    let cancelled = false;
+    void video.play().catch((error: unknown) => {
+      if (cancelled) return;
+      if (error instanceof Error && error.name === "AbortError") return;
+      setPlaybackFailed(true);
+    });
+    return () => {
+      cancelled = true;
+      video.pause();
+    };
+  }, [isInView, motionAllowed, playbackFailed]);
 
   return (
     <div className="hero-media" ref={frameRef}>
-      <Image
-        alt=""
-        fill
-        loading="eager"
-        fetchPriority="high"
-        sizes="100vw"
-        src={poster}
-      />
-      {motionAllowed && !isMobileViewport && isInView && !playbackFailed ? (
+      <Image alt="" fill preload fetchPriority="high" sizes="100vw" src={poster} />
+      {motionAllowed && isInView && !playbackFailed ? (
         <video
           aria-hidden="true"
-          autoPlay
-          className={`hero-video${isPlaying ? " hero-video--playing" : ""}`}
+          className={isPlaying ? "hero-video hero-video--playing" : "hero-video"}
           loop
           muted
           onError={() => setPlaybackFailed(true)}
           onPause={() => setIsPlaying(false)}
           onPlaying={() => setIsPlaying(true)}
           playsInline
-          preload="metadata"
+          poster={poster}
+          preload="none"
           ref={videoRef}
         >
           <source src={film} type="video/mp4" />

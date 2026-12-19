@@ -3,8 +3,8 @@ import { securityHeaders } from "./lib/security-config";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
-  cacheComponents: true,
-  partialPrefetching: true,
+  // Next.js 16 cacheComponents / partialPrefetching hang in Cloudflare workerd (opennextjs-cloudflare#1318);
+  // keep standard static + dynamic SSR rendering so Node and Cloudflare Workers behave identically.
   images: {
     localPatterns: [{ pathname: "/media/**", search: "" }],
   },

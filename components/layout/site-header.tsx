@@ -4,25 +4,27 @@ import { MobileNavigation } from "./mobile-navigation";
 
 function BrandLockup() {
   return (
-    <Link aria-label="Atelier Aurelia home" className="brand-lockup" href="/">
+    <Link className="brand-lockup" href="/">
       <span aria-hidden="true" className="brand-mark">A</span>
       <span className="brand-wordmark">
         ATELIER AURELIA
         <small>THE HOUSE OF LIGHT</small>
       </span>
+      <span className="sr-only"> — Home</span>
     </Link>
   );
 }
 
-export function SiteHeader() {
+export function SiteHeader({ variant = "default" }: { variant?: "default" | "homepage" }) {
+  const homepage = variant === "homepage";
   return (
     <>
-      <div className="announcement">
+      <div aria-label="House announcement" className={`announcement${homepage ? " announcement--homepage" : ""}`} role="region">
         A considered expression of light, form, and fine jewellery
       </div>
-      <header className="site-header" id="top">
+      <header className={`site-header${homepage ? " site-header--homepage" : ""}`} id="top">
         <div className="header-inner">
-          <DesktopNavigation />
+          <DesktopNavigation variant={variant} />
           <MobileNavigation />
           <BrandLockup />
           <span aria-hidden="true" className="header-spacer" />
