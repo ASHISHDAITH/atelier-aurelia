@@ -7,6 +7,7 @@ const nextConfig: NextConfig = {
   // keep standard static + dynamic SSR rendering so Node and Cloudflare Workers behave identically.
   images: {
     localPatterns: [{ pathname: "/media/**", search: "" }],
+    remotePatterns: [{ protocol: "https", hostname: "images.pexels.com", pathname: "/photos/**" }],
   },
   turbopack: {
     rules: {
