@@ -2051,21 +2051,21 @@ const journeyAssetIdsByKey: Record<string, readonly string[]> = {
 };
 
 export const canonicalCollectionCoverIds: Record<string, string> = {
-  women: "FEI-0039",
-  men: "OEI-0002",
-  kids: "OEI-0075",
-  gifts: "FEI-0035",
-  diamond: "FEI-0026",
-  emerald: "OEI-0054",
-  ruby: "OEI-0005",
-  sapphire: "OEI-0008",
-  pearls: "FEI-0018",
-  "precious-metals": "FEI-0031",
-  "high-jewellery": "FEI-0014",
-  maison: "OEI-0007",
-  jewellery: "FEI-0022",
-  silver: "FEI-0023",
-  platinum: "OEI-0009",
+  women: "OEI-0063",
+  men: "OEI-0081",
+  kids: "OEI-0097",
+  gifts: "OEI-0108",
+  diamond: "OEI-0037",
+  emerald: "OEI-0058",
+  ruby: "OEI-0052",
+  sapphire: "OEI-0093",
+  pearls: "OEI-0064",
+  "precious-metals": "OEI-0084",
+  "high-jewellery": "OEI-0036",
+  maison: "OEI-0096",
+  jewellery: "OEI-0032",
+  silver: "OEI-0105",
+  platinum: "OEI-0101",
 };
 
 export function getFreeEditorialAsset(id: string) {
