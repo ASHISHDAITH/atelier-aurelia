@@ -12,7 +12,7 @@ const paths = [
   },
   {
     audience: "Boys",
-    imageId: "OEI-0027",
+    imageId: "PXE-0107",
     route: "/collections/kids",
     descriptor: "A quieter kind of keepsake",
     treatment: "generation-card--boys",
@@ -26,7 +26,7 @@ const paths = [
   },
   {
     audience: "Girls",
-    imageId: "OEI-0097",
+    imageId: "PXE-0108",
     route: "/collections/kids",
     descriptor: "Small details, considered slowly",
     treatment: "generation-card--girls",
