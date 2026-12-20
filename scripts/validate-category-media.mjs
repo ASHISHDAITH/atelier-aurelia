@@ -31,7 +31,7 @@ for (const collection of collections) {
       cover.licenseUrl === "https://www.pexels.com/license/" &&
       cover.licenseName.startsWith("Pexels License");
     if (!approvedPexelsCover) {
-      const coverPath = path.join(ROOT, "public", cover.image.replace(/^\\//, ""));
+      const coverPath = path.join(ROOT, "public", cover.image.replace(/^\//, ""));
       if (!existsSync(coverPath) || statSync(coverPath).size <= 0) {
         errors.push(`Collection "${collection.slug}" cover file missing on disk: ${cover.image}`);
       }
