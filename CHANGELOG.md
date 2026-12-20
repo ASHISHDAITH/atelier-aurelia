@@ -1,6 +1,7 @@
 # Changelog
 
 ## 2026-12-20 — Phase 32 Full-Category Photography, Reusable Gallery Architecture, Premium Video Poster & Cloudflare Free Setup
+- Replaced the Emerald landing-card cover's carved green band with a locally stored Pexels emerald-and-diamond ring photograph (`FEI-0042`) on a reflective black background; recorded its source, contributor, Pexels licence and SHA-256 in the free-editorial image register. The existing carved-band image remains in the editorial archive.
 - Ingested `106` Cleveland Museum of Art `CC0 1.0` studio photographs (`OEI-0015`..`OEI-0120`) into `public/media/open-editorial/` with SHA-256 provenance in `docs/phase23/phase23-open-editorial-register.csv`, giving every canonical collection `17`–`132` distinct approved jewellery photographs and `15` unique raster covers (`scripts/validate-category-media.mjs`, `lib/category-media.test.mjs`, `79/79` unit tests).
 - Re-curated the four Fine Jewellery audience cards plus the 14 requested “Explore the edit” collection covers (Women, Men, Kids, Diamond, Emerald, Ruby, Sapphire, Pearls, Precious Metals, High Jewellery, Heritage, Jewellery, Silver, and Platinum) with distinct approved assets; retained the separate Gifts cover and all catalogue / rights guardrails.
 - Refactored collection & discovery pages with reusable `Breadcrumbs`, `CollectionCover`, progressive `4:5` `EditorialGallery`, `RelatedCollections`, and `QueryProductDiscovery` (`SSG` restored across all `/collections/[slug]` routes), plus two-column vitrine responsive grid (`381px–767px`).
