@@ -20,6 +20,30 @@ export type FreeEditorialAsset = {
 
 export const freeEditorialAssets: readonly FreeEditorialAsset[] = [
   {
+    id: "PXE-0107",
+    image: "https://images.pexels.com/photos/18721715/pexels-photo-18721715.jpeg?cs=srgb&dl=pexels-theamritdev-18721715.jpg&fm=jpg",
+    alt: "Little boy in a pale waistcoat and bow tie seated against a deep studio backdrop",
+    sourcePage: "https://www.pexels.com/photo/studio-shot-of-a-little-boy-and-girl-wearing-elegant-clothes-18721716/",
+    contributor: "the Amritdev",
+    licenseName: "Pexels License (photo linked from a Pexels page marked Free to use; official Free download used)",
+    licenseUrl: "https://www.pexels.com/license/",
+    focalPoint: { desktop: "50% 42%", mobile: "50% 42%" },
+    editorialOnly: true,
+    publicationStatus: "approved-editorial-use",
+  },
+  {
+    id: "PXE-0108",
+    image: "https://images.pexels.com/photos/18721719/pexels-photo-18721719.jpeg?cs=srgb&dl=pexels-theamritdev-18721719.jpg&fm=jpg",
+    alt: "Little girl in a dark formal dress seated against a deep studio backdrop",
+    sourcePage: "https://www.pexels.com/photo/studio-shot-of-a-little-boy-and-girl-wearing-elegant-clothes-18721716/",
+    contributor: "the Amritdev",
+    licenseName: "Pexels License (photo linked from a Pexels page marked Free to use; official Free download used)",
+    licenseUrl: "https://www.pexels.com/license/",
+    focalPoint: { desktop: "50% 42%", mobile: "50% 42%" },
+    editorialOnly: true,
+    publicationStatus: "approved-editorial-use",
+  },
+  {
     id: "PXE-0101",
     image: "https://images.pexels.com/photos/12534702/pexels-photo-12534702.jpeg?cs=srgb&dl=pexels-kangangaphoto243-12534702.jpg&fm=jpg",
     alt: "Moody studio portrait of a woman wearing sculptural hoop earrings and a chain necklace",
