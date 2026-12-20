@@ -75,7 +75,6 @@ export function ProductDiscovery({ collection, products, assets, query = {}, act
                     style={{ objectPosition: editorialPreview.focalPoint.desktop }}
                   />
                 </div>
-                <p className="empty-state-caption">Editorial visual study · Verified catalogue record pending</p>
               </div>
             ) : null}
             <div className="empty-state-body">

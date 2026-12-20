@@ -5,28 +5,28 @@ import { getFreeEditorialAsset } from "@/lib/free-editorial-media";
 const paths = [
   {
     audience: "Men",
-    imageId: "PXE-0102",
+    imageId: "OEI-0107",
     route: "/collections/men",
     descriptor: "Form with a point of view",
     treatment: "generation-card--men",
   },
   {
     audience: "Boys",
-    imageId: "PXE-0107",
+    imageId: "OEI-0010",
     route: "/collections/kids",
     descriptor: "A quieter kind of keepsake",
     treatment: "generation-card--boys",
   },
   {
     audience: "Women",
-    imageId: "PXE-0101",
+    imageId: "OEI-0042",
     route: "/collections/women",
     descriptor: "Layer, contrast, make it yours",
     treatment: "generation-card--women",
   },
   {
     audience: "Girls",
-    imageId: "PXE-0108",
+    imageId: "OEI-0075",
     route: "/collections/kids",
     descriptor: "Small details, considered slowly",
     treatment: "generation-card--girls",
