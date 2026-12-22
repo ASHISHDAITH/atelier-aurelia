@@ -29,6 +29,7 @@ export function SiteHeader({ variant = "default" }: { variant?: "default" | "hom
           <BrandLockup />
           <span aria-hidden="true" className="header-spacer" />
         </div>
+        <div aria-hidden="true" className="scroll-horizon" />
       </header>
     </>
   );

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { MaisonEnhancementRuntime } from "@/components/layout/maison-enhancement-runtime";
 import { SelectionProvider } from "@/components/selection/selection-provider";
 import { editorialAssets, verifiedProducts } from "@/lib/catalogue";
 import { getApprovedProductImages, getPublishedProducts } from "@/lib/discovery";
@@ -73,7 +74,10 @@ export default function RootLayout({
         <a className="skip-link" href="#main-content">
           Skip to content
         </a>
-        <SelectionProvider products={selectionProducts}>{children}</SelectionProvider>
+        <SelectionProvider products={selectionProducts}>
+          <MaisonEnhancementRuntime />
+          {children}
+        </SelectionProvider>
       </body>
     </html>
   );

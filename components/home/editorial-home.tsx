@@ -7,11 +7,11 @@ import { SectionHeading } from "@/components/home/section-heading";
 import { collections } from "@/lib/catalogue";
 import { getCanonicalCollectionCoverAsset, getFreeEditorialAsset } from "@/lib/free-editorial-media";
 
-const introCameo = getFreeEditorialAsset("OEI-0014");
-const expressionOne = getFreeEditorialAsset("OEI-0001");
-const expressionTwo = getFreeEditorialAsset("FEI-0033");
-const expressionThree = getFreeEditorialAsset("OEI-0003");
-const maisonStudy = getFreeEditorialAsset("OEI-0007");
+const introCameo = getFreeEditorialAsset("OEI-0157");
+const expressionOne = getFreeEditorialAsset("OEI-0143");
+const expressionTwo = getFreeEditorialAsset("OEI-0147");
+const expressionThree = getFreeEditorialAsset("OEI-0152");
+const maisonStudy = getFreeEditorialAsset("OEI-0146");
 const salonStillLife = getFreeEditorialAsset("FEI-0015");
 
 const expressions = [
@@ -104,7 +104,7 @@ export function EditorialHome() {
               return (
               <Link className="collection-path-link" data-editorial-cursor="EXPLORE" href={`/collections/${collection.slug}`} key={collection.slug}>
                 <span className={`collection-path-image collection-path-image--${collection.slug}`}>
-                  {asset ? <Image alt="" fill sizes="(max-width: 767px) 44vw, (max-width: 1100px) 30vw, 22vw" src={asset.image} style={{ objectPosition: asset.focalPoint.desktop }} /> : <span aria-hidden="true" className={`collection-artwork-placeholder collection-artwork-placeholder--${collection.slug}`}><i /><i /><small>{collection.label}</small></span>}
+                  {asset ? <Image alt="" fill sizes="(max-width: 767px) 44vw, (max-width: 1100px) 30vw, 22vw" src={asset.image} style={{ objectPosition: asset.focalPoint.desktop }} /> : <span aria-hidden="true" className={`collection-artwork-placeholder collection-artwork-placeholder--${collection.slug}`}><small>{collection.label}</small></span>}
                   <span aria-hidden="true" className="collection-path-index">{String(index + 1).padStart(2, "0")}</span>
                 </span>
                 <span className="collection-path-copy"><strong>{collection.label}</strong><small>{collection.eyebrow}</small></span>
@@ -123,7 +123,7 @@ export function EditorialHome() {
             {maisonStudy ? (
               <Image alt={maisonStudy.alt} fill sizes="(max-width: 767px) 100vw, 54vw" src={maisonStudy.image} style={{ objectPosition: maisonStudy.focalPoint.desktop }} />
             ) : (
-              <span aria-hidden="true" className="collection-artwork-placeholder"><i /><i /><small>Craft &amp; Form</small></span>
+              <span aria-hidden="true" className="collection-artwork-placeholder"><small>Craft &amp; Form</small></span>
             )}
           </div>
           <div className="maison-copy">

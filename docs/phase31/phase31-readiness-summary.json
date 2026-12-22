@@ -1,14 +1,14 @@
 {
   "phase": 31,
-  "executedAt": "2026-12-17T14:26:12.579Z",
+  "executedAt": "2026-12-22T01:30:07.416Z",
   "media": {
     "publicUnverifiedMediaRefs": [],
-    "referencedLocalMediaCount": 48,
+    "referencedLocalMediaCount": 209,
     "missingOrZeroByteRefs": 0,
     "remoteAssetRefs": 0,
     "heritageExitCode": 0,
     "coverageValidatorExitCode": 1,
-    "coverageFindingsRemaining": 80,
+    "coverageFindingsRemaining": 82,
     "phase21IntakeExitCode": 0,
     "newMediaFilesReceived": 0,
     "masterPhotoCount": 98
@@ -26,11 +26,11 @@
       {
         "driveLetter": "C",
         "classification": "CLASS D",
-        "freeBytes": 286379409408
+        "freeBytes": 287111634944
       }
     ],
-    "estimatedArchiveBytes": 350605246,
-    "requiredWith15PctHeadroomBytes": 403196033,
+    "estimatedArchiveBytes": 752090550,
+    "requiredWith15PctHeadroomBytes": 864904133,
     "stagingValidation": {
       "skipped": false,
       "ok": true,
