@@ -1,80 +1,75 @@
-# Atelier Aurelia
+# Atelier Aurelia — The House of Light
 
-Atelier Aurelia is a new reconstruction of an editorial luxury-jewellery experience under the creative direction **The House of Light**. This repository is a fresh application; it does not contain recovered source code from the former project.
+> Luxury jewellery editorial client demo by **AESTHENIXtech**. Built with Next.js 16.5.3, React 19, TypeScript, and Tailwind CSS 4, featuring responsive collections, curated `4:5` vitrine galleries, and a browser-local selection experience.
+> **Concept presentation only:** no verified product inventory, pricing guarantees, checkout, concierge backend, accounts, or sales.
 
-Phase 3 adds product discovery architecture, responsive collection navigation, search, filters, product cards and dossier UI, and product detail/gallery templates. Phase 4C adds a private, browser-local selection tray and side-by-side product comparison. `verifiedProducts` remains empty, so no product is publishable and the tray remains empty until records and their media rights are verified. The original masters remain at `C:\jwellery\photo`; do not edit or move them. No shopping, booking, concierge backend, or accounts exist.
+## Architecture & Creative Direction
+
+- **Creative Direction:** *The Obsidian Maison* — deep nocturnal obsidian (`#090A0C`) and carbon (`#17191D`) grounds paired with warm archival porcelain (`#F3F0E9`), restrained antique champagne (`#B49A70` / `#C7AD83`), local *Cormorant Garamond* display typography, and *Manrope* interface copy ([`DESIGN.md`](DESIGN.md)).
+- **Interactive Refinement Layer:** Zero-dependency [`MaisonEnhancementRuntime`](components/layout/maison-enhancement-runtime.tsx) delivering a GPU-composited `1px` champagne reading horizon (`.scroll-horizon`), fine-pointer vitrine spotlights, loupe pointer halos, frosted obsidian mega-menus, and first-paint-safe below-the-fold scroll reveals (`prefers-reduced-motion: reduce` safe, `CLS = 0`).
+- **Editorial Catalogue & Private Selection Guardrails:** `verifiedProducts` and `publishedProductSlugs` remain strictly empty (`[]`). No fabricated SKU, assay, gemstone specification, or `Product` JSON-LD is published. The browser-local selection tray (`/selection`, `/selection/compare`) stores up to 6 verified product IDs locally only.
+- **Media Provenance & Category Coverage:** `15/15` canonical jewellery categories display `16`–`146` distinct curated studies (`OEI-0001..0163` = `133` active + `30` held, `13` cleared `FEI-*` including `FEI-0042`, `17` CC0 `MET-*` historical pieces isolated to `/collections/maison`, and owner-attested `AA-0065` hero film with poster [`public/media/atelier-aurelia-premium-homepage-cover.webp`](public/media/atelier-aurelia-premium-homepage-cover.webp)). Original `98` masters remain untouched under `C:\jwellery\photo`.
 
 ## Prerequisites
 
-- Node.js 24 or newer (Next.js 16.4.6 requires Node.js 20.9+, while the selected ESLint 10 release requires Node.js 20.19+, 22.13+, or 24+).
-- npm 11 or a compatible npm release.
+- **Node.js:** `20.9+` (developed on `Node 26` / `npm 11`).
+- **Cloudflare Workers (optional local preview / deploy):** `wrangler` (`devDependencies`).
 
-Versions used for this Phase 1 setup are listed in [`docs/decisions/0001-initial-stack.md`](docs/decisions/0001-initial-stack.md).
-
-## Install and run
+## Install & Run Locally
 
 ```powershell
-npm ci
-npm run dev
+npm.cmd ci
+npm.cmd run dev
 ```
 
 Open `http://localhost:3000`.
 
-## Quality commands
+## Quality, QA & Security Commands
 
 ```powershell
-npm run lint
-npm run typecheck
-npm run build
-npm test
-npm run security:smoke
-npm run start
+npm.cmd run validate:category-media
+npm.cmd run lint
+npm.cmd run typecheck
+npm.cmd test
+npm.cmd run build
+npm.cmd run security:smoke
+npm.cmd run start
 ```
 
-`start` serves the most recent successful production build.
+## Cloudflare Workers Free Deployment
 
-## Project structure
+Configured for **$0 Cloudflare Workers Static Assets** (`@opennextjs/cloudflare` + `staticAssetsIncrementalCache` in [`open-next.config.ts`](open-next.config.ts) and [`wrangler.jsonc`](wrangler.jsonc) — zero paid R2, D1, KV, or Images bindings):
+
+```powershell
+npm.cmd run cf:build
+npm.cmd run cf:preview
+npm.cmd run cf:deploy
+```
+
+Prelaunch indexing lock (`/robots.txt` `Disallow: /`, empty `/sitemap.xml`) and conditional `HSTS` remain enforced via server environment gates ([`lib/indexing-policy.ts`](lib/indexing-policy.ts), [`lib/env-contract.ts`](lib/env-contract.ts)). See [`docs/cloudflare-deployment.md`](docs/cloudflare-deployment.md).
+
+## Project Structure
 
 ```text
-app/                       App Router, root layout, metadata, global CSS
-components/home/            Editorial sections and reduced-motion-aware hero video
-components/catalogue/        Shared collection template filters and native video cards
-components/discovery/        Search, product cards, dossier and verified product gallery
-components/layout/           Header, native-dialog mobile navigation, footer
-components/selection/        Device-local selection provider, tray and comparison views
-lib/catalogue.ts             Canonical taxonomy, collections and editorial concepts
-lib/discovery.ts             Active-product validation, search, filters and media allowlists
-lib/selection.ts             Versioned local persistence, active-ID validation and comparison values
-lib/media-manifest.ts        Stable source ID to selected media copy mapping
-public/media/phase1/          Phase 1 stills and AA-0065 hero film
-public/media/phase2/          Selected stills and nine additional recovered films
-docs/                        Architecture, taxonomy, provenance, full media review, QA
-brain.md                     Persistent project context
-task.md                      Phase checklist and pending work
-CHANGELOG.md                 Verified implementation changes
+DESIGN.md                  Authoritative design tokens, typography, and motion spec
+app/                       Next.js App Router pages, metadata, and Obsidian Maison CSS
+components/home/           Homepage hero film/poster, Generation Edit, editorial sections
+components/catalogue/      Shared Cover, Progressive EditorialGallery, RelatedCollections
+components/discovery/      Discovery views, facet cross-filters, verified catalogue boundary
+components/layout/         Header, mega-menus, mobile modal, runtime enhancements, footer
+components/selection/      Device-local selection provider, tray, and comparison tables
+lib/                       Catalogue taxonomy, media provenance registries, security & indexing gates
+public/media/              Verified phase stills/films, open-editorial CC0/Unsplash assets, cover art
+docs/                      Phase architecture, media provenance registers, QA & Cloudflare deployment
+scripts/                   Validation gates, security smoke checks, Phase 25–31 verification scripts
 ```
 
-The root `photo/`, `recovery/`, and archive paths are excluded by `.gitignore`. App copies are selected editorial assets and byte-identical to their identified source. All source rights, product facts, imagery provenance and releases are pending review. AA-0065 is the only autoplaying film; other films have native controls and `preload="none"`. No jewellery item is represented as a verified product.
+## Key Documentation
 
-## Documentation
-
-- [Architecture](docs/architecture.md)
-- [Design system](docs/design-system.md)
-- [Media provenance](docs/media-provenance.md)
-- [Full media library](docs/media-library.md)
-- [Catalogue taxonomy and validation](docs/catalog-taxonomy.md)
-- [Benchmark adaptation](docs/benchmark-adaptation.md)
-- [Video placement](docs/video-placement.md)
-- [Development workflow](docs/development-workflow.md)
-- [Quality gates](docs/quality-gates.md)
-- [Phase 4C selection and comparison report](docs/phase4c-selection-report.md)
-- [Phase 3 implementation report](docs/phase3-implementation-report.md)
-- [Initial stack decision](docs/decisions/0001-initial-stack.md)
-- [Current project brain](brain.md)
-- [Task checklist](task.md)
-
-## Git and GitHub
-
-Git is initialized in this application root only. The private GitHub repository [`ASHISHDAITH/atelier-aurelia`](https://github.com/ASHISHDAITH/atelier-aurelia) is configured as `origin` on `main`. The initial push completed on 2026-11-24 and preserved the existing local history through `4437f7f` (`Fix offline font loading and production build`). The local working tree was clean after the push. No original `photo/` or `recovery/` folder paths were tracked; selected app media copies under `public/media/` are part of the application and remain subject to the rights review below. No secrets or build output are tracked.
-
-The repository is private. Its code backup does not replace a separate physical backup of the original recovered-media set, which remains pending. The local source hash snapshot is integrity evidence, not a backup.
+- [Authoritative Design Spec (`DESIGN.md`)](DESIGN.md)
+- [Creative Direction & Grid](docs/design.md) · [Design System Tokens](docs/design-system.md)
+- [Cloudflare Workers Free Setup](docs/cloudflare-deployment.md)
+- [Route & Page Audit](docs/page-audit.md) · [Responsive QA](docs/responsive-qa.md)
+- [Media Asset Register](docs/media-asset-register.md) · [Media Rights Register](docs/media-rights-register.md)
+- [Editorial Cover Provenance (`OEI-0121`–`0163`)](docs/phase32/editorial-cover-provenance.md)
+- [Quality Gates](docs/quality-gates.md) · [Project Brain](brain.md) · [Task Checklist](task.md) · [Changelog](CHANGELOG.md)

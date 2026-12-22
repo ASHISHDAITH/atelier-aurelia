@@ -23,6 +23,7 @@ import {
   getCanonicalCollectionCoverAsset,
   getFreeEditorialAsset,
   getFreeEditorialAssetsForJourney,
+  getJourneyCoverAsset,
 } from "@/lib/free-editorial-media";
 
 export const metadata: Metadata = {
@@ -48,7 +49,7 @@ function JourneyList({ title, note, journeys, id }: { title: string; note: strin
 }
 
 function JourneyFeatureCard({ journey }: { journey: CollectionJourney }) {
-  const freeAsset = getFreeEditorialAssetsForJourney(journey.dimension, journey.slug)[0];
+  const freeAsset = getJourneyCoverAsset(journey.dimension, journey.slug);
   const displaySrc = freeAsset?.image;
 
   return (
@@ -63,7 +64,7 @@ function JourneyFeatureCard({ journey }: { journey: CollectionJourney }) {
             style={freeAsset ? { objectPosition: freeAsset.focalPoint.desktop } : undefined}
           />
         ) : (
-          <span aria-hidden="true" className="discovery-feature-placeholder"><i /><i /><i /><small>{journey.title}</small></span>
+          <span aria-hidden="true" className="discovery-feature-placeholder"><small>{journey.title}</small></span>
         )}
       </span>
       <span className="discovery-feature-copy"><strong>{journey.title}</strong><small>{journey.intro}</small><span aria-hidden="true">↗</span></span>
@@ -95,10 +96,10 @@ function EditorialCrossFilterFallback() {
 }
 
 export default function CollectionsIndexPage({ searchParams }: PageProps) {
-  const heroCoverAsset = getFreeEditorialAsset("OEI-0006");
+  const heroCoverAsset = getFreeEditorialAsset("OEI-0158");
   const feature = currentEditJourneys.find((journey) => journey.slug === "sculptural-forms");
-  const featureAsset = getFreeEditorialAsset("OEI-0007");
-  const heritageAsideAsset = getFreeEditorialAsset("OEI-0014");
+  const featureAsset = getFreeEditorialAsset("OEI-0148");
+  const heritageAsideAsset = getFreeEditorialAsset("OEI-0138");
 
   return (
     <>

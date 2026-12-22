@@ -7,7 +7,7 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { allCollectionJourneys, getJourneyPath } from "@/lib/collection-discovery";
 import { collections, editorialAssets, verifiedProducts } from "@/lib/catalogue";
-import { getFreeEditorialAsset, getFreeEditorialAssetsForCollection, getFreeEditorialAssetsForJourney } from "@/lib/free-editorial-media";
+import { getCanonicalCollectionCoverAsset, getFreeEditorialAsset, getFreeEditorialAssetsForCollection, getJourneyCoverAsset } from "@/lib/free-editorial-media";
 
 export const metadata: Metadata = {
   title: "Search the Catalogue",
@@ -26,7 +26,7 @@ function matchingEditorialPaths(queryText: string) {
       `${item.label} ${item.title} ${item.eyebrow} ${item.introduction}`.toLowerCase().includes(normalized)
     )
     .map((item) => {
-      const thumb = getFreeEditorialAssetsForCollection(item.slug)[0] ?? getFreeEditorialAsset("OEI-0006");
+      const thumb = getCanonicalCollectionCoverAsset(item.slug) ?? getFreeEditorialAssetsForCollection(item.slug)[0] ?? getFreeEditorialAsset("OEI-0158");
       return {
         href: `/collections/${item.slug}`,
         label: item.label,
@@ -41,7 +41,7 @@ function matchingEditorialPaths(queryText: string) {
       `${journey.title} ${journey.group} ${journey.intro}`.toLowerCase().includes(normalized)
     )
     .map((journey) => {
-      const thumb = getFreeEditorialAssetsForJourney(journey.dimension, journey.slug)[0] ?? getFreeEditorialAsset("OEI-0007");
+      const thumb = getJourneyCoverAsset(journey.dimension, journey.slug) ?? getFreeEditorialAsset("OEI-0148");
       return {
         href: getJourneyPath(journey),
         label: journey.title,

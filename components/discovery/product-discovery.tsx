@@ -3,7 +3,7 @@ import Link from "next/link";
 import type { Collection, EditorialAsset, VerifiedProduct } from "@/lib/catalogue";
 import { discoveryLabels, discoveryTaxonomy } from "@/lib/catalogue";
 import { filterProducts, getApprovedProductImages, parseDiscoveryFilters } from "@/lib/discovery";
-import { getFreeEditorialAsset, getFreeEditorialAssetsForCollection } from "@/lib/free-editorial-media";
+import { getCanonicalCollectionCoverAsset, getFreeEditorialAsset, getFreeEditorialAssetsForCollection } from "@/lib/free-editorial-media";
 import { ProductCard } from "./product-card";
 
 type Query = Record<string, string | string[] | undefined>;
@@ -61,7 +61,7 @@ export function ProductDiscovery({ collection, products, assets, query = {}, act
       {active.length ? <div aria-label="Active filters" className="active-filters">{active.map(([key, value]) => <Link href={removeFilterHref(key)} key={key}>{discoveryLabels[value] ?? value}<span aria-hidden="true"> ×</span></Link>)}</div> : null}
       <p aria-live="polite" className="discovery-count">{result.length} verified {result.length === 1 ? "piece" : "pieces"}</p>
       {result.length ? <div className="product-grid">{result.map(({ product, image }) => <ProductCard image={image} key={product.productId} product={product} />)}</div> : (() => {
-        const editorialPreview = getFreeEditorialAssetsForCollection(collection.slug)[0] ?? getFreeEditorialAsset("FEI-0014");
+        const editorialPreview = getCanonicalCollectionCoverAsset(collection.slug) ?? getFreeEditorialAssetsForCollection(collection.slug)[0] ?? getFreeEditorialAsset("OEI-0143");
         return (
           <div className={`product-empty-state${editorialPreview ? " product-empty-state--with-media" : ""}`}>
             {editorialPreview ? (

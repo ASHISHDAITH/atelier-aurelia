@@ -2,7 +2,7 @@
 
 **House:** Atelier Aurelia — *The House of Light*
 **Creative Direction:** *The Obsidian Maison*
-**Companion Token Specification:** [`docs/design-system.md`](design-system.md)
+**Authoritative Specifications:** [`DESIGN.md`](../DESIGN.md) · [`docs/design-system.md`](design-system.md)
 
 ---
 
@@ -25,8 +25,11 @@ Atelier Aurelia rejects template ecommerce clutter in favour of an editorial lux
    - **15 Unique Photographic Covers:** Every canonical category renders a dedicated `approved-editorial-use` photograph via `getCanonicalCollectionCoverAsset(slug)` (zero SVG placeholders, zero duplicate covers across cards).
    - **Vitrine Framing:** Subtle champagne-tint borders (`rgb(199 173 131 / 14%)`), inner optical hairline matte frame (`inset: 0.45rem`), and smooth `500ms cubic-bezier(0.22, 1, 0.36, 1)` focal scale (`1.03`).
 3. **Collection Gallery Plates (`EditorialGallery` — `4:5` Vitrine Ratio):**
-   - Desktop renders a 3-column architectural specimen grid (`grid-template-columns: repeat(3, minmax(0, 1fr))`), stepping cleanly to 2 columns on tablet (`<= 1099px`) and 1 spacious high-detail column on mobile (`<= 639px`).
-   - Focused initial render of `18` curated museum/editorial plates per category with an accessible *"Reveal full archive (N studies)"* toggle when larger (`women`, `silver`, `precious-metals`, `jewellery`).
+   - Desktop renders a 3-column architectural specimen grid (`grid-template-columns: repeat(3, minmax(0, 1fr))`), stepping cleanly to 2 columns on tablet (`<= 1099px`) and `381px–767px` mobile viewports, and collapsing to 1 column at `<= 380px`.
+   - Focused initial render of `18` curated museum/editorial plates per category with an accessible *"Reveal full archive (N studies)"* toggle when larger.
+4. **GPU Lighting, Micro-Precision & Motion (`MaisonEnhancementRuntime`):**
+   - Sticky frosted obsidian navbar with hairline SVG dropdown chevrons, animated gold underlines, and a `1px` `--scroll-progress` reading horizon (`.scroll-horizon`).
+   - Fine-pointer obsidian vitrine spotlight (`radial-gradient`), dual-ring `.editorial-pointer` loupe halo, CTA satin sweep, tabular numerals, and first-paint-safe below-the-fold scroll reveals (`CLS = 0`, full `prefers-reduced-motion: reduce` safety).
 
 ---
 

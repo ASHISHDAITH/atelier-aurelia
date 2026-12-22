@@ -129,7 +129,15 @@ export function SelectionProvider({ children, products: items }: { children: Rea
 
 export function SelectionTrigger({ className = "", compact = false }: { className?: string; compact?: boolean }) {
   const { count, openDrawer } = useSelection();
-  return <button className={`selection-trigger ${className}`} onClick={(event) => openDrawer(event.currentTarget)} type="button">Selection<span aria-hidden="true"> · {count}/{MAX_SELECTION_SIZE}</span>{compact ? <span className="sr-only"> saved pieces</span> : null}</button>;
+  return (
+    <button className={`selection-trigger ${className}`} onClick={(event) => openDrawer(event.currentTarget)} type="button">
+      <span>Selection</span>
+      <span aria-hidden="true" className={`selection-count-pill${count > 0 ? " is-active" : ""}`}>
+        {count}/{MAX_SELECTION_SIZE}
+      </span>
+      {compact ? <span className="sr-only"> saved pieces</span> : null}
+    </button>
+  );
 }
 
 export function AddToSelection({ product }: { product: VerifiedProduct }) {

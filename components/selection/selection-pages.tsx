@@ -20,7 +20,7 @@ export function SelectionPageContent() {
         <p>{product.seo.description}</p><button aria-label={`Remove ${product.name} from selection`} className="selection-remove" onClick={() => remove(product.productId)} type="button">Remove from selection</button>
       </li>)}</ul>
     </> : (() => {
-      const showcase = getFreeEditorialAsset("FEI-0014");
+      const showcase = getFreeEditorialAsset("OEI-0143");
       return (
         <div className={`selection-empty-state${showcase ? " selection-empty-state--with-media" : ""}`}>
           {showcase ? (
@@ -52,7 +52,7 @@ export function SelectionPageContent() {
 export function SelectionComparisonContent() {
   const { selectedProducts, count, remove } = useSelection();
   if (selectedProducts.length < 2) {
-    const compareShowcase = getFreeEditorialAsset("OEI-0006");
+    const compareShowcase = getFreeEditorialAsset("OEI-0152");
     return <section className="selection-page section-wrap">
       <p className="eyebrow">A closer consideration</p><h1 className="section-title">Compare <em>pieces.</em></h1>
       <div className={`selection-empty-state${compareShowcase ? " selection-empty-state--with-media" : ""}`}>
