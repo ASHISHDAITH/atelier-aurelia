@@ -11,7 +11,7 @@
 | 3 | `kids` | `/collections/kids` | `OEI-0097` | **17** | Enamelled botanical and miniature keepsake studies (still-life only) |
 | 4 | `gifts` | `/collections/gifts` | `FEI-0035` | **18** | Jewelled keepsake cases, crystal pendants, lockets & ribboned boxes |
 | 5 | `diamond` | `/collections/diamond` | `OEI-0037` | **19** | Belle Époque diamond bow brooch, faceted rings & platinum-set studies |
-| 6 | `emerald` | `/collections/emerald` | `OEI-0058` | **20** | Sculptural green stone, carved forms & green enamel settings |
+| 6 | `emerald` | `/collections/emerald` | `FEI-0042` | **21** | Emerald-and-diamond ring editorial study on reflective black; not a verified product specification |
 | 7 | `ruby` | `/collections/ruby` | `OEI-0052` | **19** | Crimson eternity bands, rosette studs, cabochons & filigree crescents |
 | 8 | `sapphire` | `/collections/sapphire` | `OEI-0093` | **18** | Ultramarine enamel, blue-set rings, lapis pendants & white-metal studies |
 | 9 | `pearls` | `/collections/pearls` | `OEI-0064` | **21** | Pearl-drop chandelier earrings, seed-pearl parures, baroque hoops & strands |

@@ -260,6 +260,20 @@ export const freeEditorialAssets: readonly FreeEditorialAsset[] = [
     editorialOnly: true,
     publicationStatus: "hold",
   },
+  {
+    id: "FEI-0042",
+    image: "/media/free-editorial/optimized/fei-0042.jpg",
+    alt: "Emerald and diamond ring displayed on a reflective black surface",
+    sourcePage: "https://www.pexels.com/photo/elegant-emerald-and-diamond-ring-on-black-background-32792086/",
+    contributor: "Kartik Malviya",
+    licenseName: "Pexels License (photo page marked Free to use; official Free download link used)",
+    licenseUrl: "https://www.pexels.com/license/",
+    focalPoint: { desktop: "50% 50%", mobile: "50% 50%" },
+    editorialOnly: true,
+    publicationStatus: "approved-editorial-use",
+    collections: ["emerald", "jewellery"],
+    occasions: ["evening-black-tie", "special-gatherings"],
+  },
 ];
 
 export const openEditorialAssets: readonly FreeEditorialAsset[] = [
@@ -2056,7 +2070,7 @@ export const canonicalCollectionCoverIds: Record<string, string> = {
   kids: "OEI-0097",
   gifts: "FEI-0035",
   diamond: "OEI-0037",
-  emerald: "OEI-0058",
+  emerald: "FEI-0042",
   ruby: "OEI-0052",
   sapphire: "OEI-0093",
   pearls: "OEI-0064",
