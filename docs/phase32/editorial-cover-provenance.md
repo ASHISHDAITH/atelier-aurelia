@@ -49,3 +49,17 @@
 | `OEI-0161` | Gallery — Sapphire & Eternity Reflection | https://unsplash.com/photos/two-silver-and-blue-gemstone-rings-hAxG_djvE5o | Sabrianna | Unsplash License |
 | `OEI-0162` | Gallery — Oval Sapphire Cluster on Obsidian | https://unsplash.com/photos/silver-and-blue-gemstone-ring-RfipitQnAzw | Sabrianna | Unsplash License |
 | `OEI-0163` | Gallery — Midnight Collar High Jewellery Study | https://unsplash.com/photos/gold-and-white-diamond-studded-necklace-dd-ob8ufXB8 | the_modern_bride | Unsplash License |
+
+## Original-source archive handling
+
+The 153 JPG source files and 10 CC0 WebP source files were copied to a local
+archive outside the application repository. Archive copies were SHA-256
+verified against their working-tree source files. The ten WebP sources are
+mapped in the Phase 23 register to optimized derivatives OEI-0005 through
+OEI-0014; each derivative hash was checked against the registered value.
+
+This cleanup removes the archived source files from
+`public/media/open-editorial/originals` in this revision. It does not erase
+earlier Git history or remove assets from previously deployed versions.
+A fresh Cloudflare build and inspection of `.open-next/assets` are required
+before claiming that original-source files are absent from a deployment.
