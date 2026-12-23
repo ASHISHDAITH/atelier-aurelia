@@ -5265,3 +5265,52 @@ p {
     padding: 1rem;
   }
 }
+
+
+/* Mobile copy safeguards: preserve the page gutter at every narrow breakpoint. */
+@media (max-width: 767px) {
+  .announcement {
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-wrap: pretty;
+  }
+
+  .hero-content,
+  .collection-hero-copy,
+  .selection-page {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .hero-description,
+  .collection-hero-copy > p:not(.eyebrow),
+  .selection-intro {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: normal;
+    text-wrap: pretty;
+  }
+
+  .hero-description,
+  .collection-hero-copy > p:not(.eyebrow) {
+    font-size: 0.9rem;
+    line-height: 1.65;
+  }
+
+  .collection-hero-index {
+    max-width: calc(100% - 2 * var(--page-gutter));
+  }
+
+  .selection-empty-state--with-media,
+  .selection-empty-state--with-media > *,
+  .selection-empty-state--with-media .empty-state-media,
+  .selection-empty-state--with-media .empty-state-body {
+    min-width: 0;
+    max-width: 100%;
+  }
+}

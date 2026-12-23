@@ -19,6 +19,11 @@ function verifyHeaders(response, path, { isImageOptimizer = false } = {}) {
     assert.equal(response.headers.get(name), expected, `${path} should return ${name}`);
   }
   const csp = response.headers.get("content-security-policy");
+  assert.equal(
+    csp?.includes("'unsafe-eval'"),
+    false,
+    `${path} must not allow unsafe-eval in production responses`
+  );
   if (isImageOptimizer) {
     assert.ok(
       csp?.includes("script-src 'none'") || csp?.includes("default-src 'self'"),
