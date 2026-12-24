@@ -66,6 +66,7 @@ These projects inform the evaluation criteria; the Lumen Gate symbol itself is a
 ## Implementation touchpoints
 
 - `components/layout/brand-emblem.tsx`: shared web symbol.
+- `public/brand/atelier-aurelia-lumen-gate.svg`: standalone one-colour vector master.
 - `components/layout/site-header.tsx`: primary header lockup.
 - `components/layout/site-footer.tsx`: footer lockup.
 - `components/selection/selection-provider.tsx`: compact empty-state use.
