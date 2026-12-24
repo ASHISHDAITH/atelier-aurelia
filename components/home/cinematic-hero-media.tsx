@@ -20,8 +20,7 @@ export function CinematicHeroMedia() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [playbackAllowed, setPlaybackAllowed] = useState(false);
   const [isInView, setIsInView] = useState(false);
-  const [videoRequested, setVideoRequested] = useState(false);
-  const [playbackWanted, setPlaybackWanted] = useState(false);
+  const [hasEnteredView, setHasEnteredView] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
   const [playbackFailed, setPlaybackFailed] = useState(false);
 
@@ -49,13 +48,20 @@ export function CinematicHeroMedia() {
   useEffect(() => {
     const frame = frameRef.current;
     if (!frame) return;
+
     if (typeof IntersectionObserver === "undefined") {
-      const raf = requestAnimationFrame(() => setIsInView(true));
+      const raf = requestAnimationFrame(() => {
+        setIsInView(true);
+        setHasEnteredView(true);
+      });
       return () => cancelAnimationFrame(raf);
     }
 
     const observer = new IntersectionObserver(
-      ([entry]) => setIsInView(entry.isIntersecting),
+      ([entry]) => {
+        setIsInView(entry.isIntersecting);
+        if (entry.isIntersecting) setHasEnteredView(true);
+      },
       { threshold: 0.1 },
     );
     observer.observe(frame);
@@ -68,8 +74,6 @@ export function CinematicHeroMedia() {
 
     const shouldPlay = shouldPlayHeroVideo({
       allowed: playbackAllowed,
-      requested: videoRequested,
-      playbackWanted,
       inView: isInView,
       failed: playbackFailed,
     });
@@ -84,76 +88,41 @@ export function CinematicHeroMedia() {
       if (cancelled) return;
       if (error instanceof Error && error.name === "AbortError") return;
       setPlaybackFailed(true);
-      setVideoRequested(false);
-      setPlaybackWanted(false);
     });
 
     return () => {
       cancelled = true;
       video.pause();
     };
-  }, [
-    isInView,
-    playbackAllowed,
-    playbackFailed,
-    playbackWanted,
-    videoRequested,
-  ]);
-
-  function handleVideoToggle() {
-    if (isPlaying) {
-      setPlaybackWanted(false);
-      videoRef.current?.pause();
-      return;
-    }
-
-    setPlaybackWanted(true);
-    if (!videoRequested) setVideoRequested(true);
-  }
+  }, [isInView, playbackAllowed, playbackFailed, hasEnteredView]);
 
   const mountFilm = shouldMountHeroVideo({
     allowed: playbackAllowed,
-    requested: videoRequested,
+    hasEnteredView,
     failed: playbackFailed,
   });
 
   return (
-    <>
-      <div className="hero-media" ref={frameRef}>
-        <Image alt="" fill preload fetchPriority="high" sizes="100vw" src={poster} />
-        {mountFilm ? (
-          <video
-            aria-hidden="true"
-            className={isPlaying ? "hero-video hero-video--playing" : "hero-video"}
-            loop
-            muted
-            onError={() => {
-              setPlaybackFailed(true);
-              setVideoRequested(false);
-              setPlaybackWanted(false);
-            }}
-            onPause={() => setIsPlaying(false)}
-            onPlaying={() => setIsPlaying(true)}
-            playsInline
-            poster={poster}
-            preload="none"
-            ref={videoRef}
-          >
-            <source src={film} type="video/mp4" />
-          </video>
-        ) : null}
-      </div>
-      {playbackAllowed && !playbackFailed ? (
-        <button
-          aria-label={isPlaying ? "Pause homepage film" : "Play homepage film"}
-          aria-pressed={isPlaying}
-          className="hero-video-toggle"
-          onClick={handleVideoToggle}
-          type="button"
+    <div className="hero-media" ref={frameRef}>
+      <Image alt="" fill preload fetchPriority="high" sizes="100vw" src={poster} />
+      {mountFilm ? (
+        <video
+          aria-hidden="true"
+          autoPlay
+          className={isPlaying ? "hero-video hero-video--playing" : "hero-video"}
+          loop
+          muted
+          onError={() => setPlaybackFailed(true)}
+          onPause={() => setIsPlaying(false)}
+          onPlaying={() => setIsPlaying(true)}
+          playsInline
+          poster={poster}
+          preload="none"
+          ref={videoRef}
         >
-          {isPlaying ? "Pause film" : videoRequested ? "Play film" : "Watch film"}
-        </button>
+          <source src={film} type="video/mp4" />
+        </video>
       ) : null}
-    </>
+    </div>
   );
 }

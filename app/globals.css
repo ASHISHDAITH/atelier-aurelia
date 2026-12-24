@@ -1189,37 +1189,6 @@ img {
   content: "";
 }
 
-.hero-video-toggle {
-  position: absolute;
-  z-index: 4;
-  right: var(--page-gutter);
-  bottom: var(--space-16);
-  display: inline-flex;
-  min-height: 2.75rem;
-  align-items: center;
-  gap: var(--space-2);
-  padding: var(--space-2) var(--space-4);
-  border: 1px solid rgb(199 173 131 / 46%);
-  border-radius: 999px;
-  background: rgb(9 10 12 / 70%);
-  backdrop-filter: blur(10px);
-  color: var(--color-porcelain);
-  cursor: pointer;
-  font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  transition:
-    border-color var(--motion-standard) ease,
-    color var(--motion-standard) ease,
-    background-color var(--motion-standard) ease;
-}
-
-.hero-video-toggle:hover {
-  border-color: var(--color-champagne-on-dark);
-  color: var(--color-champagne-on-dark);
-}
-
 .hero :focus-visible {
   outline: 2px solid var(--color-focus-on-dark);
   outline-offset: 4px;
@@ -4727,13 +4696,7 @@ a:focus-visible .collection-artwork-placeholder small::after {
     right: var(--page-gutter);
     bottom: var(--space-3);
   }
-
-  .hero-video-toggle {
-    right: var(--page-gutter);
-    bottom: var(--space-12);
-  }
-
-  .intro-grid,
+.intro-grid,
   .expressions-heading,
   .expression-grid,
   .maison-grid,

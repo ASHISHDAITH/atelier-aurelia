@@ -5,13 +5,14 @@ export type HeroVideoPreference = {
 
 export type HeroVideoMountState = {
   allowed: boolean;
-  requested: boolean;
+  hasEnteredView: boolean;
   failed: boolean;
 };
 
-export type HeroVideoPlaybackState = HeroVideoMountState & {
-  playbackWanted: boolean;
+export type HeroVideoPlaybackState = {
+  allowed: boolean;
   inView: boolean;
+  failed: boolean;
 };
 
 export function canOfferHeroVideo({
@@ -23,12 +24,16 @@ export function canOfferHeroVideo({
 
 export function shouldMountHeroVideo({
   allowed,
-  requested,
+  hasEnteredView,
   failed,
 }: HeroVideoMountState): boolean {
-  return allowed && requested && !failed;
+  return allowed && hasEnteredView && !failed;
 }
 
-export function shouldPlayHeroVideo(state: HeroVideoPlaybackState): boolean {
-  return shouldMountHeroVideo(state) && state.playbackWanted && state.inView;
+export function shouldPlayHeroVideo({
+  allowed,
+  inView,
+  failed,
+}: HeroVideoPlaybackState): boolean {
+  return allowed && inView && !failed;
 }
