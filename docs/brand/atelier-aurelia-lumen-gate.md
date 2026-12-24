@@ -55,13 +55,13 @@ The emblem is constructed from flat fills and opacity differences. It must remai
 
 ## Research notes
 
-The direction responds to three recurring themes in jewellery identity case studies:
+The direction follows three practical lessons from published jewellery identity projects:
 
-1. A symbol needs to remain ownable beyond the familiar category cues of diamonds, stars and generic gold ornamentation. See [Antara Jewellery identity case study](https://yellowfishes.com/case-studies/antara-jewellery).
-2. A useful luxury mark needs a primary lockup, reversed use and a standalone icon that can move from digital to packaging. See [Opal Wild identity case study](https://huwmathias.com/portfolio/opal-wild).
-3. Small-format performance and explicit usage rules matter as much as a large presentation render. See [Usarda identity case study](https://www.jmgraphicdesign.com/graphic-design-london/usarda-brand-identity-design/).
+1. **Avoid category shorthand.** The Antara case study describes a crowded category where diamonds, sparkles, stars and generic gold serif treatments repeat across competitors. Lumen Gate instead uses an architectural aperture and a negative-space light seam. See [Antara Jewellery identity case study](https://yellowfishes.com/case-studies/antara-jewellery).
+2. **Test the mark at both extremes.** The Divault Deluxe identity was developed to work from a small jewellery mark to packaging and shop signage. Lumen Gate is checked as a 16px favicon, a navigation symbol and a larger standalone mark. See [Divault Deluxe identity case study](https://wearehype.co.uk/work/divault-deluxe/).
+3. **Build a system, not an isolated graphic.** Antara's published guidelines cover exclusion zones, minimum sizes, colour applications, placement and typographic hierarchy. This document sets those rules for the Atelier Aurelia signature. See the [Antara identity system](https://yellowfishes.com/case-studies/antara-jewellery).
 
-These references inform the design criteria; the Lumen Gate symbol itself is an original direction for Atelier Aurelia.
+These projects inform the evaluation criteria; the Lumen Gate symbol itself is an original direction for Atelier Aurelia.
 
 ## Implementation touchpoints
 
