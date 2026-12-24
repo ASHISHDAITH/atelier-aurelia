@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BrandEmblem } from "./brand-emblem";
+import { BrandLockup } from "./brand-lockup";
 import { copyrightYear, footerLinks } from "@/lib/site-config";
 
 export function SiteFooter({ variant = "default" }: { variant?: "default" | "homepage" }) {
@@ -13,13 +13,7 @@ export function SiteFooter({ variant = "default" }: { variant?: "default" | "hom
     <footer className={`site-footer${variant === "homepage" ? " site-footer--homepage" : ""}`}>
       <div className="section-wrap footer-inner">
         <div className="footer-brand">
-          <Link className="brand-lockup" href="/">
-            <span aria-hidden="true" className="brand-mark">
-              <BrandEmblem />
-            </span>
-            <span className="brand-wordmark">ATELIER AURELIA<small>THE HOUSE OF LIGHT</small></span>
-            <span className="sr-only"> — Home</span>
-          </Link>
+          <BrandLockup variant="footer" />
           <p className="footer-brand-note">
             A study in rarity, radiance and enduring form.
           </p>
@@ -40,7 +34,7 @@ export function SiteFooter({ variant = "default" }: { variant?: "default" | "hom
         </nav>
       </div>
       <div className="section-wrap footer-bottom">
-        <p>© {copyrightYear} Atelier Aurelia</p>
+        <p>© {copyrightYear} AELORAN</p>
         <p>Editorial expression · The House of Light</p>
         <a className="back-to-top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
       </div>

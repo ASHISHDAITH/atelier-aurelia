@@ -1,4 +1,6 @@
-# Atelier Aurelia — Lumen Gate identity
+# Archived identity — Atelier Aurelia / Lumen Gate
+
+> Historical identity notes only. This mark is superseded and is not used in the current AELORAN website identity. Retained for project history.
 
 ## Direction
 

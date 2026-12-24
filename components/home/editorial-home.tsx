@@ -32,7 +32,7 @@ export function EditorialHome() {
         <CinematicHeroMedia />
         <div aria-hidden="true" className="hero-shade" />
         <div className="hero-content">
-          <p className="eyebrow">Atelier Aurelia · The House of Light</p>
+          <p className="eyebrow">AELORAN · The House of Light</p>
           <h1 id="hero-title">Light, held<br /><em>in form.</em></h1>
           <p className="hero-description">An exploration of form, radiance, and the quiet presence of fine jewellery.</p>
           <div className="hero-actions">
@@ -66,7 +66,7 @@ export function EditorialHome() {
             <SectionHeading eyebrow="A point of view" titleId="house-title" title={<>A study in<br />quiet <em>radiance.</em></>} />
           </div>
           <div className="intro-copy-group">
-            <p className="intro-copy">Light is never still. It gathers on a surface, follows a line, and changes the way a form is seen. Atelier Aurelia considers these small shifts as an invitation to look more closely.</p>
+            <p className="intro-copy">Light is never still. It gathers on a surface, follows a line, and changes the way a form is seen. AELORAN considers these small shifts as an invitation to look more closely.</p>
             <p className="intro-signature">The House of Light</p>
           </div>
         </div>

@@ -11,7 +11,7 @@ import { getCanonicalCollectionCoverAsset, getFreeEditorialAsset, getFreeEditori
 
 export const metadata: Metadata = {
   title: "Search the Catalogue",
-  description: "Search verified Atelier Aurelia jewellery catalogue records.",
+  description: "Search verified AELORAN jewellery catalogue records.",
   robots: { index: false, follow: true },
 };
 

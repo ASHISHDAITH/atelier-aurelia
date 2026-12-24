@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
+  <title id="title">AELORAN engraving mark</title>
+  <desc id="desc">Simplified solid AELORAN emblem for small-scale manufacturing tests.</desc>
+  <g fill="#090A0C">
+    <path d="M7 57 L12 39 C16 26 23 13 32 5 L32 25 C26 34 22 44 20 57 Z"/>
+    <path d="M39 7 C47 19 53 34 58 57 L45 48 C43 37 39 26 35 18 Z"/>
+  </g>
+</svg>

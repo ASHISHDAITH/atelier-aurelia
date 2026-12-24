@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-labelledby="title desc">
+  <title id="title">AELORAN aperture emblem</title>
+  <desc id="desc">Asymmetrical pair of sculpted planes with an open central light channel.</desc>
+  <g fill="#B49A70">
+    <path d="M24 222 L39 165 C51 123 75 67 111 18 L114 82 C96 113 79 157 68 222 Z"/>
+    <path d="M134 20 C163 62 190 122 215 222 L165 189 C159 145 144 102 121 66 Z"/>
+  </g>
+</svg>
