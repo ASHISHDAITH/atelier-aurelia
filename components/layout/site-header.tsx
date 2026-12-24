@@ -23,7 +23,7 @@ export function SiteHeader({ variant = "default" }: { variant?: "default" | "hom
   return (
     <>
       <div aria-label="House announcement" className={`announcement${homepage ? " announcement--homepage" : ""}`} role="region">
-        A considered expression of light, form, and fine jewellery
+        A study in rarity, radiance and enduring form
       </div>
       <header className={`site-header${homepage ? " site-header--homepage" : ""}`} id="top">
         <div className="header-inner">
