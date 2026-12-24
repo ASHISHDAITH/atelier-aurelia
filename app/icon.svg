@@ -1,5 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="32" fill="#2A211C" />
-  <circle cx="32" cy="32" r="26" fill="none" stroke="#B49A70" />
-  <path d="M32 12 18 51h4l4-12h12l4 12h4L32 12Zm0 10 5 13H27l5-13Z" fill="#EDE7DC" />
+  <defs>
+    <linearGradient id="champagne" x1="10" y1="8" x2="54" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F1D9A4"/>
+      <stop offset=".48" stop-color="#C7AD83"/>
+      <stop offset="1" stop-color="#8F7044"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="32" fill="#171411"/>
+  <circle cx="32" cy="32" r="28" stroke="url(#champagne)" stroke-width="1.25"/>
+  <circle cx="32" cy="32" r="24.5" stroke="#C7AD83" stroke-opacity=".32" stroke-width=".7"/>
+  <g fill="none" stroke="url(#champagne)" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.55">
+    <path d="M32 8.5C27.3 14.7 24.2 21.3 32 29.1 39.8 21.3 36.7 14.7 32 8.5Z"/>
+    <path d="M55.5 32C49.3 27.3 42.7 24.2 34.9 32 42.7 39.8 49.3 36.7 55.5 32Z"/>
+    <path d="M32 55.5C36.7 49.3 39.8 42.7 32 34.9 24.2 42.7 27.3 49.3 32 55.5Z"/>
+    <path d="M8.5 32C14.7 36.7 21.3 39.8 29.1 32 21.3 24.2 14.7 27.3 8.5 32Z"/>
+    <path d="M32 23.6 40.4 32 32 40.4 23.6 32 32 23.6Z"/>
+  </g>
+  <path d="M32 29.2 34.8 32 32 34.8 29.2 32 32 29.2Z" fill="url(#champagne)"/>
 </svg>

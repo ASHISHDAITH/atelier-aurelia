@@ -1,11 +1,14 @@
 import Link from "next/link";
+import { BrandEmblem } from "./brand-emblem";
 import { DesktopNavigation } from "./desktop-navigation";
 import { MobileNavigation } from "./mobile-navigation";
 
 function BrandLockup() {
   return (
     <Link className="brand-lockup" href="/">
-      <span aria-hidden="true" className="brand-mark">A</span>
+      <span aria-hidden="true" className="brand-mark">
+        <BrandEmblem />
+      </span>
       <span className="brand-wordmark">
         ATELIER AURELIA
         <small>THE HOUSE OF LIGHT</small>
