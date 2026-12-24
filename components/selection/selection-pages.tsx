@@ -29,7 +29,8 @@ export function SelectionPageContent() {
                 <Image
                   alt={showcase.alt}
                   fill
-                  sizes="(max-width: 767px) 84vw, 24rem"
+                  sizes="(max-width: 767px) 80vw, 24rem"
+                  loading="eager"
                   src={showcase.image}
                   style={{ objectPosition: showcase.focalPoint.desktop }}
                 />
@@ -62,7 +63,8 @@ export function SelectionComparisonContent() {
               <Image
                 alt={compareShowcase.alt}
                 fill
-                sizes="(max-width: 767px) 84vw, 24rem"
+                sizes="(max-width: 767px) 80vw, 24rem"
+                loading="eager"
                 src={compareShowcase.image}
                 style={{ objectPosition: compareShowcase.focalPoint.desktop }}
               />
