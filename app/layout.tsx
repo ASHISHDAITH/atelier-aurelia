@@ -69,7 +69,7 @@ export default function RootLayout({
     return image ? [{ product, image }] : [];
   });
   return (
-    <html lang="en" className={`${editorialFont.variable} ${interfaceFont.variable}`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${editorialFont.variable} ${interfaceFont.variable}`}>
       <body>
         <a className="skip-link" href="#main-content">
           Skip to content
