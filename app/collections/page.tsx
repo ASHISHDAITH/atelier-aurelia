@@ -28,7 +28,7 @@ import {
 
 export const metadata: Metadata = {
   title: "Collections & Discovery",
-  description: "Explore Atelier Aurelia through wearer, occasion, personal expression and the current editorial edit.",
+  description: "Explore AELORAN through wearer, occasion, personal expression and the current editorial edit.",
 };
 
 type PageProps = { searchParams: Promise<Record<string, string | string[] | undefined>> };
@@ -151,7 +151,7 @@ export default function CollectionsIndexPage({ searchParams }: PageProps) {
         <JourneyList id="discover-by-expression" title="By expression" note="Personal style is fluid. These visual studies can be explored across wearer and occasion without age-based rules." journeys={expressionJourneys} />
 
         <section aria-labelledby="current-edit-title" className="current-edit-feature section-wrap" id="the-current-edit">
-          <div className="current-edit-feature-copy"><p className="eyebrow">{currentEditEditionLabel}</p><h2 id="current-edit-title">THE <em>CURRENT</em> EDIT</h2><p>A dated editorial notebook for design directions in the wider jewellery conversation. These themes are curated manually; they are not sales rankings or claims about Atelier Aurelia customers.</p><Link className="text-link" href={feature ? getJourneyPath(feature) : "/discover/current-edit/sculptural-forms"}>Explore this edition <span aria-hidden="true">→</span></Link></div>
+          <div className="current-edit-feature-copy"><p className="eyebrow">{currentEditEditionLabel}</p><h2 id="current-edit-title">THE <em>CURRENT</em> EDIT</h2><p>A dated editorial notebook for design directions in the wider jewellery conversation. These themes are curated manually; they are not sales rankings or claims about AELORAN customers.</p><Link className="text-link" href={feature ? getJourneyPath(feature) : "/discover/current-edit/sculptural-forms"}>Explore this edition <span aria-hidden="true">→</span></Link></div>
           {featureAsset ? <Link className="current-edit-feature-image" href={feature ? getJourneyPath(feature) : "/discover/current-edit/sculptural-forms"}><span className="sr-only">Explore Sculptural Forms — </span><Image alt="" fill sizes="(max-width: 767px) 100vw, 48vw" src={featureAsset.image} style={{ objectPosition: featureAsset.focalPoint.desktop }} /></Link> : null}
           <nav aria-label="Current Edit themes" className="current-edit-theme-list">{currentEditJourneys.map((journey, index) => <Link href={getJourneyPath(journey)} key={journey.slug}><span>{String(index + 1).padStart(2, "0")}</span>{journey.title}<span aria-hidden="true">↗</span></Link>)}</nav>
         </section>
@@ -173,7 +173,7 @@ export default function CollectionsIndexPage({ searchParams }: PageProps) {
           <div className="maison-editorial-note-copy">
             <p className="eyebrow">House Heritage</p>
             <h2>A slower way to <em>discover.</em></h2>
-            <p>Atelier Aurelia is presented as a study in light, line and form. Every path begins with editorial reference; product detail, rights and publication remain subject to verification.</p>
+            <p>AELORAN is presented as a study in light, line and form. Every path begins with editorial reference; product detail, rights and publication remain subject to verification.</p>
             <Link className="text-link text-link--light" href="/collections/maison">Explore heritage &amp; form <span aria-hidden="true">→</span></Link>
           </div>
           {heritageAsideAsset ? (

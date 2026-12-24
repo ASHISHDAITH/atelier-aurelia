@@ -1,22 +1,6 @@
-import Link from "next/link";
-import { BrandEmblem } from "./brand-emblem";
+import { BrandLockup } from "./brand-lockup";
 import { DesktopNavigation } from "./desktop-navigation";
 import { MobileNavigation } from "./mobile-navigation";
-
-function BrandLockup() {
-  return (
-    <Link className="brand-lockup" href="/">
-      <span aria-hidden="true" className="brand-mark">
-        <BrandEmblem />
-      </span>
-      <span className="brand-wordmark">
-        ATELIER AURELIA
-        <small>THE HOUSE OF LIGHT</small>
-      </span>
-      <span className="sr-only"> — Home</span>
-    </Link>
-  );
-}
 
 export function SiteHeader({ variant = "default" }: { variant?: "default" | "homepage" }) {
   const homepage = variant === "homepage";

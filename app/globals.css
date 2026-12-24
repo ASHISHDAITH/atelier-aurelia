@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /*
- * Atelier Aurelia — Phase 19 Master Design System
+ * AELORAN — Phase 19 Master Design System
  * Creative Direction: THE OBSIDIAN MAISON
  * Fonts: Cormorant Garamond (editorial display) & Manrope (interface/body)
  */
@@ -16,7 +16,7 @@
   --color-porcelain: #f3f0e9;
   --color-parchment: #e4e0d8;
   --color-champagne: #b49a70;
-  --color-champagne-on-dark: #c7ad83;
+  --color-champagne-on-dark: #b49a70;
   --color-champagne-readable: #70552f;
   --color-gold-lustre: #d4b479;
   --color-gold-hairline: rgb(212 180 121 / 34%);
@@ -421,6 +421,38 @@ img {
   transition: opacity var(--motion-standard) ease;
 }
 
+.brand-lockup--header .brand-mark {
+  width: 3.05rem;
+  height: 3.05rem;
+}
+
+.brand-lockup--header .brand-wordmark {
+  font-size: 1.18rem;
+  font-weight: 500;
+  letter-spacing: 0.17em;
+}
+
+.brand-lockup--header .brand-wordmark small {
+  font-size: 0.46rem;
+  letter-spacing: 0.25em;
+}
+
+.brand-lockup--footer .brand-mark {
+  width: 3.25rem;
+  height: 3.25rem;
+}
+
+.brand-lockup--footer .brand-wordmark {
+  font-size: 1.08rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+}
+
+.brand-lockup--footer .brand-wordmark small {
+  font-size: 0.48rem;
+  letter-spacing: 0.23em;
+}
+
 .brand-mark {
   display: grid;
   width: 3.15rem;
@@ -431,7 +463,7 @@ img {
   border-radius: 0;
   background: transparent;
   box-shadow: none;
-  color: #c9a66d;
+  color: var(--color-champagne);
   transition:
     color var(--motion-standard) ease,
     transform var(--motion-standard) ease;
@@ -446,7 +478,7 @@ img {
 
 .brand-lockup:hover .brand-mark,
 .brand-lockup:focus-visible .brand-mark {
-  color: #ead5a8;
+  color: var(--color-gold-lustre);
   transform: translateY(-1px);
 }
 
@@ -995,6 +1027,21 @@ img {
     gap: var(--space-2);
   }
 
+  .brand-lockup--header .brand-mark {
+    width: 2.55rem;
+    height: 2.55rem;
+  }
+
+  .brand-lockup--header .brand-wordmark {
+    font-size: 1rem;
+    letter-spacing: 0.12em;
+  }
+
+  .brand-lockup--header .brand-wordmark small {
+    font-size: 0.43rem;
+    letter-spacing: 0.17em;
+  }
+
   .brand-mark {
     width: 2.65rem;
     height: 2.65rem;
@@ -1025,6 +1072,25 @@ img {
     min-width: 0;
     justify-self: end;
     gap: 0.3rem;
+  }
+
+  .brand-lockup--header {
+    gap: 0.3rem;
+  }
+
+  .brand-lockup--header .brand-mark {
+    width: 1.85rem;
+    height: 1.85rem;
+  }
+
+  .brand-lockup--header .brand-wordmark {
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+  }
+
+  .brand-lockup--header .brand-wordmark small {
+    font-size: 0.37rem;
+    letter-spacing: 0.08em;
   }
 
   .brand-mark {
@@ -1823,19 +1889,9 @@ a:focus-visible .collection-artwork-placeholder small::after {
   gap: var(--space-4);
 }
 
-.site-footer .brand-mark {
+.site-footer .brand-lockup--footer .brand-mark {
   width: 3.25rem;
   height: 3.25rem;
-}
-
-.site-footer .brand-wordmark {
-  font-size: 1rem;
-  letter-spacing: 0.12em;
-}
-
-.site-footer .brand-wordmark small {
-  font-size: 0.48rem;
-  letter-spacing: 0.2em;
 }
 
 .site-footer .footer-brand-note {
@@ -3432,7 +3488,7 @@ a:focus-visible .collection-artwork-placeholder small::after {
   height: 3.1rem;
   place-items: center;
   margin-bottom: var(--space-4);
-  color: #c9a66d;
+  color: var(--color-champagne);
 }
 
 .empty-mark .brand-emblem {

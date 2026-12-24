@@ -29,17 +29,17 @@ const interfaceFont = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL(getCanonicalOrigin()),
   title: {
-    default: "Atelier Aurelia — The House of Light",
-    template: "%s | Atelier Aurelia",
+    default: "AELORAN — The House of Light",
+    template: "%s | AELORAN",
   },
   description:
     "An editorial study of rarity, radiance and enduring form in fine jewellery.",
-  applicationName: "Atelier Aurelia",
+  applicationName: "AELORAN",
   openGraph: {
     type: "website",
     locale: "en_US",
-    siteName: "Atelier Aurelia",
-    title: "Atelier Aurelia — The House of Light",
+    siteName: "AELORAN",
+    title: "AELORAN — The House of Light",
     description:
       "An editorial study of rarity, radiance and enduring form in fine jewellery.",
     images: [
@@ -47,13 +47,13 @@ export const metadata: Metadata = {
         url: "/media/open-editorial/optimized/oei-0004.webp",
         width: 2200,
         height: 1463,
-        alt: "Wrapped iridescent stone pendant still life for Atelier Aurelia",
+        alt: "Wrapped iridescent stone pendant still life for AELORAN",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Atelier Aurelia — The House of Light",
+    title: "AELORAN — The House of Light",
     description:
       "An editorial study of rarity, radiance and enduring form in fine jewellery.",
   },

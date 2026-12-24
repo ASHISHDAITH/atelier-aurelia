@@ -45,7 +45,7 @@ export function MobileNavigation() {
       >
         <div className="mobile-dialog-topline">
           <span className="brand-wordmark" id="mobile-menu-title">
-            ATELIER AURELIA<small>THE HOUSE OF LIGHT</small>
+            AELORAN<small>THE HOUSE OF LIGHT</small>
           </span>
           <button aria-label="Close navigation menu" className="mobile-menu-close" onClick={() => setIsOpen(false)} type="button">×</button>
         </div>
