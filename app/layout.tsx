@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     template: "%s | Atelier Aurelia",
   },
   description:
-    "An editorial expression of light, form, and the quiet presence of fine jewellery.",
+    "An editorial study of rarity, radiance and enduring form in fine jewellery.",
   applicationName: "Atelier Aurelia",
   openGraph: {
     type: "website",
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
     siteName: "Atelier Aurelia",
     title: "Atelier Aurelia — The House of Light",
     description:
-      "An editorial expression of light, form, and the quiet presence of fine jewellery.",
+      "An editorial study of rarity, radiance and enduring form in fine jewellery.",
     images: [
       {
         url: "/media/open-editorial/optimized/oei-0004.webp",
@@ -55,7 +55,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Atelier Aurelia — The House of Light",
     description:
-      "An editorial expression of light, form, and the quiet presence of fine jewellery.",
+      "An editorial study of rarity, radiance and enduring form in fine jewellery.",
   },
 };
 

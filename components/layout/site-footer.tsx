@@ -21,7 +21,7 @@ export function SiteFooter({ variant = "default" }: { variant?: "default" | "hom
             <span className="sr-only"> — Home</span>
           </Link>
           <p className="footer-brand-note">
-            A considered expression of light, form, and fine jewellery.
+            A study in rarity, radiance and enduring form.
           </p>
         </div>
         <nav aria-label="Footer navigation" className="footer-nav">
