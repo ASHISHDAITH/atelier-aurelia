@@ -8,11 +8,11 @@ export function BrandEmblem() {
       xmlns="http://www.w3.org/2000/svg"
     >
       <path
-        d="M11 18.5 46.5 6.2 30.7 27.1V44.3L11 57.8V18.5Z"
+        d="M8 19 48 5 30 28V46L8 60V19Z"
         fill="currentColor"
       />
       <path
-        d="M37.3 23.5 53 33.3V57.5L37.3 47.8V23.5Z"
+        d="M36 24C45 27 56 34 56 44C56 50 53 56 51 60L36 47V24Z"
         fill="currentColor"
         fillOpacity=".76"
       />
