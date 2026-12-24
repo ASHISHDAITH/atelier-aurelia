@@ -16,11 +16,6 @@ export function BrandEmblem() {
         fill="currentColor"
         fillOpacity=".76"
       />
-      <path
-        d="M30.7 27.1 37.3 23.5V47.8L30.7 44.3V27.1Z"
-        fill="currentColor"
-        fillOpacity=".24"
-      />
     </svg>
   );
 }
