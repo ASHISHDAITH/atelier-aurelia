@@ -416,13 +416,17 @@ img {
     inset 0 0 0 4px rgb(199 173 131 / 24%),
     0 4px 14px rgb(0 0 0 / 45%);
   color: var(--color-champagne-on-dark);
-  font-family: var(--font-editorial), Georgia, serif;
-  font-size: 1.5rem;
-  line-height: 1;
   transition:
     transform var(--motion-standard) ease,
     border-color var(--motion-standard) ease,
     box-shadow var(--motion-standard) ease;
+}
+
+.brand-emblem {
+  display: block;
+  width: 72%;
+  height: 72%;
+  overflow: visible;
 }
 
 .brand-lockup:hover .brand-mark,
