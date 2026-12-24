@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BrandEmblem } from "./brand-emblem";
 import { copyrightYear, footerLinks } from "@/lib/site-config";
 
 export function SiteFooter({ variant = "default" }: { variant?: "default" | "homepage" }) {
@@ -13,7 +14,9 @@ export function SiteFooter({ variant = "default" }: { variant?: "default" | "hom
       <div className="section-wrap footer-inner">
         <div className="footer-brand">
           <Link className="brand-lockup" href="/">
-            <span aria-hidden="true" className="brand-mark">A</span>
+            <span aria-hidden="true" className="brand-mark">
+              <BrandEmblem />
+            </span>
             <span className="brand-wordmark">ATELIER AURELIA<small>THE HOUSE OF LIGHT</small></span>
             <span className="sr-only"> — Home</span>
           </Link>
