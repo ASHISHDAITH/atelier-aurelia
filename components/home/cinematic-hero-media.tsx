@@ -20,16 +20,25 @@ export function CinematicHeroMedia() {
 
   useEffect(() => {
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const mobileViewport = window.matchMedia("(max-width: 767px)");
     const connection = (navigator as NavigatorWithConnection).connection;
     const updatePreference = () => {
-      setMotionAllowed(!preference.matches && connection?.saveData !== true);
+      // Keep the mobile hero poster-first. The full 2.8 MB film is reserved
+      // for larger viewports, and is still disabled for reduced-motion/data-saver.
+      setMotionAllowed(
+        !preference.matches &&
+        !mobileViewport.matches &&
+        connection?.saveData !== true,
+      );
     };
 
     updatePreference();
     preference.addEventListener("change", updatePreference);
+    mobileViewport.addEventListener("change", updatePreference);
     connection?.addEventListener("change", updatePreference);
     return () => {
       preference.removeEventListener("change", updatePreference);
+      mobileViewport.removeEventListener("change", updatePreference);
       connection?.removeEventListener("change", updatePreference);
     };
   }, []);
