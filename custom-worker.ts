@@ -11,11 +11,12 @@ const customWorker = {
     const response = await handler.fetch(request, env, ctx);
 
     const pathname = new URL(request.url).pathname;
+    const isPublicMedia = pathname.startsWith("/media/");
 
     // Apply security headers to optimized images and public media.
     const requiresSecurityHeaders =
       pathname === "/_next/image" ||
-      pathname.startsWith("/media/");
+      isPublicMedia;
 
     if (!requiresSecurityHeaders) {
       return response;
@@ -25,6 +26,22 @@ const customWorker = {
 
     for (const { key, value } of securityHeaders) {
       headers.set(key, value);
+    }
+
+    // Public media uses stable filenames rather than content hashes. A short
+    // browser cache reduces repeat requests without keeping replacements stale
+    // for a full year. Do not cache range responses or non-success responses.
+    if (
+      isPublicMedia &&
+      request.method === "GET" &&
+      !request.headers.has("range") &&
+      response.status === 200 &&
+      !headers.has("Set-Cookie")
+    ) {
+      headers.set(
+        "Cache-Control",
+        "public, max-age=3600, stale-while-revalidate=86400",
+      );
     }
 
     return new Response(response.body, {
