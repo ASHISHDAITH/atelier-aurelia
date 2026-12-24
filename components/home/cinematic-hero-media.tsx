@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import {
   canOfferHeroVideo,
   shouldMountHeroVideo,
+  shouldPlayHeroVideo,
 } from "@/lib/hero-media-policy";
 
 const poster = "/media/atelier-aurelia-premium-homepage-cover.webp";
@@ -20,6 +21,7 @@ export function CinematicHeroMedia() {
   const [playbackAllowed, setPlaybackAllowed] = useState(false);
   const [isInView, setIsInView] = useState(false);
   const [videoRequested, setVideoRequested] = useState(false);
+  const [playbackWanted, setPlaybackWanted] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
   const [playbackFailed, setPlaybackFailed] = useState(false);
 
@@ -64,12 +66,13 @@ export function CinematicHeroMedia() {
     const video = videoRef.current;
     if (!video) return;
 
-    const shouldPlay =
-      shouldMountHeroVideo({
-        allowed: playbackAllowed,
-        requested: videoRequested,
-        failed: playbackFailed,
-      }) && isInView;
+    const shouldPlay = shouldPlayHeroVideo({
+      allowed: playbackAllowed,
+      requested: videoRequested,
+      playbackWanted,
+      inView: isInView,
+      failed: playbackFailed,
+    });
 
     if (!shouldPlay) {
       video.pause();
@@ -82,31 +85,30 @@ export function CinematicHeroMedia() {
       if (error instanceof Error && error.name === "AbortError") return;
       setPlaybackFailed(true);
       setVideoRequested(false);
+      setPlaybackWanted(false);
     });
 
     return () => {
       cancelled = true;
       video.pause();
     };
-  }, [isInView, playbackAllowed, playbackFailed, videoRequested]);
+  }, [
+    isInView,
+    playbackAllowed,
+    playbackFailed,
+    playbackWanted,
+    videoRequested,
+  ]);
 
   function handleVideoToggle() {
-    const video = videoRef.current;
-    if (video && !video.paused) {
-      video.pause();
+    if (isPlaying) {
+      setPlaybackWanted(false);
+      videoRef.current?.pause();
       return;
     }
 
-    if (video) {
-      void video.play().catch((error: unknown) => {
-        if (error instanceof Error && error.name === "AbortError") return;
-        setPlaybackFailed(true);
-        setVideoRequested(false);
-      });
-      return;
-    }
-
-    setVideoRequested(true);
+    setPlaybackWanted(true);
+    if (!videoRequested) setVideoRequested(true);
   }
 
   const mountFilm = shouldMountHeroVideo({
@@ -128,6 +130,7 @@ export function CinematicHeroMedia() {
             onError={() => {
               setPlaybackFailed(true);
               setVideoRequested(false);
+              setPlaybackWanted(false);
             }}
             onPause={() => setIsPlaying(false)}
             onPlaying={() => setIsPlaying(true)}

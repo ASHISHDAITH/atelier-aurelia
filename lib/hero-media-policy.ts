@@ -9,6 +9,11 @@ export type HeroVideoMountState = {
   failed: boolean;
 };
 
+export type HeroVideoPlaybackState = HeroVideoMountState & {
+  playbackWanted: boolean;
+  inView: boolean;
+};
+
 export function canOfferHeroVideo({
   prefersReducedMotion,
   saveData,
@@ -22,4 +27,8 @@ export function shouldMountHeroVideo({
   failed,
 }: HeroVideoMountState): boolean {
   return allowed && requested && !failed;
+}
+
+export function shouldPlayHeroVideo(state: HeroVideoPlaybackState): boolean {
+  return shouldMountHeroVideo(state) && state.playbackWanted && state.inView;
 }
