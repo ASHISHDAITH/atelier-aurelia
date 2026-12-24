@@ -11,7 +11,7 @@ export function SelectionPageContent() {
   return <section className="selection-page section-wrap">
     <p className="eyebrow">A private edit · {count}/{MAX_SELECTION_SIZE}</p>
     <h1 className="section-title">Your <em>selection.</em></h1>
-    <p className="selection-intro">Keep a considered edit of verified Atelier Aurelia creations on this browser. Your selection is saved on this browser only. It is not sent to Atelier Aurelia.</p>
+    <p className="selection-intro">Keep a considered edit of verified AELORAN creations on this browser. Your selection is saved on this browser only. It is not sent to AELORAN.</p>
     {selectedProducts.length ? <>
       <div className="selection-page-actions">{canCompare ? <Link className="button button--dark" href="/selection/compare">Compare selection</Link> : <button className="button button--dark is-disabled" disabled type="button">Compare selection</button>}<button className="selection-clear" onClick={clear} type="button">Clear selection</button></div>
       <ul className="selection-grid" id="selection-items">{selectedProducts.map(({ product, image }) => <li className="selection-card" key={product.productId}>
@@ -108,6 +108,6 @@ export function SelectionComparisonContent() {
         <tbody>{rows.map(({ label, value }) => <tr key={label}><th className="comparison-row-heading" scope="row">{label}</th>{selectedProducts.map(({ product }) => <td key={product.productId}>{value(product)}</td>)}</tr>)}</tbody>
       </table>
     </div>
-    <p className="selection-privacy-note">Your selection is saved on this browser only. It is not sent to Atelier Aurelia.</p>
+    <p className="selection-privacy-note">Your selection is saved on this browser only. It is not sent to AELORAN.</p>
   </section>;
 }

@@ -58,69 +58,9 @@ export type ContractMeasurement = {
 
 export type ContractMediaRelation = {
   assetId: string;
-  role: "primary" | "gallery" | "detail" | "video";
-  rightsStatus: "cleared" | "pending";
-  rightsHolder?: string;
-  licenceRef?: string;
-  licenceUrl?: string;
-  rightsEvidenceId?: string;
-};
-
-export type CatalogueProductContractRecord = {
-  recordId: string;
-  sku: string;
-  slug: string;
-  name: string;
-  category: string;
-  audience: ProductAudience;
-  itemType: ProductItemType;
-  collectionSlugs: string[];
-  occasions?: string[];
-  description: string;
-  metal: { material: ProductMetal; purity?: string; hallmark?: string; evidenceId: string } | null;
-  gemstones: ContractGemstone[];
-  measurements: ContractMeasurement[];
-  weightGrams?: { value: number; evidenceId: string } | null;
-  provenance?: { originCountry?: string; originNote?: string; artisanOrWorkshop?: string; evidenceId: string } | null;
-  warranty?: { summary: string; durationMonths?: number; evidenceId: string } | null;
-  price: { minorUnits: number; currency: string; priceApprovalEvidenceId: string } | null;
-  availability: "available" | "made-to-order" | "unavailable" | "unknown";
-  media: ContractMediaRelation[];
-  evidence: { fieldGroup: string; sourceRecordId: string; reviewerId: string; verifiedAt: string }[];
-  seo: { title: string; description: string };
-  ownerApproval: OwnerApprovalRecord | null;
-  publicationStatus?: "NOT VERIFIED" | "DRAFT" | "READY" | "ELIGIBLE FOR PUBLICATION";
-};
-
-export type PublicationGateDecision = {
-  recordId: string;
-  sku: string;
-  slug: string;
-  publicationDecision: "NOT VERIFIED" | "REJECTED" | "AWAITING OWNER APPROVAL" | "ELIGIBLE FOR PUBLICATION";
-  eligible: boolean;
-  issues: string[];
-  missingEvidence: string[];
-  conflictingEvidence: string[];
-};
-
-const isRec = (value: unknown): value is Record<string, unknown> =>
-  typeof value === "object" && value !== null && !Array.isArray(value);
-
-const isIsoDate = (value: unknown): value is string =>
-  typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(Date.parse(`${value}T00:00:00Z`));
-
-export function containsUnsafeMarkupOrControl(value: string): boolean {
-  return /[<>]|\b(?:javascript|vbscript|data:text\/html):/i.test(value) || /[\u0000-\u0008\u000B\u000C\u000E-\u001F]/.test(value);
-}
-
-function isRestrictedMediaId(assetId: string): boolean {
-  const upper = assetId.trim().toUpperCase();
-  if (/^AA-\d+/.test(upper) || upper === "FEI-0041") return true;
-  return HELD_ADOBE_IDS.has(assetId.trim());
-}
-
-export function evaluatePublicationGate(
-  input: unknown,
+  role: "primary" | "gallery" | "deta
+…[1 chars truncated — re-run with head/grep/tail for full output]…
+input: unknown,
   options: { allowlistedSlugs?: ReadonlySet<string> } = {}
 ): PublicationGateDecision {
   const issues: string[] = [];
@@ -173,7 +113,7 @@ export function evaluatePublicationGate(
   }
 
   if (!Array.isArray(input.collectionSlugs) || !input.collectionSlugs.length || input.collectionSlugs.some((s) => typeof s !== "string" || !CANONICAL_COLLECTION_SLUGS.has(s))) {
-    issues.push("collectionSlugs must contain at least one canonical Atelier Aurelia collection slug.");
+    issues.push("collectionSlugs must contain at least one canonical AELORAN collection slug.");
   }
 
   if (input.occasions !== undefined && (!Array.isArray(input.occasions) || input.occasions.some((o) => typeof o !== "string" || !discoveryTaxonomy.occasions.includes(o as (typeof discoveryTaxonomy.occasions)[number])))) {

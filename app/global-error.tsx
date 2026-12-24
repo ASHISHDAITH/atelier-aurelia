@@ -22,13 +22,13 @@ export default function GlobalError({
       >
         <main style={{ maxWidth: "34rem", textAlign: "center" }}>
           <p style={{ color: "#B49A70", letterSpacing: "0.18em", fontSize: "0.75rem", textTransform: "uppercase" }}>
-            Atelier Aurelia
+            AELORAN
           </p>
           <h1 style={{ fontWeight: 400, fontSize: "2rem", margin: "0.75rem 0" }}>
             An unexpected interruption occurred.
           </h1>
           <p style={{ color: "#B7BDC5", lineHeight: 1.6, marginBottom: "1.5rem" }}>
-            Please retry loading this page or return to the Atelier Aurelia collections.
+            Please retry loading this page or return to the AELORAN collections.
           </p>
           <div style={{ display: "flex", gap: "1rem", justifyContent: "center", flexWrap: "wrap" }}>
             <button

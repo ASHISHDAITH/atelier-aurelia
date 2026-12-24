@@ -93,7 +93,7 @@ export default async function DiscoveryJourneyPage({ params }: PageProps) {
           assets={editorialReferences}
           eyebrow="Approved editorial references"
           heading="Curated visual studies"
-          intro="These independently licensed photographs illustrate mood and styling only. Depicted pieces are not Atelier Aurelia inventory, and no material, gemstone, suitability or product claim is made."
+          intro="These independently licensed photographs illustrate mood and styling only. Depicted pieces are not AELORAN inventory, and no material, gemstone, suitability or product claim is made."
           titleId="occasion-editorial-references-title"
         />
 

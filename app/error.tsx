@@ -10,7 +10,7 @@ export default function GlobalSegmentError({
 }) {
   return (
     <main className="not-found" id="main-content" tabIndex={-1}>
-      <p className="eyebrow">Atelier Aurelia</p>
+      <p className="eyebrow">AELORAN</p>
       <h1>Something interrupted this view.</h1>
       <p>Please try loading this page again or return to the homepage collections.</p>
       <div className="error-recovery-actions">

@@ -12,6 +12,7 @@ export function EditorialPointer() {
 
     const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const homepage = document.querySelector("main.homepage-editorial");
     let activeTarget: Element | null = null;
     let frame = 0;
 
@@ -22,17 +23,14 @@ export function EditorialPointer() {
     };
 
     const onPointerMove = (event: PointerEvent) => {
-      if (!finePointer.matches || reducedMotion.matches || event.pointerType !== "mouse") {
-        disable();
-        return;
-      }
+      if (!finePointer.matches || reducedMotion.matches || event.pointerType !== "mouse") return;
 
       const target = document.elementFromPoint(event.clientX, event.clientY);
       const candidate = target?.closest<HTMLElement>("[data-editorial-cursor]") ?? null;
       if (
         candidate?.closest("input, textarea, select, [contenteditable='true']") ||
         !candidate ||
-        !document.querySelector("main.homepage-editorial")?.contains(candidate)
+        !homepage?.contains(candidate)
       ) {
         disable();
         return;
