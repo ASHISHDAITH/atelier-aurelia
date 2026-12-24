@@ -1,9 +1,7 @@
 "use client";
 
-import Image from "next/image";
-import Link from "next/link";
-import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { BrandEmblem } from "@/components/layout/brand-emblem";
+import dynamic from "next/dynamic";
+import { createContext, startTransition, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { VerifiedProduct } from "@/lib/catalogue";
 import { addToSelection, clearSelection, getActiveProductIds, getComparisonProducts, MAX_SELECTION_SIZE, parseSelection, readSelection, removeFromSelection, SELECTION_STORAGE_KEY, writeSelection, type SelectionState } from "@/lib/selection";
 
@@ -24,6 +22,11 @@ type SelectionContextValue = {
 };
 
 const SelectionContext = createContext<SelectionContextValue | null>(null);
+
+const SelectionDrawer = dynamic(
+  () => import("./selection-drawer").then((module) => module.SelectionDrawer),
+  { loading: () => null },
+);
 export function useSelection() {
   const value = useContext(SelectionContext);
   if (!value) throw new Error("useSelection must be used within SelectionProvider");
@@ -36,7 +39,7 @@ export function SelectionProvider({ children, products: items }: { children: Rea
   const [status, setStatus] = useState("");
   const [drawerOpen, setDrawerOpen] = useState(false);
   const opener = useRef<HTMLElement | null>(null);
-  const dialog = useRef<HTMLDialogElement>(null);
+  const wasDrawerOpen = useRef(false);
   const products = useMemo(() => items.map(({ product }) => product), [items]);
   const activeIds = useMemo(() => getActiveProductIds(products), [products]);
   const selectedProducts = useMemo(() => {
@@ -72,16 +75,8 @@ export function SelectionProvider({ children, products: items }: { children: Rea
   }, [ready, state]);
 
   useEffect(() => {
-    const element = dialog.current;
-    if (!element) return;
-    if (drawerOpen && !element.open) {
-      element.showModal();
-      element.querySelector<HTMLElement>("button, a[href]")?.focus();
-    }
-    else if (!drawerOpen && element.open) {
-      element.close();
-      opener.current?.focus();
-    }
+    if (wasDrawerOpen.current && !drawerOpen) opener.current?.focus();
+    wasDrawerOpen.current = drawerOpen;
   }, [drawerOpen]);
 
   const add = useCallback((id: string) => {
@@ -95,7 +90,7 @@ export function SelectionProvider({ children, products: items }: { children: Rea
     setStatus(result.message);
   }, [state]);
   const clear = useCallback(() => { setState(clearSelection()); setStatus("Selection cleared."); }, []);
-  const openDrawer = useCallback((trigger?: HTMLElement | null) => { opener.current = trigger ?? document.activeElement as HTMLElement; setDrawerOpen(true); }, []);
+  const openDrawer = useCallback((trigger?: HTMLElement | null) => { opener.current = trigger ?? document.activeElement as HTMLElement; startTransition(() => setDrawerOpen(true)); }, []);
   const closeDrawer = useCallback(() => setDrawerOpen(false), []);
 
   const value = useMemo<SelectionContextValue>(() => ({
@@ -108,23 +103,16 @@ export function SelectionProvider({ children, products: items }: { children: Rea
   return <SelectionContext.Provider value={value}>
     {children}
     <p className="selection-live-status" aria-live="polite" aria-atomic="true">{status}</p>
-    <dialog aria-labelledby="selection-drawer-title" className="selection-drawer" onCancel={(event) => { event.preventDefault(); closeDrawer(); }} ref={dialog}>
-      <div className="selection-drawer-heading">
-        <div><p className="eyebrow">A private edit</p><h2 id="selection-drawer-title">Your selection <span>{state.productIds.length}/{MAX_SELECTION_SIZE}</span></h2></div>
-        <button aria-label="Close selection" className="selection-close" onClick={closeDrawer} type="button">×</button>
-      </div>
-      {selectedProducts.length ? <ul className="selection-drawer-list">{selectedProducts.map(({ product, image }) => <li key={product.productId}>
-        <Link className="selection-thumb" href={`/products/${product.slug}`} onClick={closeDrawer}><Image alt={image.alt} fill sizes="4rem" src={image.src} /></Link>
-        <div><p className="product-sku">{product.sku}</p><Link href={`/products/${product.slug}`} onClick={closeDrawer}>{product.name}</Link></div>
-        <button aria-label={`Remove ${product.name} from selection`} className="selection-remove" onClick={() => remove(product.productId)} type="button">Remove</button>
-      </li>)}</ul> : <div className="selection-drawer-empty"><span aria-hidden="true" className="empty-mark"><BrandEmblem /></span><p>No pieces selected yet.</p><span>Verified creations will appear here when available.</span></div>}
-      <p className="selection-privacy-note">Your selection is saved on this browser only. It is not sent to Atelier Aurelia.</p>
-      <div className="selection-drawer-actions">
-        {canCompare ? <Link className="button button--dark" href="/selection/compare" onClick={closeDrawer}>Compare selection</Link> : <button className="button button--dark is-disabled" disabled type="button">Compare selection</button>}
-        <Link className="selection-view-link" href="/selection" onClick={closeDrawer}>View selection</Link>
-        {selectedProducts.length ? <button className="selection-clear" onClick={clear} type="button">Clear selection</button> : null}
-      </div>
-    </dialog>
+    {drawerOpen ? (
+      <SelectionDrawer
+        canCompare={canCompare}
+        clear={clear}
+        close={closeDrawer}
+        count={state.productIds.length}
+        remove={remove}
+        selectedProducts={selectedProducts}
+      />
+    ) : null}
   </SelectionContext.Provider>;
 }
 

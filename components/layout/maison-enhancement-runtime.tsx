@@ -15,10 +15,10 @@ export function MaisonEnhancementRuntime() {
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
 
+    const horizon = document.querySelector<HTMLElement>(".scroll-horizon");
     let scrollFrame = 0;
     const updateScrollHorizon = () => {
       scrollFrame = 0;
-      const horizon = document.querySelector<HTMLElement>(".scroll-horizon");
       if (!horizon) return;
       const doc = document.documentElement;
       const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
@@ -29,9 +29,11 @@ export function MaisonEnhancementRuntime() {
     const onScroll = () => {
       if (!scrollFrame) scrollFrame = window.requestAnimationFrame(updateScrollHorizon);
     };
-    updateScrollHorizon();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll, { passive: true });
+    if (horizon) {
+      updateScrollHorizon();
+      window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("resize", onScroll, { passive: true });
+    }
 
     let pointerFrame = 0;
     let activeSpot: HTMLElement | null = null;
@@ -61,14 +63,19 @@ export function MaisonEnhancementRuntime() {
       }
     };
 
-    window.addEventListener("pointermove", onPointerMove, { passive: true });
-    window.addEventListener("blur", clearSpot);
+    const hasSpotlightTargets = Boolean(document.querySelector(SPOTLIGHT_SELECTOR));
+    const pointerListenersAttached = finePointer.matches && !reducedMotion.matches && hasSpotlightTargets;
+    if (pointerListenersAttached) {
+      window.addEventListener("pointermove", onPointerMove, { passive: true });
+      window.addEventListener("blur", clearSpot);
+    }
 
     const nodes = [...document.querySelectorAll<HTMLElement>(REVEAL_SELECTOR)];
     let observer: IntersectionObserver | null = null;
 
-    if (!reducedMotion.matches && "IntersectionObserver" in window) {
-      const viewportThreshold = window.innerHeight * 0.94;
+    if (!reducedMotion.matches && "IntersectionObserver" in window && nodes.length) {
+      for (const el of nodes) el.setAttribute("data-reveal", "ready");
+
       observer = new IntersectionObserver(
         (entries) => {
           for (const entry of entries) {
@@ -81,14 +88,7 @@ export function MaisonEnhancementRuntime() {
         { rootMargin: "0px 0px -6% 0px", threshold: 0.04 }
       );
 
-      for (const el of nodes) {
-        if (el.getBoundingClientRect().top > viewportThreshold) {
-          el.setAttribute("data-reveal", "ready");
-          observer.observe(el);
-        } else {
-          el.setAttribute("data-reveal", "visible");
-        }
-      }
+      for (const el of nodes) observer.observe(el);
     } else {
       for (const el of nodes) el.setAttribute("data-reveal", "visible");
     }
@@ -96,10 +96,14 @@ export function MaisonEnhancementRuntime() {
     return () => {
       cancelAnimationFrame(scrollFrame);
       cancelAnimationFrame(pointerFrame);
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-      window.removeEventListener("pointermove", onPointerMove);
-      window.removeEventListener("blur", clearSpot);
+      if (horizon) {
+        window.removeEventListener("scroll", onScroll);
+        window.removeEventListener("resize", onScroll);
+      }
+      if (pointerListenersAttached) {
+        window.removeEventListener("pointermove", onPointerMove);
+        window.removeEventListener("blur", clearSpot);
+      }
       observer?.disconnect();
     };
   }, [pathname]);

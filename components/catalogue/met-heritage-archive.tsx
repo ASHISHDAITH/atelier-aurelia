@@ -11,7 +11,7 @@ export function MetHeritageArchive() {
             <h2 id="met-archive-title">Forms kept <em>in time.</em></h2>
           </div>
           <p className="met-archive-intro">
-            Seventeen objects from The Metropolitan Museum of Art’s Open Access collection offer a historical study of jewellery form, surface and ornament. They are archival references, not current Atelier Aurelia creations.
+            Seventeen objects from The Metropolitan Museum of Art’s Open Access collection offer a historical study of jewellery form, surface and ornament. They are archival references, not current AELORAN creations.
           </p>
         </div>
 

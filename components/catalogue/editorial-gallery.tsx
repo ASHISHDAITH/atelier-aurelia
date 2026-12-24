@@ -11,7 +11,7 @@ export function EditorialGallery({
   titleId = "collection-editorial-references-title",
   eyebrow = "Curated visual archive",
   heading = "Selected jewellery studies",
-  intro = "These licensed photographs and open-access museum plates are illustrative editorial studies. Depicted jewellery is not represented as verified Atelier Aurelia stock, and no unverified SKU, purity or availability claim is made.",
+  intro = "These licensed photographs and open-access museum plates are illustrative editorial studies. Depicted jewellery is not represented as verified AELORAN stock, and no unverified SKU, purity or availability claim is made.",
 }: {
   assets: readonly FreeEditorialAsset[];
   titleId?: string;
