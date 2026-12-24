@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { BrandEmblem } from "@/components/layout/brand-emblem";
 import type { VerifiedProduct } from "@/lib/catalogue";
 import { addToSelection, clearSelection, getActiveProductIds, getComparisonProducts, MAX_SELECTION_SIZE, parseSelection, readSelection, removeFromSelection, SELECTION_STORAGE_KEY, writeSelection, type SelectionState } from "@/lib/selection";
 
@@ -116,7 +117,7 @@ export function SelectionProvider({ children, products: items }: { children: Rea
         <Link className="selection-thumb" href={`/products/${product.slug}`} onClick={closeDrawer}><Image alt={image.alt} fill sizes="4rem" src={image.src} /></Link>
         <div><p className="product-sku">{product.sku}</p><Link href={`/products/${product.slug}`} onClick={closeDrawer}>{product.name}</Link></div>
         <button aria-label={`Remove ${product.name} from selection`} className="selection-remove" onClick={() => remove(product.productId)} type="button">Remove</button>
-      </li>)}</ul> : <div className="selection-drawer-empty"><span aria-hidden="true" className="empty-mark">A</span><p>No pieces selected yet.</p><span>Verified creations will appear here when available.</span></div>}
+      </li>)}</ul> : <div className="selection-drawer-empty"><span aria-hidden="true" className="empty-mark"><BrandEmblem /></span><p>No pieces selected yet.</p><span>Verified creations will appear here when available.</span></div>}
       <p className="selection-privacy-note">Your selection is saved on this browser only. It is not sent to Atelier Aurelia.</p>
       <div className="selection-drawer-actions">
         {canCompare ? <Link className="button button--dark" href="/selection/compare" onClick={closeDrawer}>Compare selection</Link> : <button className="button button--dark is-disabled" disabled type="button">Compare selection</button>}
