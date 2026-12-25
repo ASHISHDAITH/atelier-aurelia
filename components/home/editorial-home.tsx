@@ -3,22 +3,68 @@ import Link from "next/link";
 import { CinematicHeroMedia } from "@/components/home/cinematic-hero-media";
 import { EditorialPointer } from "@/components/home/editorial-pointer";
 import { GenerationEdit } from "@/components/home/generation-edit";
+import { LightIndex } from "@/components/home/light-index";
 import { SectionHeading } from "@/components/home/section-heading";
 import { collections } from "@/lib/catalogue";
 import { getCanonicalCollectionCoverAsset, getFreeEditorialAsset } from "@/lib/free-editorial-media";
 
 const introCameo = getFreeEditorialAsset("OEI-0157");
-const expressionOne = getFreeEditorialAsset("OEI-0143");
-const expressionTwo = getFreeEditorialAsset("OEI-0147");
-const expressionThree = getFreeEditorialAsset("OEI-0152");
 const maisonStudy = getFreeEditorialAsset("OEI-0146");
 const salonStillLife = getFreeEditorialAsset("FEI-0015");
 
-const expressions = [
-  expressionOne && { image: expressionOne.image, alt: expressionOne.alt, title: "A quiet kind of brilliance", note: "Light / Form", sizes: "(max-width: 767px) 90vw, (max-width: 1200px) 34vw, 29vw", position: expressionOne.focalPoint.desktop },
-  expressionTwo && { image: expressionTwo.image, alt: expressionTwo.alt, title: "Line in movement", note: "Gesture / Detail", sizes: "(max-width: 767px) 90vw, (max-width: 1200px) 31vw, 27vw", position: expressionTwo.focalPoint.desktop },
-  expressionThree && { image: expressionThree.image, alt: expressionThree.alt, title: "A study in light", note: "Form / Reflection", sizes: "(max-width: 767px) 90vw, (max-width: 1200px) 34vw, 29vw", position: expressionThree.focalPoint.desktop },
-].filter((entry): entry is NonNullable<typeof entry> => Boolean(entry));
+const lightIndexStudies = [
+  {
+    id: "brilliance",
+    number: "01",
+    discipline: "Brilliance",
+    title: "A quiet kind of brilliance.",
+    description: "Light meets a faceted surface, breaks into smaller moments and returns as a line of contrast. The eye follows the edge before it settles on the whole.",
+    asset: getFreeEditorialAsset("OEI-0143"),
+    href: "/collections/diamond",
+    linkLabel: "Explore the diamond edit",
+  },
+  {
+    id: "contour",
+    number: "02",
+    discipline: "Contour",
+    title: "The measured line.",
+    description: "A curve is felt as much as it is seen. Its proportion, rhythm and open space give a simple silhouette its own quiet character.",
+    asset: getFreeEditorialAsset("OEI-0147"),
+    href: "/collections/precious-metals",
+    linkLabel: "Explore precious metals",
+  },
+  {
+    id: "sculpture",
+    number: "03",
+    discipline: "Sculpture",
+    title: "Presence in the shadow.",
+    description: "An open form lets the surrounding space become part of the composition. Light defines the outline; shadow gives it depth.",
+    asset: getFreeEditorialAsset("OEI-0157"),
+    href: "/discover/expression/sculptural-architectural",
+    linkLabel: "Explore sculptural forms",
+  },
+  {
+    id: "memory",
+    number: "04",
+    discipline: "Memory",
+    title: "The detail that stays.",
+    description: "Ornament can carry a sense of place and time. Repeated lines, small gestures and careful detail invite a slower kind of looking.",
+    asset: getFreeEditorialAsset("OEI-0146"),
+    href: "/collections/maison",
+    linkLabel: "Enter the heritage archive",
+  },
+].filter((study) => study.asset).map((study) => ({
+  id: study.id,
+  number: study.number,
+  discipline: study.discipline,
+  title: study.title,
+  description: study.description,
+  image: study.asset!.image,
+  alt: study.asset!.alt,
+  focalPoint: study.asset!.focalPoint.desktop,
+  href: study.href,
+  linkLabel: study.linkLabel,
+}));
 
 function ArrowMark() {
   return <svg aria-hidden="true" fill="none" viewBox="0 0 16 16"><path d="M2.5 8h10M8.5 3.5 13 8l-4.5 4.5" stroke="currentColor" /></svg>;
@@ -74,23 +120,7 @@ export function EditorialHome() {
 
       <GenerationEdit />
 
-      <section aria-labelledby="expressions-title" className="expressions" id="expressions">
-        <div className="section-wrap">
-          <div className="expressions-heading">
-            <div><SectionHeading eyebrow="Selected expressions" titleId="expressions-title" title={<>Form in <em>focus.</em></>} /></div>
-            <p className="expressions-note">A visual study of line, surface, and the many ways light can be held.</p>
-          </div>
-          <div className="expression-grid">
-            {expressions.map((expression, index) => (
-              <article className="expression-card" key={expression.image}>
-                <div className="expression-image"><Image alt={expression.alt} fill sizes={expression.sizes} src={expression.image} style={{ objectPosition: expression.position }} /></div>
-                <div className="expression-caption"><h3>{expression.title}</h3><span>0{index + 1} · {expression.note}</span></div>
-              </article>
-            ))}
-          </div>
-          <p className="editorial-note">Editorial imagery only. No product specifications or availability are represented here.</p>
-        </div>
-      </section>
+      <LightIndex studies={lightIndexStudies} />
 
       <section aria-labelledby="collection-paths-title" className="collection-paths">
         <div className="section-wrap">

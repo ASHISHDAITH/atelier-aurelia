@@ -4,7 +4,6 @@ import Link from "next/link";
 export function BrandLockup({ variant = "header" }: { variant?: "header" | "footer" }) {
   return (
     <Link
-      aria-label="AELORAN — The House of Light, home"
       className={`brand-lockup brand-lockup--${variant}`}
       href="/"
     >
