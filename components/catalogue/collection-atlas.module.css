@@ -1,0 +1,196 @@
+.atlas {
+  position: sticky;
+  z-index: 24;
+  top: 5.65rem;
+  border-top: 1px solid rgb(180 154 112 / 34%);
+  border-bottom: 1px solid rgb(180 154 112 / 28%);
+  background: rgb(9 10 12 / 96%);
+  color: var(--color-porcelain);
+  box-shadow: 0 12px 30px rgb(0 0 0 / 22%);
+  backdrop-filter: blur(18px) saturate(130%);
+}
+
+.inner {
+  display: grid;
+  width: min(100%, var(--content-width));
+  min-height: 4.35rem;
+  grid-template-columns: minmax(9rem, 0.82fr) minmax(0, 5fr);
+  align-items: center;
+  gap: clamp(1.5rem, 3vw, 3rem);
+  margin-inline: auto;
+  padding-inline: var(--page-gutter);
+}
+
+.signature {
+  display: grid;
+  gap: 0.22rem;
+  color: rgb(243 240 233 / 55%);
+  font-size: 0.56rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.signature strong {
+  color: var(--color-champagne-on-dark);
+  font-family: var(--font-editorial), Georgia, serif;
+  font-size: 1.12rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+}
+
+.signature i {
+  margin-inline: 0.2rem;
+  color: rgb(243 240 233 / 38%);
+  font-family: var(--font-interface), Arial, sans-serif;
+  font-size: 0.7rem;
+  font-style: normal;
+}
+
+.navigation {
+  display: flex;
+  min-width: 0;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: clamp(0.5rem, 1.2vw, 1.4rem);
+}
+
+.chapter {
+  position: relative;
+  display: inline-flex;
+  min-height: 4.35rem;
+  flex: 0 1 auto;
+  align-items: center;
+  gap: 0.48rem;
+  padding: 0 0.12rem;
+  color: rgb(243 240 233 / 63%);
+  font-size: clamp(0.62rem, 0.72vw, 0.72rem);
+  font-weight: 500;
+  letter-spacing: 0.055em;
+  white-space: nowrap;
+  transition: color 180ms ease;
+}
+
+.chapter::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--color-champagne-on-dark), transparent);
+  content: "";
+  opacity: 0;
+  transform: scaleX(0.45);
+  transition: opacity 180ms ease, transform 220ms ease;
+}
+
+.chapter:hover,
+.chapter:focus-visible,
+.active {
+  color: var(--color-porcelain);
+}
+
+.active::after {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+.number {
+  color: var(--color-champagne-on-dark);
+  font-size: 0.57rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.progressTrack {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  display: block;
+  height: 1px;
+  background: rgb(243 240 233 / 9%);
+}
+
+.progressFill {
+  display: block;
+  height: 100%;
+  background: var(--color-champagne-on-dark);
+  transition: width 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.atlas :focus-visible {
+  outline: 2px solid var(--color-gold-lustre);
+  outline-offset: -4px;
+}
+
+@media (max-width: 1199px) {
+  .atlas { top: 5.65rem; }
+  .inner {
+    display: block;
+    min-height: 3.8rem;
+    padding-inline: 0;
+  }
+  .signature { display: none; }
+  .navigation {
+    min-height: 3.8rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    padding-inline: var(--page-gutter);
+    scrollbar-width: none;
+    scroll-snap-type: x proximity;
+  }
+  .navigation::-webkit-scrollbar { display: none; }
+  .chapter {
+    min-height: 3.8rem;
+    flex: 0 0 auto;
+    scroll-snap-align: start;
+    font-size: 0.68rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .atlas { top: 4.7rem; }
+  .inner { min-height: 3.6rem; }
+  .navigation {
+    min-height: 3.6rem;
+    gap: 1.2rem;
+    padding-inline: var(--page-gutter);
+  }
+  .chapter { min-height: 3.6rem; }
+  .number { font-size: 0.55rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chapter,
+  .chapter::after,
+  .progressFill { transition: none; }
+}
+
+:global(#discover-by-wearer),
+:global(#discover-by-occasion),
+:global(#discover-by-expression),
+:global(#the-current-edit),
+:global(#editorial-cross-filter),
+:global(#existing-collections),
+:global(#house-heritage) {
+  scroll-margin-top: 11rem;
+}
+
+@media (max-width: 767px) {
+  :global(#discover-by-wearer),
+  :global(#discover-by-occasion),
+  :global(#discover-by-expression),
+  :global(#the-current-edit),
+  :global(#editorial-cross-filter),
+  :global(#existing-collections),
+  :global(#house-heritage) {
+    scroll-margin-top: 9rem;
+  }
+}
