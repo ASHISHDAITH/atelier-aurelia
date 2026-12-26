@@ -5,7 +5,9 @@ import Link from "next/link";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { CollectionAtlas } from "@/components/catalogue/collection-atlas";
+import { CollectionDirectory } from "@/components/catalogue/collection-directory";
 import { collections, isClearedEditorialAsset } from "@/lib/catalogue";
+import { getCollectionDirectoryCategory } from "@/lib/collection-directory";
 import {
   collectionDiscoveryTaxonomy,
   collectionDiscoveryLabels,
@@ -22,6 +24,7 @@ import {
 } from "@/lib/collection-discovery";
 import {
   getCanonicalCollectionCoverAsset,
+  getFreeEditorialAssetsForCollection,
   getFreeEditorialAsset,
   getFreeEditorialAssetsForJourney,
   getJourneyCoverAsset,
@@ -101,6 +104,22 @@ export default function CollectionsIndexPage({ searchParams }: PageProps) {
   const feature = currentEditJourneys.find((journey) => journey.slug === "sculptural-forms");
   const featureAsset = getFreeEditorialAsset("OEI-0148");
   const heritageAsideAsset = getFreeEditorialAsset("OEI-0138");
+  const directoryItems = collections.map((item, index) => {
+    const asset = getCanonicalCollectionCoverAsset(item.slug);
+    const category = getCollectionDirectoryCategory(item.slug);
+    return {
+      slug: item.slug,
+      label: item.label,
+      eyebrow: item.eyebrow,
+      title: item.title,
+      position: index + 1,
+      categoryId: category.id,
+      categoryLabel: category.label,
+      image: asset?.image ?? null,
+      focalPoint: asset?.focalPoint ?? { desktop: "50% 50%", mobile: "50% 50%" },
+      referenceCount: getFreeEditorialAssetsForCollection(item.slug).length,
+    };
+  });
 
   return (
     <>
@@ -161,16 +180,7 @@ export default function CollectionsIndexPage({ searchParams }: PageProps) {
 
         <Suspense fallback={<EditorialCrossFilterFallback />}><EditorialCrossFilter searchParams={searchParams} /></Suspense>
 
-        <section aria-labelledby="existing-collections-title" className="existing-collections section-wrap" id="existing-collections">
-          <div className="discovery-index-heading"><div><p className="eyebrow">The established catalogue taxonomy</p><h2 id="existing-collections-title">Existing collections</h2></div><p>Explore the collection routes recorded in the editorial archive. Appearance-led gemstone and metal groupings remain unverified visual studies.</p></div>
-          <nav aria-label="All existing collections" className="collection-index-grid">{collections.map((item) => {
-            const asset = getCanonicalCollectionCoverAsset(item.slug);
-            return <Link className="collection-index-card" href={`/collections/${item.slug}`} key={item.slug}>
-              <span className="collection-index-card-image">{asset ? <Image alt="" fill sizes="(max-width: 767px) 44vw, (max-width: 1099px) 30vw, 22vw" src={asset.image} style={{ objectPosition: asset.focalPoint.desktop }} /> : null}</span>
-              <span className="collection-index-card-copy"><small>{item.eyebrow}</small><strong>{item.label}</strong></span><span className="collection-index-card-arrow" aria-hidden="true">↗</span>
-            </Link>;
-          })}</nav>
-        </section>
+        <CollectionDirectory items={directoryItems} />
 
         <section aria-labelledby="house-heritage-title" className="maison-editorial-note section-wrap" id="house-heritage">
           <div className="maison-editorial-note-copy">
