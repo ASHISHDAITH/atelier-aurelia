@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import { CollectionAtlas } from "@/components/catalogue/collection-atlas";
 import { collections, isClearedEditorialAsset } from "@/lib/catalogue";
 import {
   collectionDiscoveryTaxonomy,
@@ -126,6 +127,8 @@ export default function CollectionsIndexPage({ searchParams }: PageProps) {
           ) : null}
         </section>
 
+        <CollectionAtlas />
+
         <JourneyList id="discover-by-wearer" title="By wearer" note="Editorial audience groupings are invitations to explore, not claims about fit, age suitability or product availability." journeys={wearerJourneys} />
 
         <section aria-labelledby="occasion-title" className="discovery-index-section discovery-index-section--light section-wrap" id="discover-by-occasion">
@@ -158,7 +161,7 @@ export default function CollectionsIndexPage({ searchParams }: PageProps) {
 
         <Suspense fallback={<EditorialCrossFilterFallback />}><EditorialCrossFilter searchParams={searchParams} /></Suspense>
 
-        <section aria-labelledby="existing-collections-title" className="existing-collections section-wrap">
+        <section aria-labelledby="existing-collections-title" className="existing-collections section-wrap" id="existing-collections">
           <div className="discovery-index-heading"><div><p className="eyebrow">The established catalogue taxonomy</p><h2 id="existing-collections-title">Existing collections</h2></div><p>Explore the collection routes recorded in the editorial archive. Appearance-led gemstone and metal groupings remain unverified visual studies.</p></div>
           <nav aria-label="All existing collections" className="collection-index-grid">{collections.map((item) => {
             const asset = getCanonicalCollectionCoverAsset(item.slug);
@@ -169,10 +172,10 @@ export default function CollectionsIndexPage({ searchParams }: PageProps) {
           })}</nav>
         </section>
 
-        <section className="maison-editorial-note section-wrap">
+        <section aria-labelledby="house-heritage-title" className="maison-editorial-note section-wrap" id="house-heritage">
           <div className="maison-editorial-note-copy">
             <p className="eyebrow">House Heritage</p>
-            <h2>A slower way to <em>discover.</em></h2>
+            <h2 id="house-heritage-title">A slower way to <em>discover.</em></h2>
             <p>AELORAN is presented as a study in light, line and form. Every path begins with editorial reference; product detail, rights and publication remain subject to verification.</p>
             <Link className="text-link text-link--light" href="/collections/maison">Explore heritage &amp; form <span aria-hidden="true">→</span></Link>
           </div>
