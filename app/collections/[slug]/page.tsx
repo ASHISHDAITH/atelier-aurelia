@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { CollectionCover } from "@/components/catalogue/collection-cover";
 import { EditorialCollection } from "@/components/catalogue/editorial-collection";
 import { EditorialFilms } from "@/components/catalogue/editorial-films";
-import { EditorialGallery } from "@/components/catalogue/editorial-gallery";
+import { CollectionStory } from "@/components/catalogue/collection-story";
 import { MetHeritageArchive } from "@/components/catalogue/met-heritage-archive";
 import { RelatedCollections } from "@/components/catalogue/related-collections";
 import { QueryProductDiscovery } from "@/components/discovery/query-product-discovery";
@@ -55,7 +55,7 @@ export default async function CollectionPage({ params }: CollectionPageProps) {
         />
         <CollectionCover collection={collection} coverAsset={coverAsset} studyCount={editorialReferences.length} />
         <p className="catalogue-top-note section-wrap">Editorial imagery only. No verified product listings, stock, prices or specifications are shown.</p>
-        <EditorialGallery assets={editorialReferences} />
+        <CollectionStory collection={collection} assets={editorialReferences} coverAssetId={coverAsset?.id} />
         <Suspense fallback={<ProductDiscoveryFallback />}>
           <QueryProductDiscovery assets={editorialAssets} collection={collection} products={verifiedProducts} />
         </Suspense>

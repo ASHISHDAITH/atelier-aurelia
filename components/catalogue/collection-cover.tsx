@@ -27,7 +27,8 @@ export function CollectionCover({
   return (
     <section
       aria-labelledby="collection-title"
-      className={`collection-hero${coverImage ? "" : " collection-hero--no-image"}${isGiftCollection ? " collection-hero--gifts" : ""}${isHighJewelleryCollection ? " collection-hero--high-jewellery" : ""}`}
+      className={`collection-hero collection-hero--${collection.slug}${coverImage ? "" : " collection-hero--no-image"}${isGiftCollection ? " collection-hero--gifts" : ""}${isHighJewelleryCollection ? " collection-hero--high-jewellery" : ""}`}
+      data-collection={collection.slug}
     >
       {coverImage ? (
         <div className="collection-hero-image">
@@ -39,7 +40,7 @@ export function CollectionCover({
         <p className="eyebrow">{collection.eyebrow}</p>
         <h1 id="collection-title">{collection.title}</h1>
         <p>{collection.introduction}</p>
-        <Link className="text-link text-link--light" href="#collection-editorial-references-title">
+        <Link className="text-link text-link--light" href="#collection-story-heading">
           Explore curated studies <span aria-hidden="true">→</span>
         </Link>
       </div>
