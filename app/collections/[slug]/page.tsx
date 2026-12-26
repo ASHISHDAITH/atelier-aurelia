@@ -6,7 +6,7 @@ import { EditorialCollection } from "@/components/catalogue/editorial-collection
 import { EditorialFilms } from "@/components/catalogue/editorial-films";
 import { CollectionStory } from "@/components/catalogue/collection-story";
 import { MetHeritageArchive } from "@/components/catalogue/met-heritage-archive";
-import { RelatedCollections } from "@/components/catalogue/related-collections";
+import { CollectionJourney } from "@/components/catalogue/collection-journey";
 import { QueryProductDiscovery } from "@/components/discovery/query-product-discovery";
 import { Breadcrumbs } from "@/components/layout/breadcrumbs";
 import { SiteFooter } from "@/components/layout/site-footer";
@@ -62,7 +62,7 @@ export default async function CollectionPage({ params }: CollectionPageProps) {
         <EditorialCollection slug={slug} />
         {slug === "maison" ? <MetHeritageArchive /> : null}
         <EditorialFilms collectionSlug={slug} ids={collection.videoIds} />
-        <RelatedCollections collections={collections} currentSlug={slug} />
+        <CollectionJourney collections={collections} currentSlug={slug} />
       </main>
       <SiteFooter />
     </>
