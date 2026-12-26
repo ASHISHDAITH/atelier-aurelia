@@ -4,9 +4,9 @@ import { CinematicHeroMedia } from "@/components/home/cinematic-hero-media";
 import { EditorialPointer } from "@/components/home/editorial-pointer";
 import { GenerationEdit } from "@/components/home/generation-edit";
 import { LightIndex } from "@/components/home/light-index";
+import { HomeCollectionGateway } from "@/components/home/home-collection-gateway";
 import { SectionHeading } from "@/components/home/section-heading";
-import { collections } from "@/lib/catalogue";
-import { getCanonicalCollectionCoverAsset, getFreeEditorialAsset } from "@/lib/free-editorial-media";
+import { getFreeEditorialAsset } from "@/lib/free-editorial-media";
 
 const introCameo = getFreeEditorialAsset("OEI-0157");
 const maisonStudy = getFreeEditorialAsset("OEI-0146");
@@ -82,8 +82,8 @@ export function EditorialHome() {
           <h1 id="hero-title">Light, held<br /><em>in form.</em></h1>
           <p className="hero-description">An exploration of form, radiance, and the quiet presence of fine jewellery.</p>
           <div className="hero-actions">
-            <a className="text-link text-link--light" href="#expressions">Discover selected expressions <ArrowMark /></a>
-            <a className="text-link text-link--light" href="#maison">The House of Light</a>
+            <Link className="text-link text-link--light" href="/collections">Explore all 15 collections <ArrowMark /></Link>
+            <a className="text-link text-link--light" href="#expressions">Read the Light Index</a>
           </div>
         </div>
         <p className="hero-index" aria-hidden="true">An editorial study · 01</p>
@@ -122,30 +122,7 @@ export function EditorialHome() {
 
       <LightIndex studies={lightIndexStudies} />
 
-      <section aria-labelledby="collection-paths-title" className="collection-paths">
-        <div className="section-wrap">
-          <div className="expressions-heading">
-            <div><SectionHeading eyebrow="Explore the edit" titleId="collection-paths-title" title={<>Find a point<br />of <em>view.</em></>} /></div>
-            <p className="expressions-note">Audience, colour, surface and occasion are kept as separate editorial paths.</p>
-          </div>
-          <div className="collection-path-grid">
-            {collections.map((collection, index) => {
-              const asset = getCanonicalCollectionCoverAsset(collection.slug);
-              return (
-              <Link className="collection-path-link" data-editorial-cursor="EXPLORE" href={`/collections/${collection.slug}`} key={collection.slug}>
-                <span className={`collection-path-image collection-path-image--${collection.slug}`}>
-                  {asset ? <Image alt="" fill sizes="(max-width: 767px) 44vw, (max-width: 1100px) 30vw, 22vw" src={asset.image} style={{ objectPosition: asset.focalPoint.desktop }} /> : <span aria-hidden="true" className={`collection-artwork-placeholder collection-artwork-placeholder--${collection.slug}`}><small>{collection.label}</small></span>}
-                  <span aria-hidden="true" className="collection-path-index">{String(index + 1).padStart(2, "0")}</span>
-                </span>
-                <span className="collection-path-copy"><strong>{collection.label}</strong><small>{collection.eyebrow}</small></span>
-                <span className="collection-path-arrow" aria-hidden="true">↗</span>
-              </Link>
-              );
-            })}
-          </div>
-          <p className="editorial-note">Editorial paths only. Images are visual references; no product, material, price, stock or specification is verified.</p>
-        </div>
-      </section>
+      <HomeCollectionGateway />
 
       <section aria-labelledby="maison-title" className="maison-section" id="maison">
         <div className="section-wrap maison-grid">
